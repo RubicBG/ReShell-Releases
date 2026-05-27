@@ -1,0 +1,24 @@
+# Debug symbols
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Compiled intermediates
+*.obj
+*.tlog
+
+# User-specific files
+*.user
+*.suo
+.vs/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Temporary files
+*.tmp
+*.bak
+~$*
