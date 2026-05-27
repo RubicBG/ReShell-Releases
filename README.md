@@ -36,8 +36,8 @@ Unknown, because Microsoft hasn't announced anything. Optimistic estimates put i
 
 > ⚠️ `shell.exe` and `shell.dll` alone are not enough — ReShell will not work without a `shell.nss` configuration file. Until an installer is available, download the full release archive which includes a starter configuration.
 
-1. Download and extract the release archive
-2. Place all files in the **same folder**
+1. Download and extract the release archive — keep the folder structure intact (`imports/` subfolder must stay next to `shell.dll`)
+2. Place the extracted folder wherever you want
 3. Run `shell.exe` — click **Register** or press `Ctrl+R`
 4. Right-click anywhere to verify the menu appears
 
@@ -88,7 +88,7 @@ When right-clicking or pressing `Shift+F10`:
 
 | Keys | Action |
 |---|---|
-| `Ctrl` | Reload `shell.nss` |
+| `Ctrl` (while right-clicking) | Reload `shell.nss` |
 | `Ctrl + Right-click` | Reload `shell.nss` |
 | `Ctrl + Win` | Disable ReShell, restore classic menu |
 
