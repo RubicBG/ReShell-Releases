@@ -113,7 +113,7 @@ HKEY_CURRENT_USER\Software\Nilesoft\Shell
 Value: config (REG_SZ) = full path to your .nss file
 ```
 
-Full syntax documentation: *coming soon via GitHub Pages*
+Full syntax documentation: [rubicbg.github.io/ReShell-Releases](https://rubicbg.github.io/ReShell-Releases/)
 
 ---
 
