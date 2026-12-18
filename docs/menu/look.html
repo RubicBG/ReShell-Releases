@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>How a row looks — title, image, tip, keys, checked, default, style — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details open><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html" aria-current="page">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="how-a-row-looks--title-image-tip-keys-checked-default-style">How a row looks — title, image, tip, keys, checked, default, style</h1>
+<p>What a row shows: its text, its picture, the keys on its right, a check mark, a tooltip, and whether it is bold or has colors and a font of its own.
+The colors and sizes of all rows are in the <a href="../theme/theme.html">theme</a>; here is what each row has of its own.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#title">title</a></td><td>The text of the row</td></tr>
+<tr><td><a href="#image">image</a></td><td>The picture on its left</td></tr>
+<tr><td><a href="#tip">tip</a></td><td>A tooltip when the mouse stays on the row</td></tr>
+<tr><td><a href="#keys">keys</a></td><td>A short text on its right, such as <em>Ctrl+C</em></td></tr>
+<tr><td><a href="#checked">checked</a></td><td>A check mark or a dot</td></tr>
+<tr><td><a href="#default">default</a></td><td>The bold row</td></tr>
+<tr><td><a href="#style">style</a></td><td>Colors, a frame, a font and an alignment for one row</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="title">title <a class="here" href="#title" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The text of the row. A letter after <code>&amp;</code> is the key of the row: with the menu open, press it and the row runs.</p>
+<p><strong>Technical</strong></p>
+<pre><code>title='&amp;Notepad'                    the row Notepad; N is its key (underlined when shown)
+title='Save &amp;&amp; close'               &amp;&amp; is one &amp; in the text
+title='Copy' + &quot;\t&quot; + 'Ctrl+C'      after a tab: the keys on the right, as keys='Ctrl+C'
+title='Two' + &quot;\n&quot; + 'lines'        a row of two lines
+title=sel.name                      any expression
+text=…                              the same as title=</code></pre>
+<ul>
+<li>A row with a picture and no title shows the picture alone; give it a <code>tip=</code> to say what it is.</li>
+<li>How the key letters are shown: <a href="../theme/rows.html#itemprefix">theme.item.prefix</a>.</li>
+<li>A picture or the start of a text file inside the title: <a href="../functions/image.html#display-displaytext-displaysvg">display</a>.</li>
+<li>In <code>modify</code>, <code>title=</code> gives a row of Windows another text.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'&amp;Notepad'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Two'</i> + <i class="s">&quot;\n&quot;</i> + <i class="s">'lines'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy name'</i> + <i class="s">&quot;\t&quot;</i> + <i class="s">'Ctrl+N'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Notepad</em> (press N: Notepad opens), a row of two lines, and <em>Copy name</em> with <em>Ctrl+N</em> on its
+right.</p>
+<hr>
+<h2 id="image">image <a class="here" href="#image" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The picture on the left of the row: a file, the icon of a program, a sign of a font, a color, or one of ReShell's own
+pictures.</p>
+<p><strong>Technical</strong></p>
+<pre><code>image=icon.print                    one of ReShell's pictures
+image='C:\Pictures\my.png'          a file; the icon of a program for an .exe
+image=\uE0A8                        a sign of the font of Shell
+image=[\uE0A8, #0078d4]             a sign in a color
+image=[\uE0A8, [#003a75, #8ac6ff]]  one color for a light menu, another for a dark one
+image=[\uE0A8, #0078d4, 12, 'Segoe Fluent Icons']   and a size and a font, in any order
+image=[[\uE170, #888888], [\uE16E, #0078d4]]       two signs, the second one over the first
+image=[[\uE170, #888888], [\uE16E, #0078d4], 12]   two signs, and a size or a font after them
+image=[[\uE00B, [#555555, #cccccc]], [\uE00C, [#b35900, #ffb366]]]   two signs, each with a light and a dark color
+image=#ff0000                       a square of that color
+image                               (nothing after it) the icon of the program in cmd=; also image.cmd
+image=inherit                       the picture of the menu the row is in; also image.inherit
+image=none                          no picture; also image.none, image.disabled
+icon=…                              the same as image=
+image.sel=…                         another picture while the row is under the mouse; also icon.sel, image.select</code></pre>
+<ul>
+<li>Every kind of picture, with examples: <a href="../functions/image.html#what-can-stand-in-image">image</a>. The signs and their
+colors: <a href="../functions/image.html#imageglyph-imagesegoe-imagefluent-imagemdl">image.glyph</a>.</li>
+<li>In <code>[sign, color]</code> a part may be an expression; one that gives nothing leaves that sign out:
+<code>[[\uE170, #888888], [if(value == 1, \uE16E), #0078d4]]</code> is the circle alone while <code>value</code> is not 1.</li>
+<li>A row with a check mark shows its mark, its picture, or both: <a href="../theme/images.html#imagedisplay-imagealign">theme.image.display</a>.</li>
+<li><code>image.sel</code> takes every form <code>image</code> takes — also <code>[sign, color]</code> and <code>[[sign, color], [sign, color]]</code>. It is shown
+while the row is selected — by the mouse or by the arrow keys — and in a button of a row of buttons (<code>expanded=3</code>,
+<code>4</code>, <code>5</code>) while that button is.</li>
+<li><code>image.sel</code> works in <code>modify</code> too: <code>modify(find='&quot;copy&quot;' image.sel=icon.search)</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Tools'</i> <i class="p">image</i>=image.segoe(\uE713))
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Same picture'</i> <i class="p">image</i>=inherit)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'None'</i> <i class="p">image</i>=none)
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i> image <i class="p">cmd</i>=<i class="s">'notepad.exe'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Hot'</i> <i class="p">image</i>=<i class="n">#ff0000</i> <i class="p">image.sel</i>=<i class="n">#0000ff</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Signs'</i> <i class="p">image</i>=[\uE0A8, <i class="n">#888888</i>] <i class="p">image.sel</i>=[[\uE170, <i class="n">#888888</i>], [\uE16E, <i class="n">#0078d4</i>]])</code></pre>
+<p><strong>You should see:</strong> <em>Tools</em> with a gear; in it <em>Same picture</em> with the gear and <em>None</em> without a picture. <em>Notepad</em>
+with the icon of Notepad. <em>Hot</em> with a red square, blue while the mouse is on it. <em>Signs</em> with a grey printer; under
+the mouse a grey circle with a blue dot in it.</p>
+<hr>
+<h2 id="tip">tip <a class="here" href="#tip" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A small box with a text that comes when the mouse stays on the row for a moment. Use it to say more than the title
+can.</p>
+<p><strong>Technical</strong></p>
+<pre><code>tip='Just a text'
+tip=['Deletes the file for good', tip.danger]          with a color: tip.default, primary, info, success,
+                                                        warning, danger
+tip=['Deletes the file for good', tip.danger, 0.5]     and after how many seconds it comes (0 to 10)</code></pre>
+<ul>
+<li>The colors: <a href="../enumerations.html#tip--the-color-of-a-tooltip">Enumerations → tip</a>. The time, when not written:
+<a href="../settings.html#tip">settings.tip.time</a>.</li>
+<li><code>\n</code> in the text starts a new line; <a href="../functions/image.html#display-displaytext-displaysvg">display</a> puts a picture
+in it.</li>
+<li><code>this.tip</code> is only the text.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Delete'</i> <i class="p">tip</i>=[<i class="s">'Deletes the file for good'</i>, tip.danger, <i class="n">0.5</i>])
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Plain'</i> <i class="p">tip</i>=<i class="s">'Just a text'</i>)</code></pre>
+<p><strong>You should see:</strong> keep the mouse on <em>Delete</em>: after half a second a red box with <em>Deletes the file for good</em>. On
+<em>Plain</em>: a box in the colors of the menu.</p>
+<hr>
+<h2 id="keys">keys <a class="here" href="#keys" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A short text on the right of the row, usually its keyboard shortcut.</p>
+<p><strong>Technical</strong></p>
+<pre><code>keys='Ctrl+X'                                         a text
+keys=['Del', keys.danger]                             in a color: keys.default, primary, info, success, warning,
+                                                      danger
+keys=['Del', #ff0000]                                 in a color of your own
+keys=[['Ctrl+4', keys.info], [' or '], ['Ctrl+1', #ff0000]]   parts, each in its own color</code></pre>
+<ul>
+<li>The colors: <a href="../enumerations.html#keys--the-color-of-a-keyboard-shortcut">Enumerations → keys</a>.</li>
+<li>Smaller or paler keys, for all rows: <a href="../theme/rows.html#keyssize-keysopacity">theme.keys.size, .opacity</a>.</li>
+<li>A tab in the title does the same as <code>keys=</code> (see <a href="#title">title</a>).</li>
+<li>In <code>modify</code>, <code>keys=</code> changes the text on the right of a row of Windows.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Cut'</i> <i class="p">keys</i>=<i class="s">'Ctrl+X'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Delete'</i> <i class="p">keys</i>=[<i class="s">'Del'</i>, keys.danger])
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Both'</i> <i class="p">keys</i>=[[<i class="s">'Ctrl+4'</i>, keys.info], [<i class="s">' or '</i>], [<i class="s">'Ctrl+1'</i>, <i class="n">#ff0000</i>]])</code></pre>
+<p><strong>You should see:</strong> <em>Ctrl+X</em> in the color of the menu, <em>Del</em> in red, and <em>Ctrl+4 or Ctrl+1</em> with <em>Ctrl+4</em> blue and
+<em>Ctrl+1</em> red.</p>
+<hr>
+<h2 id="checked">checked <a class="here" href="#checked" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A check mark or a dot before the title, to show that something is on.</p>
+<p><strong>Technical</strong></p>
+<pre><code>checked=1               a check mark; also checked=true
+checked=2               a dot (one of several choices)
+checked=0               nothing (the default)
+checked=key.on(key.capslock)     any expression: true is the mark</code></pre>
+<ul>
+<li>The colors of the marks: <a href="../theme/rows.html#symbol">theme.symbol.*</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Mark'</i> <i class="p">checked</i>=<i class="n">1</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Dot'</i> <i class="p">checked</i>=<i class="n">2</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'If one'</i> <i class="p">checked</i>=sel.count == <i class="n">1</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Not'</i> <i class="p">checked</i>=<i class="n">0</i>)</code></pre>
+<p><strong>You should see:</strong> on one file: a check mark before <em>Mark</em> and <em>If one</em>, a dot before <em>Dot</em>, nothing before <em>Not</em>.</p>
+<p><strong>Try it: a choice that is remembered</strong></p>
+<p>A dot of your own, drawn with two signs one over the other. A click sets <code>value</code>; the next menu shows the dot where
+you clicked.</p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">expanded</i>=<i class="n">1</i>)
+{
+    <i class="v">$value</i> = <i class="n">2</i>
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'One'</i> <i class="p">image</i>=[[\uE170, image.color1], [<i class="k">if</i>(value == <i class="n">1</i>, \uE16E), image.color2]] <i class="p">cmd</i>={ <i class="p">value</i> = <i class="n">1</i> })
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Two'</i> <i class="p">image</i>=[[\uE170, image.color1], [<i class="k">if</i>(value == <i class="n">2</i>, \uE16E), image.color1]] <i class="p">cmd</i>={ <i class="p">value</i> = <i class="n">2</i> })
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Three'</i> <i class="p">image</i>=[[\uE170, image.color2], [<i class="k">if</i>(value == <i class="n">3</i>, \uE16E), image.color2]] <i class="p">cmd</i>={ <i class="p">value</i> = <i class="n">3</i> })
+}</code></pre>
+<p><strong>You should see:</strong> three rows with a circle each; the first time the dot is in <em>Two</em>. Click <em>One</em>: the next menu has
+the dot in <em>One</em>.</p>
+<ul>
+<li>A variable set while running (<code>value = 1</code> in <code>cmd={ }</code>) is kept for the next menus, until the script is read again —
+when you save it, or Explorer starts again. Then <code>$value = 2</code> counts once more.</li>
+<li>To keep the choice also after that, keep it with <a href="../functions/app.html#appset-appget-appexists-appdelete">app.set</a>:</li>
+</ul>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">expanded</i>=<i class="n">1</i>)
+{
+    <i class="v">$value</i> = <i class="k">if</i>(app.exists(<i class="s">'my choice'</i>), app.get(<i class="s">'my choice'</i>), <i class="n">2</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'One'</i> <i class="p">image</i>=[[\uE170, image.color1], [<i class="k">if</i>(value == <i class="n">1</i>, \uE16E), image.color2]] <i class="p">cmd</i>=app.set(<i class="s">'my choice'</i>, <i class="n">1</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Two'</i> <i class="p">image</i>=[[\uE170, image.color1], [<i class="k">if</i>(value == <i class="n">2</i>, \uE16E), image.color1]] <i class="p">cmd</i>=app.set(<i class="s">'my choice'</i>, <i class="n">2</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Three'</i> <i class="p">image</i>=[[\uE170, image.color2], [<i class="k">if</i>(value == <i class="n">3</i>, \uE16E), image.color2]] <i class="p">cmd</i>=app.set(<i class="s">'my choice'</i>, <i class="n">3</i>))
+}</code></pre>
+<ul>
+<li>With <code>checked=2</code> in place of the pictures it is shorter: <code>checked=if(value == 1, 2)</code>.</li>
+</ul>
+<hr>
+<h2 id="default">default <a class="here" href="#default" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The bold row: what a double-click would do. Windows makes its main row bold (<em>Open</em>); a row of yours can take it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>default                 this row is bold; also default=1
+default=sel.count == 1  any expression</code></pre>
+<ul>
+<li>One row of a menu is bold: the first one the script makes bold. Windows' own bold row is then plain. A second
+one of the script stays plain, and <code>reshell.log</code> says so.</li>
+<li>In <code>modify</code>, <code>default=0</code> takes the bold away from a row of Windows.</li>
+<li><code>this.default</code> tells whether the row is bold.</li>
+<li>To make more rows bold, use <a href="#style">style=style.bold</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Main'</i> default)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Second'</i> <i class="p">default</i>=<i class="n">1</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Main</em> bold, <em>Second</em> plain. <code>reshell.log</code> has a line about <em>Second</em>.</p>
+<hr>
+<h2 id="style">style <a class="here" href="#style" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+One row that looks different from the others: a red <em>Delete</em>, a title on a colored surface, a larger font. What you do
+not write comes from the <a href="../theme/theme.html">theme</a>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>style=style.danger                    the title in a color: style.primary, info, success, warning, danger
+style=style.bold                      the title in bold; also style.italic
+style=#C42B1C                         the title in a color of your own
+style=[style.bold, #FFFFFF, #0067C0]  several at once: the first color is for the title, the second is behind it
+style=[default, #0067C0]              only the color behind the row
+style={ text=#5C4400 back=#FFF4CE }   by name - everything in the table below
+style=style.mine                      a style of your own, written once in the theme
+style=inherit                         as the menu this row is in
+style=default                         as the theme; also drops what style.items= of the menu gives
+style=if(sel.count &gt; 5, style.danger) any expression; no value changes nothing
+style.items=…                         on a menu: for the rows inside it</code></pre>
+<div class="wide"><table><thead><tr><th>In <code>{ }</code></th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>text</code>, <code>text.select</code>, <code>text.disabled</code></td><td>The color of the title: normal, under the mouse, on a greyed out row</td></tr>
+<tr><td><code>back</code>, <code>back.select</code>, <code>back.disabled</code></td><td>The color behind the row</td></tr>
+<tr><td><code>border</code>, <code>border.select</code>, <code>border.disabled</code></td><td>A thin frame around the row</td></tr>
+<tr><td><code>radius</code></td><td>Its corners: 0 to 4 as in <a href="../theme/rows.html#itemborder-itemradius-itemopacity">theme.item.radius</a>, a larger number is pixels</td></tr>
+<tr><td><code>align</code></td><td><code>align.left</code>, <code>align.center</code>, <code>align.right</code>: where the title is</td></tr>
+<tr><td><code>font.name</code>, <code>font.size</code>, <code>font.weight</code>, <code>font.italic</code></td><td>The font, as in <a href="../theme/rows.html#font-fontname-fontsize-fontweight-fontitalic">theme.font</a>. A larger font makes the row higher</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>On:</strong> <code>item</code>, <code>menu</code>, <code>sep</code> (the color and the font of its title) and <code>modify</code>, so rows of Windows too.</li>
+<li><strong>Under the mouse:</strong> a row with its own <code>back</code> keeps it, a little changed. A row with only its own <code>text</code> gets the
+surface of the theme, and keeps its color unless the theme has another color there. <code>text.select</code> and <code>back.select</code>
+say it yourself.</li>
+<li><strong>Greyed out:</strong> the row is drawn as the theme says, unless you write <code>text.disabled</code> or <code>back.disabled</code>.</li>
+<li>The check mark, the arrow, and a sign without a color of its own (<code>image=\uE001</code>) take the color of the title. On a row with its own
+<code>back</code> the keys on the right do too, a little paler, unless <code>keys=</code> gives them a color.</li>
+<li><code>align</code> also moves a picture in the title: <code>item(title=display.svg(…, 100) style={ align=align.center })</code>.</li>
+<li>The colors of <code>style.danger</code> and the others fit a light and a dark menu. For your own:
+<code>style={ text=if(theme.isdark, #8AC6FF, #003A75) }</code>.</li>
+<li><strong>A style of your own:</strong> <code>theme { style.mine = { … } }</code>. It can be used anywhere, also in a list:
+<code>style=[style.mine, style.bold]</code>. In a list the later one wins.</li>
+<li><strong>On a menu</strong>, <code>style=</code> is for the row of the menu only. For the rows inside: <code>style=inherit</code> on a row takes the
+style of its menu, and <code>style.items=</code> on the menu is for all of them. A row can still write its own <code>style=</code>.
+<code>style.items=inherit</code> gives every row the style of the menu. The rows of a submenu inside are not changed.</li>
+<li>In a row of buttons (<code>expanded=3</code>, <code>4</code>, <code>5</code>) everything works except <code>font.size</code>, <code>align</code>.</li>
+<li>Not used: with <code>settings.menu.windows = 1</code> (Windows draws the menu), and when <em>Contrast themes</em> are on in Windows.</li>
+<li>A mistake in it is in <code>reshell.log</code> as NSS2103 or NSS3018; the row is shown.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i> { <i class="p">style.mine</i> = { <i class="p">text</i>=<i class="n">#5C4400</i> <i class="p">back</i>=<i class="n">#FFF4CE</i> <i class="p">border</i>=<i class="n">#E0B93A</i> <i class="p">radius</i>=<i class="n">1</i> } }
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Plain'</i> <i class="p">keys</i>=<i class="s">'Enter'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Delete for good'</i> <i class="p">style</i>=[style.bold, <i class="n">#C42B1C</i>] <i class="p">keys</i>=<i class="s">'Shift+Del'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Publish'</i> <i class="p">style</i>=[<i class="n">#FFFFFF</i>, <i class="n">#0067C0</i>])
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'My style'</i> <i class="p">style</i>=style.mine)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'In the middle'</i> <i class="p">style</i>={ <i class="p">align</i>=align.center <i class="p">font.italic</i>=<i class="n">1</i> })
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Large'</i> <i class="p">style</i>={ <i class="p">font.name</i>=<i class="s">'Georgia'</i> <i class="p">font.size</i>=<i class="n">20</i> })</code></pre>
+<p><strong>You should see:</strong> five rows, each with its own look, under <em>Plain</em>.</p>
+<p><img src="../images/theme/row-style.png" alt="rows with their own look"></p>
+<p><strong>Try it: the rows of a menu</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Danger'</i> <i class="p">style</i>=[style.danger, style.bold])
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Not changed'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'As the menu'</i> <i class="p">style</i>=inherit)
+}
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Blue inside'</i> <i class="p">style.items</i>=[<i class="n">#FFFFFF</i>, <i class="n">#0067C0</i>])
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'One'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Two'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'As the theme'</i> <i class="p">style</i>=default)
+}</code></pre>
+<p><strong>You should see:</strong> <em>Danger</em> red and bold; inside it only <em>As the menu</em> is too. <em>Blue inside</em> is a normal row; <em>One</em> and
+<em>Two</em> in it are white on blue.</p>
+<p><img src="../images/theme/row-style-menu.png" alt="a menu in red and bold, with one row as the menu"></p>
+<p><strong>Try it: a row of Windows</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">find</i>=<i class="s">'delete'</i> <i class="p">style</i>=style.danger)</code></pre>
+<p><strong>You should see:</strong> Windows' <em>Delete</em> in red.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell).
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>title</code>, <code>&amp;</code> for the key, a tab before the keys</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>A title of several lines (<code>\n</code>)</td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td>A picture or a text file in the title or the tip: <code>display</code></td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td><code>image</code>, <code>image=inherit</code>, <code>image=none</code>, <code>image</code> alone</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>image.sel</code>: another picture while the row is under the mouse, in every form of <code>image=</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>image.sel</code> in a button of a row of buttons (<code>expanded=3</code>, <code>4</code>, <code>5</code>)</td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td><code>tip</code> with a color and a time</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>keys</code> in a color, and in parts of several colors</td><td class="mid"><code>🆕</code></td><td>One text in the color of the menu</td></tr>
+<tr><td><code>checked=1</code> and <code>2</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>A variable set by a click (<code>cmd={ value = 1 }</code>) is kept until the script is read again</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>default</code>: one bold row; <code>default=0</code> in <code>modify</code></td><td class="mid"><strong>&gt;</strong></td><td>Read, but no row is made bold</td></tr>
+<tr><td><code>style</code>, <code>style.items</code>: colors, a frame, a font and an alignment for one row</td><td class="mid"><strong>🆕</strong></td><td></td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../menu/when.html"><small>Previous</small>When a row shows</a><a class="next" href="../menu/place.html"><small>Next</small>Where a row stands</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

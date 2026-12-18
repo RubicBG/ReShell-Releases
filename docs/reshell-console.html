@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>reshell-console.exe — ReShell</title>
+<link rel="icon" href="site/reshell.ico">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="index.html"><img src="site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="index.html">Overview</a></li>
+<li><a href="before-you-install.html">Before you install</a></li>
+<li><a href="get-started.html">Get started</a></li>
+<li><a href="tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="tutorial/commands.html">Your own commands</a></li><li><a href="tutorial/console.html">Console commands</a></li><li><a href="tutorial/program-commands.html">Commands of a program</a></li><li><a href="tutorial/faster.html">A faster menu</a></li><li><a href="tutorial/whole-menu.html">A whole menu</a></li><li><a href="tutorial/base.html">A menu with base()</a></li><li><a href="tutorial/tree.html">A folder tree</a></li><li><a href="tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="syntax.html">Syntax</a></li>
+<li><details><summary><a href="menu/menu.html">Menu</a></summary><ul><li><a href="menu/when.html">When a row shows</a></li><li><a href="menu/look.html">How a row looks</a></li><li><a href="menu/place.html">Where a row stands</a></li><li><a href="menu/click.html">What a click does</a></li><li><a href="menu/windows.html">Windows' own rows</a></li><li><a href="menu/own.html">A menu of its own</a></li><li><a href="menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="settings.html">Settings</a></li>
+<li><details><summary><a href="theme/theme.html">Themes</a></summary><ul><li><a href="theme/background.html">Background</a></li><li><a href="theme/rows.html">Rows</a></li><li><a href="theme/frame.html">Frame and size</a></li><li><a href="theme/images.html">Pictures</a></li><li><a href="theme/banner.html">Banner</a></li><li><a href="theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="functions/functions.html">Functions</a></summary><ul><li><a href="functions/general.html">General</a></li><li><a href="functions/app.html">app</a></li><li><a href="functions/clipboard.html">clipboard</a></li><li><a href="functions/color.html">color</a></li><li><a href="functions/command.html">command</a></li><li><a href="functions/image.html">image</a></li><li><a href="functions/input.html">input</a></li><li><a href="functions/io.html">io</a></li><li><a href="functions/key.html">key</a></li><li><a href="functions/msg.html">msg</a></li><li><a href="functions/package.html">package</a></li><li><a href="functions/path.html">path</a></li><li><a href="functions/process.html">process</a></li><li><a href="functions/reg.html">reg</a></li><li><a href="functions/run.html">run</a></li><li><a href="functions/sel.html">sel</a></li><li><a href="functions/str.html">str</a></li><li><a href="functions/sys.html">sys</a></li><li><a href="functions/this.html">this</a></li><li><a href="functions/toast.html">toast</a></li><li><a href="functions/user.html">user</a></li><li><a href="functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="keywords.html">All keywords</a></li>
+<li><a href="enumerations.html">Enumerations</a></li>
+<li><a href="glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="windows-names/system-items.html">System items</a></li><li><a href="windows-names/properties.html">File properties</a></li><li><a href="windows-names/known-folders.html">Known folders</a></li><li><a href="windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="reshell-console.html" aria-current="page">reshell-console.exe</a></li>
+<li><a href="log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="comparison.html">Comparison</a></li>
+<li><a href="journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="reshell-consoleexe">reshell-console.exe</h1>
+<p>The program that puts ReShell in Explorer, takes it out, and tells its state. It has no window of its own: you write a command in
+<em>Terminal</em>, <em>PowerShell</em> or <em>Command Prompt</em>, and it answers there.</p>
+<div class="wide"><table><thead><tr><th>You want</th><th>Command</th></tr></thead><tbody>
+<tr><td><a href="#register">Put ReShell in Explorer</a></td><td><code>/register</code></td></tr>
+<tr><td><a href="#unregister">Take ReShell out</a></td><td><code>/unregister</code></td></tr>
+<tr><td><a href="#status">See what is registered, and which script is used</a></td><td><code>/status</code></td></tr>
+<tr><td><a href="#restart">Restart Explorer</a></td><td><code>/restart</code></td></tr>
+<tr><td><a href="#clean">Take Nilesoft Shell and ReShell 1.x away</a></td><td><code>/clean</code></td></tr>
+<tr><td><a href="#clearlog">Begin with an empty log</a></td><td><code>/clearlog</code></td></tr>
+<tr><td><a href="#early-load">ReShell in every menu, from the start of Explorer</a></td><td><code>/early-load=on</code>, <code>/early-load=off</code></td></tr>
+<tr><td><a href="#admin">ReShell when Explorer runs as administrator</a></td><td><code>/admin=on</code>, <code>/admin=off</code></td></tr>
+<tr><td><a href="#tray-autostart">The tray icon starts with Windows</a></td><td><code>/tray-autostart=on</code>, <code>/tray-autostart=off</code></td></tr>
+<tr><td><a href="#spy">Write down every menu and what its rows start</a></td><td><code>/spy</code>, <code>/spy=2</code></td></tr>
+<tr><td><a href="#store">Look at a command of Windows 11</a></td><td><code>/store=name</code></td></tr>
+<tr><td>A short help</td><td><code>/help</code></td></tr>
+</tbody></table></div>
+<h2 id="how-to-use-it">How to use it <a class="here" href="#how-to-use-it" aria-label="Link to this part">#</a></h2>
+<p>Open <em>Terminal</em> in the folder of ReShell: on the empty space of the folder, right-click → <em>Open in Terminal</em>. Then:</p>
+<pre class="powershell"><code>.\reshell-console.exe /status</code></pre>
+<ul>
+<li>PowerShell needs the <code>.\</code> in front when you are in the folder; <em>Command Prompt</em> does not. From another folder write the whole path:
+<code>&amp; &quot;C:\ReShell\reshell-console.exe&quot; /status</code>. The examples on this page are without it.</li>
+<li><code>/status</code>, <code>-status</code> and <code>--status</code> are the same; capital or small letters do not matter.</li>
+<li>One command at a time. <code>/nss=</code>, <code>/win11</code>, <code>/clean</code>, <code>/clearlog</code> and <code>/restart</code> can go with another command, as shown below. Write
+<code>/restart</code> last.</li>
+<li>It works for your user and needs no administrator. Where Windows asks for one, this page says so.</li>
+<li>For a <code>.bat</code> file, the exit code (<code>%errorlevel%</code>): <code>0</code> done, <code>1</code> it did not work, <code>2</code> a wrong command.</li>
+</ul>
+<hr>
+<h2 id="register">/register <a class="here" href="#register" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Puts ReShell in Explorer. Do it once, and again after you get a new version or move the folder of ReShell.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /register                                for you, with the script it finds
+reshell-console.exe /register /nss=&quot;D:\My scripts\my.nss&quot;    with this script
+reshell-console.exe /register /win11                         Windows 11's new menu stays within reach
+reshell-console.exe /register /clean                         first takes Nilesoft Shell and ReShell 1.x away
+reshell-console.exe /register /restart                       restarts Explorer without asking</code></pre>
+<ul>
+<li>Explorer sees the change after it is restarted. Without <code>/restart</code> it asks: <code>y</code> restarts it now.</li>
+<li>Explorer loads a copy, in <code>%LOCALAPPDATA%\ReShell</code>. So you can replace the files of ReShell while Explorer works, but the new ones are
+used only after a new <code>/register</code> and a restart.</li>
+<li>The script given with <code>/nss=</code> is remembered: the next <code>/register</code> does not need it. <code>/register /nss</code> forgets it. Without one,
+ReShell looks for <code>reshell.nss</code>, <a href="tutorial/migration.html#1-give-reshell-your-script">in these places</a>.</li>
+<li>The first time Windows asks for an administrator, for <a href="#early-load">/early-load</a>. Say <em>No</em> and ReShell still works, with the
+limits written there.</li>
+<li>On Windows 11 the new menu is switched off: every right-click opens ReShell. With <code>/win11</code> both stay, and
+<a href="settings.html#menuwin11-menuextended">settings.menu.win11</a> says when you see which. Write <code>/win11</code> at every <code>/register</code>.</li>
+<li>It also ends the protected mode (see <a href="#status">/status</a>).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="powershell"><code>reshell-console.exe /register /restart</code></pre>
+<p><strong>You should see:</strong> <em>Registered for this user</em>, the path of the main script, and the taskbar goes away for a moment. After that a
+right-click shows the menu of ReShell.</p>
+<hr>
+<h2 id="unregister">/unregister <a class="here" href="#unregister" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Takes ReShell out of Explorer: you have the menu of Windows again.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /unregister             your settings stay, for the next time
+reshell-console.exe /unregister /clean      everything of ReShell and of Nilesoft Shell goes out of the registry
+reshell-console.exe /unregister /restart    restarts Explorer without asking</code></pre>
+<ul>
+<li>Without <code>/clean</code> ReShell remembers the path of the script, and the values written with <a href="functions/app.html#appset-appget-appexists-appdelete">app.set</a>.</li>
+<li>With <code>/clean</code> it first saves what it takes away: see <a href="#clean">/clean</a>.</li>
+<li>Your scripts and the folder of ReShell stay where they are. Delete them yourself, if you want.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="powershell"><code>reshell-console.exe /unregister /restart</code></pre>
+<p><strong>You should see:</strong> <em>Unregistered</em>, and after the restart a right-click shows the menu of Windows.</p>
+<hr>
+<h2 id="status">/status <a class="here" href="#status" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Tells what is registered and which script is used. It changes nothing. Look here first when ReShell does not show.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Line</th><th>What it says</th></tr></thead><tbody>
+<tr><td><em>Registered for this user</em></td><td>The file that Explorer loads. <em>Not registered</em> — run <a href="#register">/register</a></td></tr>
+<tr><td><em>32-bit programs</em></td><td>Is ReShell also in <em>Open</em> and <em>Save as</em> of 32-bit programs</td></tr>
+<tr><td><em>Places</em></td><td>Where ReShell is: files, folders, drives, the desktop …</td></tr>
+<tr><td><em>Original files</em></td><td>The folder you registered from. <code>reshell.log</code> is there</td></tr>
+<tr><td><em>The classic menu of Windows 11</em></td><td><em>on</em>: every right-click opens the full menu, with ReShell</td></tr>
+<tr><td><em>Loaded with Explorer</em></td><td><a href="#early-load">/early-load</a></td></tr>
+<tr><td><em>Explorer runs as administrator</em></td><td><a href="#admin">/admin</a>. Shown only when it matters</td></tr>
+<tr><td><em>The tray icon</em></td><td><a href="#tray-autostart">/tray-autostart</a></td></tr>
+<tr><td><em>Main script</em></td><td>Which <code>.nss</code> file is used, and who said so</td></tr>
+<tr><td><em>The protected mode is ON</em></td><td>A program crashed 3 times in 2 minutes while ReShell worked on its menu, so ReShell leaves the menus alone. It ends when you change the script, sign in again, or run <code>/register</code></td></tr>
+<tr><td><em>Left from Nilesoft Shell or the old ReShell</em></td><td>What <a href="#clean">/clean</a> would take away</td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="powershell"><code>reshell-console.exe /status</code></pre>
+<p><strong>You should see:</strong> the lines above, with the paths of your computer.</p>
+<hr>
+<h2 id="restart">/restart <a class="here" href="#restart" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Closes Explorer and starts it again. The taskbar and the desktop go away for a moment, and the open windows of folders close.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /restart                alone
+reshell-console.exe /register /restart      after /register, /unregister or /clean: without asking</code></pre>
+<ul>
+<li>After you change your script you do not need it: ReShell reads the script again by itself, or at once with <strong>Ctrl + right-click</strong>.</li>
+<li>From a row of the menu: <a href="functions/command.html#commandrun-search-find-empty_recycle_bin-restart_explorer">command.restart_explorer</a>.</li>
+</ul>
+<hr>
+<h2 id="clean">/clean <a class="here" href="#clean" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Takes away what Nilesoft Shell and ReShell 1.x left in the registry, so that two programs do not change the same menu.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /clean                  Nilesoft Shell and ReShell 1.x
+reshell-console.exe /register /clean        the same, then registers ReShell 2.0
+reshell-console.exe /unregister /clean      ReShell 2.0 too: nothing stays in the registry</code></pre>
+<ul>
+<li>It first saves what it takes away in a <code>.reg</code> file, in the folder <code>backup</code> next to your script. Double-click that file to put it back. If
+the file cannot be written, nothing is taken away.</li>
+<li>Windows asks for an administrator once, when Shell was registered for all users.</li>
+<li>It deletes no files: the folder of Nilesoft Shell and your scripts stay.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="powershell"><code>reshell-console.exe /register /clean /restart</code></pre>
+<p><strong>You should see:</strong> the path of the <code>.reg</code> file, a line <em>taken away</em> for each thing, and then the lines of <code>/register</code>.</p>
+<hr>
+<h2 id="clearlog">/clearlog <a class="here" href="#clearlog" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Begins a new <a href="log.html">reshell.log</a>. Do it just before you repeat a problem: the log then has only that.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /clearlog               the log becomes reshell.old.log
+reshell-console.exe /clearlog /restart      the same, then restarts Explorer</code></pre>
+<ul>
+<li>The last log is kept as <code>reshell.old.log</code>; the one before it is gone.</li>
+<li>Explorer does not have to be restarted.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="powershell"><code>reshell-console.exe /clearlog</code></pre>
+<p><strong>You should see:</strong> <em>Clean log:</em> and the path of the log.</p>
+<hr>
+<h2 id="early-load">/early-load <a class="here" href="#early-load" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Explorer loads an ordinary menu extension at the first right-click on a file or a folder. With this on, ReShell is there from the
+start, and so in every menu: the empty space of <em>This PC</em> and <em>Recycle Bin</em>, the tree on the left, the taskbar.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /early-load=on
+reshell-console.exe /early-load=off</code></pre>
+<ul>
+<li>Without it ReShell comes to these places after your first right-click on a file or a folder.</li>
+<li><code>/register</code> turns it on by itself; you need it only if you said <em>No</em> to the administrator then.</li>
+<li>Windows asks for an administrator: it is one entry for the whole computer. Later registrations do not ask again.</li>
+<li>It works from the next start of Explorer: run <code>/restart</code> after it.</li>
+</ul>
+<hr>
+<h2 id="admin">/admin <a class="here" href="#admin" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+An Explorer that runs as administrator does not look at what is registered for your user only. This registers ReShell for it too.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /admin=on
+reshell-console.exe /admin=off</code></pre>
+<ul>
+<li>Most people never need it. Explorer runs so when <em>User Account Control</em> is off, and in <em>Windows Sandbox</em>; <code>/register</code> sees that
+and does it by itself.</li>
+<li>Windows asks for an administrator. Run <code>/restart</code> after it.</li>
+</ul>
+<hr>
+<h2 id="tray-autostart">/tray-autostart <a class="here" href="#tray-autostart" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>reshell-tray.exe</code> is a small icon next to the clock. It watches <code>reshell.log</code> and tells you when your script has an error. With this it
+starts together with Windows.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /tray-autostart=on
+reshell-console.exe /tray-autostart=off</code></pre>
+<ul>
+<li>It works from the next time you sign in. To have the icon now, start <code>reshell-tray.exe</code>. The menu of the icon has the same switch.</li>
+</ul>
+<hr>
+<h2 id="spy">/spy <a class="here" href="#spy" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Listens to the menus you open and writes them down. With <code>=2</code> also what a chosen row starts, as a ready line for your script.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /spy                          every menu that is shown
+reshell-console.exe /spy=2                        also what a chosen row starts
+reshell-console.exe /spy=2 /out=&quot;D:\my.log&quot;       writes in this file</code></pre>
+<ul>
+<li>It writes in <code>spy.log</code>, next to <code>reshell-console.exe</code>, after what is already there. <strong>Ctrl + C</strong> stops it.</li>
+<li>It does not see the rows of ReShell's own menu: switch ReShell off with <strong>Ctrl + Win + right-click</strong> first.</li>
+<li>How to make the commands of a program with it, step by step: <a href="tutorial/program-commands.html">The commands of a program</a>.</li>
+<li>⚠️ The file has the names of your files and folders. Look at it before you send it to somebody.</li>
+</ul>
+<hr>
+<h2 id="store">/store <a class="here" href="#store" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+For the curious: shows what Windows answers about one of its own commands of the new menu, for the files you give.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /store=Windows.CompressTo &quot;D:\a.txt&quot;                  its state and the commands under it
+reshell-console.exe /store=Windows.CompressTo /invoke=1.1 &quot;D:\a.txt&quot;      runs the first command under it</code></pre>
+<ul>
+<li>The files come last. Not every command gives its text outside the menu. The numbers for <code>/invoke=</code> are in what it shows: <code>1</code> is the command itself.</li>
+<li>In a script the same command is a row with <a href="menu/own.html#store">store=</a>.</li>
+</ul>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). In Shell the program is <code>shell.exe</code>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>/register</code>, <code>/unregister</code>, <code>/restart</code></td><td class="mid"><strong>=</strong></td><td><code>-register</code>, <code>-unregister</code>, <code>-restart</code></td></tr>
+<tr><td><code>/register</code> without an administrator (one question, once, for <code>/early-load</code>)</td><td class="mid"><strong>&gt;</strong></td><td>Needs an administrator</td></tr>
+<tr><td><code>/register</code> switches the new menu of Windows 11 off; <code>/win11</code> keeps it</td><td class="mid"><strong>≠</strong></td><td>The new menu stays, unless you add <code>-treat</code></td></tr>
+<tr><td>It writes its answers in the console, and an exit code says if it worked</td><td class="mid"><strong>≠</strong></td><td>Shows boxes; <code>-silent</code> hides them</td></tr>
+<tr><td><code>/nss=</code>: the script can be anywhere, with any name</td><td class="mid"><strong>🆕</strong></td><td><code>shell.nss</code> in the folder of Shell</td></tr>
+<tr><td><code>/status</code>, <code>/clean</code> with a backup, <code>/clearlog</code>, <code>/spy</code>, <code>/store</code></td><td class="mid"><strong>🆕</strong></td><td>None</td></tr>
+<tr><td>Buttons for register and unregister</td><td class="mid"><strong>&lt;</strong></td><td>A window, when you start <code>shell.exe</code> with nothing after it</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="windows-names/virtual-folders.html"><small>Previous</small>Virtual folders</a><a class="next" href="log.html"><small>Next</small>The log</a></footer>
+</main>
+<script src="site/site.js"></script>
+</body>
+</html>

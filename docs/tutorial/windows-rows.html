@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Change or hide Windows' own rows — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details open><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html" aria-current="page">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="change-or-hide-windows-own-rows">Change or hide Windows' own rows</h1>
+<p>The menu of Windows grows with every program you install. This lesson makes it yours: rows you never use go away, rows
+you rarely use wait for <strong>Shift</strong> or stand in a submenu, and the ones you use get a better name.</p>
+<p>You need two words: <code>remove</code> takes a row away, <code>modify</code> changes it. Everything they can do is in
+<a href="../menu/windows.html">Windows' own rows</a>.</p>
+<h2 id="steps">Steps <a class="here" href="#steps" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Step</th><th>What you learn</th></tr></thead><tbody>
+<tr><td><a href="#1-see-what-a-row-is-called">1. See what a row is called</a></td><td>The name to write in <code>find=</code></td></tr>
+<tr><td><a href="#2-take-a-row-away">2. Take a row away</a></td><td><code>remove(find='…')</code></td></tr>
+<tr><td><a href="#3-several-rows-in-any-language">3. Several rows, in any language</a></td><td><code>id.*</code></td></tr>
+<tr><td><a href="#4-only-with-shift">4. Only with Shift</a></td><td><code>where=</code></td></tr>
+<tr><td><a href="#5-rarely-used-rows-in-a-submenu">5. Rarely used rows in a submenu</a></td><td><code>modify(… menu='…')</code></td></tr>
+<tr><td><a href="#6-another-name-a-picture-another-place">6. Another name, a picture, another place</a></td><td><code>title=</code>, <code>image=</code>, <code>pos=</code></td></tr>
+<tr><td><a href="#7-inside-send-to">7. Inside Send to</a></td><td><code>in=</code></td></tr>
+<tr><td><a href="#8-out-of-a-submenu-into-the-main-menu">8. Out of a submenu, into the main menu</a></td><td><code>in=</code> with <code>menu='/'</code></td></tr>
+<tr><td><a href="#9-from-one-submenu-into-another">9. From one submenu into another</a></td><td><code>in=</code> with <code>menu='…'</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="1-see-what-a-row-is-called">1. See what a row is called <a class="here" href="#1-see-what-a-row-is-called" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A rule finds a row by its title. This line shows the title of every row as a tip.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">find</i>=<i class="s">'*'</i> <i class="p">tip</i>=this.name)</code></pre>
+<p><strong>You should see:</strong> right-click a file and keep the mouse on a row: a small box with its name, such as <em>Copy</em>. Take the
+line out again when you no longer need it.</p>
+<hr>
+<h2 id="2-take-a-row-away">2. Take a row away <a class="here" href="#2-take-a-row-away" aria-label="Link to this part">#</a></h2>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">remove</i>(<i class="p">find</i>=<i class="s">'give access to'</i>)
+<i class="k">remove</i>(<i class="p">find</i>=<i class="s">'&quot;share&quot;'</i>)</code></pre>
+<p><strong>You should see:</strong> no <em>Give access to</em>, no <em>Share</em>.</p>
+<ul>
+<li>Big and small letters are the same.</li>
+<li><code>'share'</code> is every row with <em>share</em> somewhere in its title; <code>'&quot;share&quot;'</code>, with the second quotes, is only <em>Share</em>. Use
+the second form for short words: <code>remove(find='open')</code> would take <em>Open with</em> and <em>Open in new window</em> too.</li>
+<li>The row comes back when you take the line out. Nothing in Windows is changed.</li>
+</ul>
+<hr>
+<h2 id="3-several-rows-in-any-language">3. Several rows, in any language <a class="here" href="#3-several-rows-in-any-language" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Windows' own commands have a fixed name, <code>id.…</code>: the English title with <code>_</code> in place of the spaces. It finds the row on
+a Windows in any language, so your script also works on another computer.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">remove</i>(<i class="p">where</i>=this.id(id.give_access_to, id.restore_previous_versions, id.cast_to_device))</code></pre>
+<p><strong>You should see:</strong> none of the three rows.</p>
+<ul>
+<li>All the names: <a href="../windows-names/system-items.html#all-the-names">System items</a>.</li>
+<li>Rows of other programs have no <code>id.…</code>: find them by title. Several titles in one rule: <code>find='winrar|7-zip'</code>.</li>
+</ul>
+<hr>
+<h2 id="4-only-with-shift">4. Only with Shift <a class="here" href="#4-only-with-shift" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>where=</code> is a condition. With <code>!key.shift()</code> the rule works only while Shift is <em>not</em> held: an ordinary right-click hides the
+rows, Shift + right-click shows them.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">remove</i>(<i class="p">find</i>=<i class="s">'restore previous versions|create shortcut'</i> <i class="p">where</i>=!key.shift())</code></pre>
+<p><strong>You should see:</strong> an ordinary right-click: the two rows are not there. Shift + right-click: they are.</p>
+<ul>
+<li>The same way for some files only: <code>where=sel.file.ext == '.txt'</code>.</li>
+</ul>
+<hr>
+<h2 id="5-rarely-used-rows-in-a-submenu">5. Rarely used rows in a submenu <a class="here" href="#5-rarely-used-rows-in-a-submenu" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Make a menu of your own and send rows of Windows into it. They keep their commands.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'More'</i> <i class="p">pos</i>=bottom <i class="p">image</i>=image.segoe(\uE712)) { }
+<i class="k">modify</i>(<i class="p">where</i>=this.id(id.give_access_to, id.restore_previous_versions, id.create_shortcut) <i class="p">menu</i>=<i class="s">'More'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>More</em> at the bottom, and in it the three rows. Where none of them is there, <em>More</em> is not shown.</p>
+<hr>
+<h2 id="6-another-name-a-picture-another-place">6. Another name, a picture, another place <a class="here" href="#6-another-name-a-picture-another-place" aria-label="Link to this part">#</a></h2>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">find</i>=id.copy <i class="p">title</i>=<i class="s">'Copy the file'</i> <i class="p">image</i>=image.segoe(\uE8C8))
+<i class="k">modify</i>(<i class="p">find</i>=id.delete <i class="p">keys</i>=[<i class="s">'Del'</i>, keys.danger])
+<i class="k">modify</i>(<i class="p">find</i>=id.properties <i class="p">pos</i>=top)</code></pre>
+<p><strong>You should see:</strong> <em>Copy the file</em> in place of <em>Copy</em>, <em>Del</em> in red on the right of <em>Delete</em>, and <em>Properties</em> first in
+the menu.</p>
+<ul>
+<li><code>image.segoe(…)</code> is a sign of the icon font of Windows; other pictures: <a href="../functions/image.html">image</a>.</li>
+<li>To make the whole row red, not only its keys: <code>style=style.danger</code> — <a href="../menu/look.html#style">style</a>.</li>
+<li>Later rules still find the row by the title Windows gave it: <em>Copy</em>, not <em>Copy the file</em>.</li>
+</ul>
+<hr>
+<h2 id="7-inside-send-to">7. Inside Send to <a class="here" href="#7-inside-send-to" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A rule looks only in the main menu. <code>in=</code> tells it to look in a submenu.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">remove</i>(<i class="p">in</i>=<i class="s">'Send to'</i> <i class="p">find</i>=<i class="s">'fax|mail'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Send to</em> without <em>Fax recipient</em> and <em>Mail recipient</em>.</p>
+<hr>
+<h2 id="8-out-of-a-submenu-into-the-main-menu">8. Out of a submenu, into the main menu <a class="here" href="#8-out-of-a-submenu-into-the-main-menu" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>in=</code> says where the row is now, <code>menu=</code> where it goes. <code>'/'</code> is the main menu. So the one row you use from a long submenu is
+a click nearer.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">in</i>=<i class="s">'Send to'</i> <i class="p">find</i>=<i class="s">'desktop'</i> <i class="p">menu</i>=<i class="s">'/'</i> <i class="p">pos</i>=top <i class="p">title</i>=<i class="s">'Shortcut on the desktop'</i>)
+<i class="k">modify</i>(<i class="p">in</i>=<i class="s">'7-Zip'</i> <i class="p">find</i>=<i class="s">'&quot;extract here&quot;'</i> <i class="p">menu</i>=<i class="s">'/'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Shortcut on the desktop</em> first in the menu, and no longer in <em>Send to</em>. With 7-Zip installed, on an
+archive: <em>Extract Here</em> in the main menu.</p>
+<hr>
+<h2 id="9-from-one-submenu-into-another">9. From one submenu into another <a class="here" href="#9-from-one-submenu-into-another" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The same two words; <code>menu=</code> is now the title of a submenu: one of yours, or one of Windows or of a program.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'More'</i> <i class="p">pos</i>=bottom <i class="p">image</i>=image.segoe(\uE712)) { }
+<i class="k">modify</i>(<i class="p">in</i>=<i class="s">'Send to'</i> <i class="p">find</i>=<i class="s">'mail'</i> <i class="p">menu</i>=<i class="s">'More'</i>)
+<i class="k">modify</i>(<i class="p">in</i>=<i class="s">'7-Zip'</i> <i class="p">find</i>=<i class="s">'add to archive'</i> <i class="p">menu</i>=<i class="s">'Send to'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Mail recipient</em> in <em>More</em> and no longer in <em>Send to</em>. With 7-Zip: <em>Add to archive…</em> in <em>Send to</em>.</p>
+<ul>
+<li>A submenu inside a submenu is written with <code>/</code>: <code>in='Send to/More'</code>, <code>menu='More/Rare'</code>.</li>
+</ul>
+<hr>
+<h2 id="when-it-does-not-work">When it does not work <a class="here" href="#when-it-does-not-work" aria-label="Link to this part">#</a></h2>
+<ul>
+<li><strong>The row is still there.</strong> Its title is not what you think: look with step 1. A title in another language needs that
+language, or <code>id.…</code>.</li>
+<li><strong>Too much is gone.</strong> The word is a part of other titles: use <code>'&quot;…&quot;'</code>.</li>
+<li><strong>The menu is still slow.</strong> A removed row is only not shown: the program that makes it has already been asked. To stop
+the program itself: <a href="faster.html">A faster menu</a>.</li>
+</ul>
+<footer><a class="previous" href="../tutorial/tutorial.html"><small>Previous</small>Tutorial</a><a class="next" href="../tutorial/commands.html"><small>Next</small>Your own commands</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

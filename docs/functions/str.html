@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>str — working with text — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html" aria-current="page">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="str--working-with-text">str — working with text</h1>
+<p>In programming, a piece of text is called a <strong>string</strong>: a file name, a folder path, a menu title — all
+of them are strings. The <code>str</code> functions take a string and give back something about it (how long it
+is, does it contain a word) or a changed copy of it (in upper case, without spaces at the ends).</p>
+<p>The original text is never changed. You always get a new one.</p>
+<blockquote>
+<p><strong>Two ways to write it.</strong> Most functions on this page can also be written after the text:
+<code>str.trim('  hello  ')</code> is the same as <code>'  hello  '.trim</code>, and they chain:
+<code>'  hello world  '.trim.capitalize</code>. After a property use brackets: <code>(sel.name).trim</code>.
+More in <a href="functions.html#two-ways-to-write-a-function">Two ways to write a function</a>.</p>
+</blockquote>
+<h2 id="all-str-functions">All str functions <a class="here" href="#all-str-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#strlen-strlength">str.len, str.length</a></td><td>How many characters a text has</td></tr>
+<tr><td><a href="#strupper-strlower-strcapitalize">str.upper, str.lower, str.capitalize</a></td><td>Change upper/lower case</td></tr>
+<tr><td><a href="#strtrim-strtrimstart-strtrimend">str.trim, str.trimstart, str.trimend</a></td><td>Remove spaces (or other characters) at the ends</td></tr>
+<tr><td><a href="#strempty-strnull">str.empty, str.null</a></td><td>Is the text empty?</td></tr>
+<tr><td><a href="#strget-strat-strset-strchar">str.get, str.at, str.set, str.char</a></td><td>Read or replace one character</td></tr>
+<tr><td><a href="#strsub-strleft-strright">str.sub, str.left, str.right</a></td><td>Take a part of a text</td></tr>
+<tr><td><a href="#strpadleft-strpadright-strpadding">str.padleft, str.padright, str.padding</a></td><td>Add characters before or after a text</td></tr>
+<tr><td><a href="#strequals-streq-strnot">str.equals, str.eq, str.not</a></td><td>Are two texts the same?</td></tr>
+<tr><td><a href="#strstart-strend-strcontains">str.start, str.end, str.contains</a></td><td>Does a text start with, end with, or contain another one?</td></tr>
+<tr><td><a href="#strfind-strfindlast">str.find, str.findlast</a></td><td>Where is a text inside another one?</td></tr>
+<tr><td><a href="#strreplace-strremove">str.replace, str.remove</a></td><td>Replace or remove part of a text</td></tr>
+<tr><td><a href="#strsplit-strjoin">str.split, str.join</a></td><td>Cut a text into a list, or glue a list into a text</td></tr>
+<tr><td><a href="#strformat-strfmt-strtag">str.format, str.fmt, str.tag</a></td><td>Build a text from parts</td></tr>
+<tr><td><a href="#strguid">str.guid</a></td><td>A new unique ID</td></tr>
+<tr><td><a href="#strencodeurl-strdecodeurl">str.encode.url, str.decode.url</a></td><td>Text in web addresses</td></tr>
+<tr><td><a href="#strres">str.res</a></td><td>A text from Windows itself, in the user's language</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="strlen-strlength">str.len, str.length <a class="here" href="#strlen-strlength" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Counts the characters in a text. Spaces count too. <code>'cat'</code> has 3 characters, <code>'black cat'</code> has 9.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.len(text) → number
+str.length(text) → number          same function, other name
+text.len                           method form</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text to measure. A number is turned into text first (<code>str.len(2024)</code> → <code>4</code>).</td></tr>
+</tbody></table></div>
+<ul>
+<li>Returns <code>0</code> for an empty text or when <code>text</code> is missing.</li>
+<li>Counts UTF-16 units, as Windows does: most characters count as 1, but an emoji such as 😀 counts as 2.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'len: '</i> + str.len(<i class="s">'black cat'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'len: '</i> + <i class="s">'black cat'</i>.len)</code></pre>
+<p><strong>You should see:</strong> two items, both <code>len: 9</code>.</p>
+<hr>
+<h2 id="strupper-strlower-strcapitalize">str.upper, str.lower, str.capitalize <a class="here" href="#strupper-strlower-strcapitalize" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>upper</code> writes the whole text in CAPITAL letters, <code>lower</code> in small letters. <code>capitalize</code> makes the first
+letter of every word capital and all the others small — like a title.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.upper(text) → string            text.upper
+str.lower(text) → string            text.lower
+str.capitalize(text) → string       text.capitalize</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text to change.</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>capitalize</code>: a new word starts after anything that is not a letter or a digit — a space, <code>-</code>, <code>_</code>,
+<code>.</code> and so on. <code>'my-file.txt'</code> → <code>'My-File.Txt'</code>.</li>
+<li>Works for every language that has capital letters: Latin with accents (<code>ä</code> → <code>Ä</code>), Cyrillic, Greek …
+Scripts without capital letters (Chinese, Japanese, Korean, Hindi, Arabic …) stay as they are.</li>
+<li>Comparing texts without regard to case (<code>==</code>, <code>str.equals</code>, <code>str.contains</code> …) follows the same rule:
+<code>'Отвори' == 'отвори'</code> is true.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=str.upper(<i class="s">'Hello World'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Hello World'</i>.lower)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'hELLO wORLD'</i>.capitalize)</code></pre>
+<p><strong>You should see:</strong> <code>HELLO WORLD</code>, <code>hello world</code>, <code>Hello World</code>.</p>
+<hr>
+<h2 id="strtrim-strtrimstart-strtrimend">str.trim, str.trimstart, str.trimend <a class="here" href="#strtrim-strtrimstart-strtrimend" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Removes the empty space at the ends of a text — like cleaning the spaces before and after a word you
+copied from somewhere. <code>trim</code> cleans both ends, <code>trimstart</code> only the beginning, <code>trimend</code> only the end.
+The spaces in the middle stay.</p>
+<p>You can also tell it which characters to remove instead of spaces: <code>str.trim('--abc--', '-')</code> → <code>abc</code>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.trim(text, chars?) → string          text.trim(chars?)
+str.trimstart(text, chars?) → string     text.trimstart(chars?)
+str.trimend(text, chars?) → string       text.trimend(chars?)</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text to clean.</td></tr>
+<tr><td><code>chars</code></td><td>string, optional</td><td>Which characters to remove. Without it: space, tab and line breaks.</td></tr>
+</tbody></table></div>
+<ul>
+<li>Without <code>chars</code> it also removes the no-break spaces (U+00A0, U+202F) that Windows puts, for
+example, between the thousands of a number.</li>
+<li><code>chars</code> is a <strong>set</strong>: every character in it is removed, in any order and any number of times.
+<code>str.trim('-=-abc-=-', '-=')</code> → <code>abc</code>.</li>
+<li>The middle of the text is never touched: <code>str.trim('  a  b  ')</code> → <code>'a  b'</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>The brackets <code>[</code> <code>]</code> are there so you can see where the spaces are.</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'['</i> + str.trim(<i class="s">'   abc   '</i>) + <i class="s">']'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'['</i> + str.trimstart(<i class="s">'   abc   '</i>) + <i class="s">']'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'['</i> + str.trimend(<i class="s">'   abc   '</i>) + <i class="s">']'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'['</i> + str.trim(<i class="s">'-=-abc-=-'</i>, <i class="s">'-='</i>) + <i class="s">']'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'['</i> + <i class="s">'   abc   '</i>.trim + <i class="s">']'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'['</i> + (sel.name).trim + <i class="s">']'</i>)</code></pre>
+<p><strong>You should see:</strong></p>
+<pre><code>[abc]
+[abc   ]
+[   abc]
+[abc]
+[abc]
+[the name of the file you right-clicked]</code></pre>
+<hr>
+<h2 id="strempty-strnull">str.empty, str.null <a class="here" href="#strempty-strnull" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Answers a yes/no question: is the text empty? An empty text has no characters at all — not even a
+space. The answer is <code>1</code> for yes and <code>0</code> for no.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.empty(text) → yes/no            text.empty
+str.null(text) → yes/no             same function, other name</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text to check.</td></tr>
+</tbody></table></div>
+<ul>
+<li>A text with only spaces is <strong>not</strong> empty: <code>str.empty(' ')</code> → <code>0</code>. To treat it as empty, trim it first:
+<code>str.empty(str.trim(' '))</code> → <code>1</code>.</li>
+<li>In a menu title a yes/no value is shown as <code>1</code> or <code>0</code>. Mostly it is used in a condition, for example
+<code>vis=str.empty(sel.name)</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'empty: '</i> + str.empty(<i class="s">''</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'empty: '</i> + str.empty(<i class="s">' '</i>))</code></pre>
+<p><strong>You should see:</strong> <code>empty: 1</code>, <code>empty: 0</code>.</p>
+<hr>
+<h2 id="strget-strat-strset-strchar">str.get, str.at, str.set, str.char <a class="here" href="#strget-strat-strset-strchar" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A text is a row of characters, and every character has a number — its <strong>position</strong>. Counting starts
+from <strong>0</strong>: in <code>Hello</code>, <code>H</code> is at 0, <code>e</code> at 1, and <code>o</code> at 4.
+<code>get</code> gives you the character at a position. <code>set</code> gives you a copy of the text with the character at
+that position replaced by another one.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.get(text, position) → string          text.get(position)
+str.at(text, position) → string           same as get
+str.set(text, position, char?) → string   text.set(position, char?)
+str.char(text, position, char?) → string  same as set</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text.</td></tr>
+<tr><td><code>position</code></td><td>number</td><td>Where; the first character is at 0.</td></tr>
+<tr><td><code>char</code></td><td>string, optional</td><td><code>set</code> only: the new character. Without it — a space. If it is longer, only its first character is used.</td></tr>
+</tbody></table></div>
+<ul>
+<li>A position outside the text: <code>get</code> gives an empty text, <code>set</code> gives the text unchanged.</li>
+<li>⚠️ In some old scripts <code>str.char</code> is used to <strong>read</strong> a character. In ReShell <code>str.char</code> is the same
+as <code>str.set</code>; to read, use <code>str.get</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'['</i> + str.get(<i class="s">'Hello'</i>, <i class="n">1</i>) + <i class="s">']'</i>)
+<i class="k">item</i>(<i class="p">title</i>=str.set(<i class="s">'Hello'</i>, <i class="n">0</i>, <i class="s">'J'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'['</i> + str.set(<i class="s">'Hello'</i>, <i class="n">0</i>) + <i class="s">']'</i>)</code></pre>
+<p><strong>You should see:</strong> <code>[e]</code>, <code>Jello</code>, <code>[ ello]</code>.</p>
+<hr>
+<h2 id="strsub-strleft-strright">str.sub, str.left, str.right <a class="here" href="#strsub-strleft-strright" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Take a piece of a text. <code>left</code> takes characters from the beginning, <code>right</code> from the end, and <code>sub</code>
+from any position in the middle. If you ask for more characters than there are, you get as many as
+there are.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.sub(text, start, count?) → string     text.sub(start, count?)
+str.left(text, count) → string            text.left(count)
+str.right(text, count) → string           text.right(count)</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text.</td></tr>
+<tr><td><code>start</code></td><td>number</td><td><code>sub</code>: where the piece starts; the first character is at 0. A negative number counts from the end: <code>-3</code> is the third character from the end.</td></tr>
+<tr><td><code>count</code></td><td>number</td><td>How many characters. <code>sub</code> without it: everything from <code>start</code> to the end.</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>str.left('abc', 5)</code> → <code>abc</code> and <code>str.right('abc', 5)</code> → <code>abc</code>: never more than the text has.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=str.sub(<i class="s">'Hello World'</i>, <i class="n">6</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.sub(<i class="s">'Hello World'</i>, <i class="n">0</i>, <i class="n">5</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.left(<i class="s">'Hello'</i>, <i class="n">2</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.right(<i class="s">'Hello'</i>, <i class="n">3</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Hello World'</i>.sub(<i class="n">6</i>, <i class="n">2</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.sub(<i class="s">'Hello'</i>, -<i class="n">3</i>))</code></pre>
+<p><strong>You should see:</strong> <code>World</code>, <code>Hello</code>, <code>He</code>, <code>llo</code>, <code>Wo</code>, <code>llo</code>.</p>
+<hr>
+<h2 id="strpadleft-strpadright-strpadding">str.padleft, str.padright, str.padding <a class="here" href="#strpadleft-strpadright-strpadding" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Add characters in front of a text, after it, or on both sides — for example zeros in front of a number
+(<code>7</code> → <code>007</code>) or dots after a name.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.padleft(text, count, char?) → string     text.padleft(count, char?)
+str.padright(text, count, char?) → string    text.padright(count, char?)
+str.padding(text, count, char?) → string     text.padding(count, char?)</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text.</td></tr>
+<tr><td><code>count</code></td><td>number</td><td>How many characters to <strong>add</strong> — not the length of the result.</td></tr>
+<tr><td><code>char</code></td><td>string, optional</td><td>What to add. Without it — a space.</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>count</code> is how many are added: <code>str.padleft('7', 2, '0')</code> → <code>007</code> (7 plus two zeros).</li>
+<li><code>padding</code> adds <code>count</code> characters on <strong>each</strong> side: <code>str.padding('ab', 2, '*')</code> → <code>**ab**</code>.</li>
+<li>The order <code>(text, char, count)</code> from Nilesoft Shell's documentation works too:
+<code>str.padleft('7', '0', 2)</code> → <code>007</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=str.padleft(<i class="s">'7'</i>, <i class="n">2</i>, <i class="s">'0'</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.padright(<i class="s">'ab'</i>, <i class="n">3</i>, <i class="s">'.'</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.padding(<i class="s">'ab'</i>, <i class="n">2</i>, <i class="s">'*'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'['</i> + str.padleft(<i class="s">'ab'</i>, <i class="n">2</i>) + <i class="s">']'</i>)</code></pre>
+<p><strong>You should see:</strong> <code>007</code>, <code>ab...</code>, <code>**ab**</code>, <code>[  ab]</code>.</p>
+<hr>
+<h2 id="strequals-streq-strnot">str.equals, str.eq, str.not <a class="here" href="#strequals-streq-strnot" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Are two texts the same? <code>equals</code> answers <code>1</code> (yes) or <code>0</code> (no); <code>not</code> answers the opposite.
+By default capital and small letters are treated as the same: <code>Hello</code> and <code>HELLO</code> are equal.
+You can also compare with a list: is the text the same as <strong>any</strong> of these?</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.equals(text, other, ignore_case?) → yes/no      text.equals(other, ignore_case?)
+str.eq(text, other, ignore_case?) → yes/no          same as equals
+str.not(text, other, ignore_case?) → yes/no         text.not(other, ignore_case?)</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text.</td></tr>
+<tr><td><code>other</code></td><td>string or list</td><td>What to compare with. <code>equals</code> with a list <code>['a', 'b']</code>: yes if any of them is the same.</td></tr>
+<tr><td><code>ignore_case</code></td><td>yes/no, optional</td><td><code>false</code> — capital and small letters are different. Without it: <code>true</code>.</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>'Hello' == 'hello'</code> gives the same answer as <code>str.equals('Hello', 'hello')</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'same: '</i> + str.equals(<i class="s">'Hello'</i>, <i class="s">'HELLO'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'same: '</i> + str.equals(<i class="s">'Hello'</i>, <i class="s">'HELLO'</i>, <i class="k">false</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'any: '</i> + str.equals(<i class="s">'b'</i>, [<i class="s">'a'</i>, <i class="s">'b'</i>]))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'not: '</i> + str.not(<i class="s">'a'</i>, <i class="s">'b'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>same: 1</code>, <code>same: 0</code>, <code>any: 1</code>, <code>not: 1</code>.</p>
+<hr>
+<h2 id="strstart-strend-strcontains">str.start, str.end, str.contains <a class="here" href="#strstart-strend-strcontains" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Does a text <strong>start</strong> with another text, <strong>end</strong> with it, or <strong>contain</strong> it anywhere? The answer is <code>1</code>
+(yes) or <code>0</code> (no). Capital and small letters are treated as the same, unless you say otherwise.
+Typical use: does a file name end with <code>.jpg</code>?</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.start(text, part, ignore_case?) → yes/no        text.start(part, ignore_case?)
+str.end(text, part, ignore_case?) → yes/no          text.end(part, ignore_case?)
+str.contains(text, part, ignore_case?) → yes/no     text.contains(part, ignore_case?)</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text to look in.</td></tr>
+<tr><td><code>part</code></td><td>string</td><td>What to look for.</td></tr>
+<tr><td><code>ignore_case</code></td><td>yes/no, optional</td><td><code>false</code> — capital and small letters are different. Without it: <code>true</code>.</td></tr>
+</tbody></table></div>
+<ul>
+<li>An empty <code>part</code> is always found: <code>str.start('abc', '')</code> → <code>1</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'start: '</i> + str.start(<i class="s">'Hello World'</i>, <i class="s">'hello'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'end: '</i> + str.end(<i class="s">'photo.JPG'</i>, <i class="s">'.jpg'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'end: '</i> + str.end(<i class="s">'photo.JPG'</i>, <i class="s">'.jpg'</i>, <i class="k">false</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'contains: '</i> + str.contains(<i class="s">'Hello World'</i>, <i class="s">'lo W'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>start: 1</code>, <code>end: 1</code>, <code>end: 0</code>, <code>contains: 1</code>.</p>
+<hr>
+<h2 id="strfind-strfindlast">str.find, str.findlast <a class="here" href="#strfind-strfindlast" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Where is a text inside another one? <code>find</code> gives the position of the <strong>first</strong> place it is found,
+<code>findlast</code> of the <strong>last</strong> one. Positions start from 0 (see <a href="#strget-strat-strset-strchar">str.get</a>).
+If it is not found, the answer is <code>-1</code>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.find(text, part, ignore_case?) → number         text.find(part, ignore_case?)
+str.findlast(text, part, ignore_case?) → number     text.findlast(part, ignore_case?)</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text to look in.</td></tr>
+<tr><td><code>part</code></td><td>string</td><td>What to look for.</td></tr>
+<tr><td><code>ignore_case</code></td><td>yes/no, optional</td><td><code>false</code> — capital and small letters are different. Without it: <code>true</code>.</td></tr>
+</tbody></table></div>
+<ul>
+<li>⚠️ In some old scripts the third value of <code>str.find</code> is a starting position. In ReShell and in Nilesoft
+Shell it is <code>ignore_case</code>. To search from a position, cut the text first:
+<code>str.find(str.sub(text, 5), part)</code> (the answer is then counted from position 5).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'find: '</i> + str.find(<i class="s">'Hello World'</i>, <i class="s">'o'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'findlast: '</i> + str.findlast(<i class="s">'Hello World'</i>, <i class="s">'o'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'find: '</i> + str.find(<i class="s">'Hello'</i>, <i class="s">'x'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>find: 4</code>, <code>findlast: 7</code>, <code>find: -1</code>.</p>
+<hr>
+<h2 id="strreplace-strremove">str.replace, str.remove <a class="here" href="#strreplace-strremove" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>replace</code> puts a new text in place of an old one, everywhere it is found — or only the first few times.
+<code>remove</code> takes characters out: either a piece from a position, or every character you list.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.replace(text, what, with, x?) → string     text.replace(what, with, x?)
+str.remove(text, start, count?) → string       text.remove(start, count?)
+str.remove(text, chars) → string               text.remove(chars)</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td>The text.</td></tr>
+<tr><td><code>what</code>, <code>with</code></td><td>string</td><td><code>replace</code>: what to look for and what to put in its place. <code>with</code> can be empty — then <code>what</code> is removed.</td></tr>
+<tr><td><code>x</code></td><td>yes/no or number, optional</td><td><code>replace</code>: <code>true</code> — capital and small letters are the same; a number — replace only that many, from the start. Without it: all, and case matters.</td></tr>
+<tr><td><code>start</code>, <code>count</code></td><td>number</td><td><code>remove</code>: from which position and how many characters. Without <code>count</code>: to the end.</td></tr>
+<tr><td><code>chars</code></td><td>string</td><td><code>remove</code>: every character in it is removed, wherever it is. Case matters.</td></tr>
+</tbody></table></div>
+<ul>
+<li>Note that <code>replace</code> pays attention to capital and small letters by default — unlike <code>equals</code>, <code>find</code>
+and the others. This is how it was in Nilesoft Shell too.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=str.replace(<i class="s">'a-b-c'</i>, <i class="s">'-'</i>, <i class="s">'+'</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.replace(<i class="s">'a-b-c'</i>, <i class="s">'-'</i>, <i class="s">'+'</i>, <i class="n">1</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.replace(<i class="s">'Hello'</i>, <i class="s">'hello'</i>, <i class="s">'Bye'</i>, <i class="k">true</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.<i class="k">remove</i>(<i class="s">'Hello'</i>, <i class="n">1</i>, <i class="n">3</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.<i class="k">remove</i>(<i class="s">'Hello'</i>, <i class="s">'l'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>a+b+c</code>, <code>a+b-c</code>, <code>Bye</code>, <code>Ho</code>, <code>Heo</code>.</p>
+<hr>
+<h2 id="strsplit-strjoin">str.split, str.join <a class="here" href="#strsplit-strjoin" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>split</code> cuts a text into pieces wherever a separator character is — like cutting <code>red,green,blue</code> at
+every comma into three words. The result is a <strong>list</strong>. <code>join</code> does the opposite: it glues several
+texts, or a list, into one text, with a separator between them.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.split(text, separator) → list
+str.join(value1, value2, …, separator) → string
+str.join(list, separator) → string</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>string</td><td><code>split</code>: the text to cut.</td></tr>
+<tr><td><code>separator</code></td><td>string</td><td><code>split</code>: where to cut — the whole separator: <code>', '</code> cuts at a comma followed by a space. <code>join</code>: what to put between the parts; it is always the <strong>last</strong> value.</td></tr>
+<tr><td><code>value1, value2 …</code> / <code>list</code></td><td>string or list</td><td><code>join</code>: what to glue; a list is joined part by part.</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>split</code> leaves out empty parts: <code>str.split('a,,b', ',')</code> gives two parts, <code>a</code> and <code>b</code>.</li>
+<li>The separator can be longer than one character: <code>str.split('a, b, c', ', ')</code> → <code>a</code>, <code>b</code>, <code>c</code> (without spaces).</li>
+<li>One part of the list is taken with <code>[position]</code>, counting from 0: <code>str.split('a,b,c', ',')[1]</code> → <code>b</code>.</li>
+<li><code>split</code> and <code>join</code> have no method form (<code>text.split</code> does not work).</li>
+<li>⚠️ Some old scripts write the separator <strong>first</strong>: <code>str.join(', ', a, b)</code>. In ReShell and in Nilesoft
+Shell the separator is the <strong>last</strong> value.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=str.join(str.split(<i class="s">'a,b,c'</i>, <i class="s">','</i>), <i class="s">' | '</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.split(<i class="s">'one two'</i>, <i class="s">' '</i>)[<i class="n">0</i>])
+<i class="k">item</i>(<i class="p">title</i>=str.join(<i class="s">'a'</i>, <i class="s">'b'</i>, <i class="s">'c'</i>, <i class="s">'-'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>a | b | c</code>, <code>one</code>, <code>a-b-c</code>.</p>
+<hr>
+<h2 id="strformat-strfmt-strtag">str.format, str.fmt, str.tag <a class="here" href="#strformat-strfmt-strtag" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Build a text from parts. <code>format</code> takes a pattern with numbered places <code>{0}</code>, <code>{1}</code> … and puts the
+values in them, in order. <code>tag</code> puts a text between two marks — for example between <code>&lt;b&gt;</code> and <code>&lt;/b&gt;</code>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.format(pattern, value0, value1, …) → string     pattern.format(value0, …)
+str.fmt(pattern, value0, value1, …) → string        same as format
+str.tag(text, open, close?) → string</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>pattern</code></td><td>string</td><td>The text with places <code>{0}</code>, <code>{1}</code> …; a place can be used more than once.</td></tr>
+<tr><td><code>value0, value1 …</code></td><td>any</td><td>What goes into <code>{0}</code>, <code>{1}</code> …</td></tr>
+<tr><td><code>text</code>, <code>open</code>, <code>close</code></td><td>string</td><td><code>tag</code>: the text, the mark before it and the mark after it. Without <code>close</code>, <code>open</code> is used on both sides.</td></tr>
+</tbody></table></div>
+<ul>
+<li>A place without a value stays as it is: <code>str.format('{0} {1}', 'a')</code> → <code>a {1}</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=str.format(<i class="s">'{0} and {1}'</i>, <i class="s">'cats'</i>, <i class="s">'dogs'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'{0} files'</i>.format(sel.count) <i class="p">mode</i>=<i class="s">'multiple'</i>)
+<i class="k">item</i>(<i class="p">title</i>=str.tag(<i class="s">'x'</i>, <i class="s">'*'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>cats and dogs</code>, the number of selected files followed by <code>files</code> (select 3 files → <code>3 files</code>), <code>*x*</code>.</p>
+<p>Without <code>mode='multiple'</code> an item is shown only when <strong>one</strong> file is selected — see <a href="../menu/when.html#mode">mode</a>.</p>
+<hr>
+<h2 id="strguid">str.guid <a class="here" href="#strguid" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Makes a new random ID — 32 letters and digits that are practically never the same twice. Useful when
+something needs a unique name.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.guid(style?) → string</code></pre>
+<div class="wide"><table><thead><tr><th><code>style</code></th><th>Result</th></tr></thead><tbody>
+<tr><td><code>0</code> or nothing</td><td><code>3F2504E04F8941D39A0C0305E82C3301</code></td></tr>
+<tr><td><code>1</code></td><td><code>3F2504E0-4F89-41D3-9A0C-0305E82C3301</code></td></tr>
+<tr><td><code>2</code></td><td><code>{3F2504E0-4F89-41D3-9A0C-0305E82C3301}</code></td></tr>
+<tr><td><code>3</code></td><td><code>(3F2504E0-4F89-41D3-9A0C-0305E82C3301)</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>A new value every time the menu is shown.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=str.guid(<i class="n">2</i>))</code></pre>
+<p><strong>You should see:</strong> something like <code>{3F2504E0-4F89-41D3-9A0C-0305E82C3301}</code> — different every time.</p>
+<hr>
+<h2 id="strencodeurl-strdecodeurl">str.encode.url, str.decode.url <a class="here" href="#strencodeurl-strdecodeurl" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Web addresses cannot contain spaces and many other characters, so they are written as codes:
+a space becomes <code>%20</code>. <code>encode.url</code> turns a text into this form — for example to search the web for a
+file name. <code>decode.url</code> turns it back.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.encode.url(text) → string
+str.decode.url(text) → string</code></pre>
+<ul>
+<li><code>encode.url</code> keeps letters a–z, A–Z, digits and <code>- _ . ~</code>; everything else becomes <code>%XX</code> (UTF-8, so
+every language works: <code>я</code> → <code>%D1%8F</code>).</li>
+<li><code>decode.url</code> also turns <code>+</code> into a space.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=str.encode.url(<i class="s">'a b&amp;c'</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.decode.url(<i class="s">'a%20b+c'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'search'</i> <i class="p">cmd</i>=<i class="s">'https://www.bing.com/search?q='</i> + str.encode.url(sel.name))</code></pre>
+<p><strong>You should see:</strong> <code>a%20b%26c</code>, <code>a b c</code>, and a <code>search</code> item that opens a web search for the file name.</p>
+<hr>
+<h2 id="strres">str.res <a class="here" href="#strres" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Windows keeps its own texts — <code>Desktop</code>, <code>Open</code>, <code>Properties</code> … — inside its program files, in every
+language it is installed in. <code>str.res</code> reads such a text, so your menu speaks the language of the
+user's Windows without you translating anything.</p>
+<p><strong>Technical</strong></p>
+<pre><code>str.res(id) → string                  from shell32.dll
+str.res(file, id) → string
+str.res('file,-id') → string          the form Windows writes in the registry</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>id</code></td><td>number</td><td>The number of the text in the file. <code>-21769</code> and <code>21769</code> are the same.</td></tr>
+<tr><td><code>file</code></td><td>string</td><td>The program file (<code>.dll</code> / <code>.exe</code>) that holds the text. Without it: <code>shell32.dll</code>.</td></tr>
+</tbody></table></div>
+<ul>
+<li>A text that does not exist gives an empty text.</li>
+<li>The numbers are not documented by Microsoft; you find them with resource viewers or in the registry
+(values such as <code>@%SystemRoot%\system32\shell32.dll,-21769</code>).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=str.res(<i class="n">21769</i>))
+<i class="k">item</i>(<i class="p">title</i>=str.res(<i class="s">'shell32.dll,-21769'</i>))</code></pre>
+<p><strong>You should see:</strong> twice the name of the desktop in your Windows language — <code>Desktop</code> in English,
+<code>Работен плот</code> in Bulgarian.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>Method form (<code>text.trim</code>) after text in quotes, a variable or a function result. Any number of methods in a chain: <code>'  ab  '.trim.upper.len</code></td><td class="mid"><strong>&gt;</strong></td><td>Method form only after a variable or a function result — not after text in quotes (<code>'abc'.upper</code> is not accepted)</td></tr>
+<tr><td><code>str.trim('-=-abc-=-', '-=')</code> → <code>abc</code>: <code>chars</code> is a set</td><td class="mid"><strong>&gt;</strong></td><td>→ <code>-abc-</code>: removes each character of <code>chars</code> only once, one after another, in the order written</td></tr>
+<tr><td>A typo in a function name: <code>reshell.log</code> suggests the right one (<code>did you mean '.trim'?</code>)</td><td class="mid"><strong>🆕</strong></td><td>No suggestion</td></tr>
+<tr><td><code>trim</code> without <code>chars</code> removes space, tab, line breaks and the no-break spaces U+00A0, U+0085, U+202F <em>(taken from Shell)</em></td><td class="mid"><strong>&gt;</strong></td><td>The same without U+202F (the narrow no-break space of newer Windows)</td></tr>
+<tr><td><code>upper</code> / <code>lower</code> / <code>capitalize</code> and comparing without case: every language with capital letters (<code>'абв'.upper</code> → <code>АБВ</code>)</td><td class="mid"><strong>&gt;</strong></td><td>Only the English letters a–z: <code>'абв'.upper</code> → <code>абв</code>, and <code>'Отвори' == 'отвори'</code> is false</td></tr>
+<tr><td><code>capitalize</code>: a word starts after anything that is not a letter or a digit</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>len</code>: emoji count as 2</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>empty</code> and <code>null</code> are one function</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>set</code> at a position outside the text: the text stays as it is</td><td class="mid"><strong>&gt;</strong></td><td>Writes outside the text in memory — may crash Explorer</td></tr>
+<tr><td><code>set</code> without <code>char</code> puts a space</td><td class="mid"><strong>&gt;</strong></td><td>Puts an invisible zero character — the text looks cut at that place</td></tr>
+<tr><td><code>str.right('abc', 5)</code> → <code>abc</code></td><td class="mid"><strong>&gt;</strong></td><td>→ empty</td></tr>
+<tr><td><code>sub</code> with a negative <code>start</code> counts from the end: <code>str.sub('Hello', -3)</code> → <code>llo</code></td><td class="mid"><strong>&gt;</strong></td><td>→ empty</td></tr>
+<tr><td><code>str.equals</code>, <code>start</code>, <code>end</code>, <code>contains</code>, <code>find</code>, <code>findlast</code>: without regard to case unless the last value is <code>false</code></td><td class="mid"><strong>=</strong></td><td>The same (but case only for a–z, see above)</td></tr>
+<tr><td><code>str.start('abc', '')</code> → <code>1</code>: every text starts with an empty one</td><td class="mid"><strong>≠</strong></td><td>→ <code>0</code></td></tr>
+<tr><td><code>str.remove('Hello', 'l')</code> → <code>Heo</code>: removes every <code>l</code></td><td class="mid"><strong>&gt;</strong></td><td>One character is read as a position (<code>l</code> = 108): nothing is removed</td></tr>
+<tr><td><code>str.remove('Hello', 'lo')</code> removes only these characters, case matters</td><td class="mid"><strong>≠</strong></td><td>Case does not matter: <code>str.remove('Hello', 'ho')</code> → <code>ell</code></td></tr>
+<tr><td><code>str.replace(text, what, with, 1)</code>: a number says how many to replace</td><td class="mid"><strong>🆕</strong></td><td>Only <code>true</code>/<code>false</code> (case); a number is read as yes/no for the case</td></tr>
+<tr><td><code>padleft</code> / <code>padright</code> / <code>padding</code> accept <code>(text, count, char)</code> and <code>(text, char, count)</code></td><td class="mid"><strong>&gt;</strong></td><td>Only <code>(text, count, char)</code>. The form <code>(text, char, count)</code> from Shell's own documentation adds nothing</td></tr>
+<tr><td><code>count</code> = how many characters are added</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>str.split('a,,b', ',')</code> → <code>a</code>, <code>b</code>: empty parts are left out</td><td class="mid"><strong>&gt;</strong></td><td>→ one part <code>a,b</code>: two separators in a row are glued into the text</td></tr>
+<tr><td><code>split</code> cuts at the whole separator (<code>', '</code>) and keeps the spaces around the parts</td><td class="mid"><strong>&gt;</strong></td><td>Only the first character of the separator counts; trims the spaces around each part</td></tr>
+<tr><td><code>join</code>: the separator is the last value; a list is joined with it too</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>str.format</code> / <code>str.fmt</code>: <code>{0}</code>, <code>{1}</code> … are replaced</td><td class="mid"><strong>&gt;</strong></td><td>Return nothing in the official versions. They work only in an unofficial test build, 1.9.19, that was never released (<a href="https://github.com/RubicBG/Nilesoft-Shell-Snippets/blob/main/Setup%20Version/Experimental/shell.v1.9.19-latest.zip">download</a>)</td></tr>
+<tr><td><code>str.encode.url</code></td><td class="mid"><strong>🆕</strong></td><td>Does not exist</td></tr>
+<tr><td><code>str.decode.url('%D1%8F')</code> → <code>я</code>: any language (UTF-8)</td><td class="mid"><strong>&gt;</strong></td><td>→ two wrong characters: each <code>%XX</code> becomes one character</td></tr>
+<tr><td><code>guid</code> styles 0–3</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>tag</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>str.res</code>: the same three forms, and <code>@{package…}</code> texts of Store apps</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>str.hash</code> — not carried over</td><td class="mid"><strong>≠</strong></td><td>Exists in the code, not documented: the number Shell uses inside to recognize a menu item by its title</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/sel.html"><small>Previous</small>sel</a><a class="next" href="../functions/sys.html"><small>Next</small>sys</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

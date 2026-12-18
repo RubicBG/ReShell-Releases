@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>process — programs that are running — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html" aria-current="page">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="process--programs-that-are-running">process — programs that are running</h1>
+<p>Is a program open now; in which program is the menu.</p>
+<h2 id="all-process-functions">All process functions <a class="here" href="#all-process-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#processis_started">process.is_started</a></td><td>Is a program running</td></tr>
+<tr><td><a href="#processname-path-id-handle-is_explorer">process.name, .path, .id, .handle, .is_explorer</a></td><td>The program the menu is in</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="processis_started">process.is_started <a class="here" href="#processis_started" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Is this program running now — to show a row only then, or not to start it twice.</p>
+<p><strong>Technical</strong></p>
+<pre><code>process.is_started(name) → true / false</code></pre>
+<ul>
+<li><code>name</code> — the name of the file with <code>.exe</code>, as in <em>Task Manager → Details</em>. Capital and small letters are the same.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i> <i class="p">checked</i>=process.is_started(<i class="s">'notepad.exe'</i>) <i class="p">type</i>=<i class="s">'desktop'</i>
+    <i class="p">cmd</i>=<i class="k">if</i>(process.is_started(<i class="s">'notepad.exe'</i>), msg(<i class="s">'It is already open'</i>), run(<i class="s">'notepad.exe'</i>)))</code></pre>
+<p><strong>You should see:</strong> the first click on the desktop row opens Notepad; next time the row has a check mark and the click only
+shows the message.</p>
+<hr>
+<h2 id="processname-path-id-handle-is_explorer">process.name, .path, .id, .handle, .is_explorer <a class="here" href="#processname-path-id-handle-is_explorer" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+In which program the menu was opened. Most often this is Explorer, but the windows <em>Open</em> and <em>Save as</em> of other programs
+have the menu too.</p>
+<p><strong>Technical</strong></p>
+<pre><code>process.name → its name: explorer.exe
+process.path → its path: C:\Windows\explorer.exe
+process.id → its number in Task Manager (PID)
+process.handle → a number for programmers
+process.is_explorer → true in Explorer</code></pre>
+<ul>
+<li><code>process.used</code> is the same as <a href="app.html#appused-appprocess">app.used</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'This menu is in: '</i> + process.name <i class="p">tip</i>=process.path)</code></pre>
+<p><strong>You should see:</strong> <code>This menu is in: explorer.exe</code> on the desktop; in the window <em>Open</em> of another program — its name.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>Everything on this page</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/path.html"><small>Previous</small>path</a><a class="next" href="../functions/reg.html"><small>Next</small>reg</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

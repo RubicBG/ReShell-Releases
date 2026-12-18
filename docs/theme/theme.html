@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Themes — how the menu looks — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details open><summary><a href="../theme/theme.html" aria-current="page">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="themes--how-the-menu-looks">Themes — how the menu looks</h1>
+<p>The theme says how ReShell draws its menu: colors, sizes, fonts, the frame, the effect behind the menu, the animation.
+What the menu does (where it is shown, how long it waits) is in <a href="../settings.html">Settings</a>.</p>
+<p>Without a theme ReShell looks like the theme <code>modern</code> of Nilesoft Shell, light or dark as Windows is, on Windows 10 as
+well. You write only what you want different.</p>
+<h2 id="pages">Pages <a class="here" href="#pages" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Page</th><th>What you find there</th></tr></thead><tbody>
+<tr><td><a href="#how-the-theme-is-written">How the theme is written</a></td><td><code>theme { … }</code> or <code>theme.name = value</code>; read the theme back</td></tr>
+<tr><td><a href="#dark-light-name">dark, light, name</a></td><td>A light or a dark menu, whatever Windows says</td></tr>
+<tr><td><a href="#isdark-islight-ishighcontrast-mode-dpi">isdark, islight, ishighcontrast, mode, dpi</a></td><td>What the menu is drawn with now</td></tr>
+<tr><td><a href="background.html">Background</a></td><td><code>background.*</code>: the color, the effect of Windows behind the menu, gradients</td></tr>
+<tr><td><a href="rows.html">Rows</a></td><td><code>item.*</code>, <code>font.*</code>, <code>keys.*</code>, <code>view</code>, <code>separator.*</code>, <code>symbol.*</code>: the rows and their text; <code>style.*</code>: a look with a name, for single rows</td></tr>
+<tr><td><a href="frame.html">Frame and size</a></td><td><code>border.*</code>, <code>shadow.*</code>, <code>layout.*</code></td></tr>
+<tr><td><a href="images.html">Pictures</a></td><td><code>image.*</code>: the size, colors and place of the pictures</td></tr>
+<tr><td><a href="banner.html">Banner</a></td><td><code>banner.*</code>: the band beside a group of rows (<code>expanded=2</code>)</td></tr>
+<tr><td><a href="animation.html">Animation</a></td><td><code>animation.*</code>: how the menu opens</td></tr>
+<tr><td><a href="../settings.html#tip">Notes</a></td><td><code>tip.*</code>: also written as <code>theme.tip.*</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="how-the-theme-is-written">How the theme is written <a class="here" href="#how-the-theme-is-written" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The theme goes in a <code>theme</code> block, or one line each with <code>theme.</code> in front. You write only what you want different; the
+rest stays as ReShell draws it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme { name = value  name2 = value2 }
+theme { border { size = 2 } }          a block in a block is the same as border.size
+theme.name = value                     one line
+theme.name                             in an expression: the value the menu is drawn with</code></pre>
+<ul>
+<li>A name ReShell does not know is written in <code>reshell.log</code> and left out.</li>
+<li>A value can be an expression: <code>theme.font.size = sel.count &gt; 1 ? 14 : 12</code>.</li>
+<li>Inside the <code>theme</code> block, <code>theme.name</code> is the value <strong>before</strong> the script: <code>font.size = theme.font.size + 2</code> makes
+the text 2 bigger than ReShell's own size.</li>
+<li>Outside it, <code>theme.name</code> is the value the menu is drawn with: what you wrote, else ReShell's own.</li>
+<li>Sizes are in pixels at 100 % scale; Windows' scale (125 %, 150 % …) is added on top.</li>
+<li>Colors are written as in the rest of the script: <code>#0078D4</code>, <code>color.red</code>, <code>color.rgb(0, 120, 212)</code> … (<a href="../functions/color.html">color functions</a>)</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">dark</i> = <i class="k">true</i>
+    font { <i class="p">size</i> = <i class="n">16</i> }
+}
+<i class="k">theme</i><i class="p">.border.size</i> = <i class="n">2</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Dark '</i> + <i class="k">theme</i>.dark)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Font '</i> + <i class="k">theme</i>.font.size + <i class="s">', border '</i> + <i class="k">theme</i>.border.size)</code></pre>
+<p><strong>You should see:</strong> a dark menu with <em>Dark 1</em> and <em>Font 16, border 2</em>, with bigger text and a thicker frame.</p>
+<p><img src="../images/theme/written.png" alt="a dark menu with bigger text"></p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">font.size</i> = <i class="k">theme</i>.font.size + <i class="n">4</i>
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Font '</i> + <i class="k">theme</i>.font.size)</code></pre>
+<p><strong>You should see:</strong> <em>Font 18</em> on Windows 11: ReShell's own size (14) and 4 more. On Windows 10 ReShell takes the size
+of Windows' menus (usually 12): <em>Font 16</em>.</p>
+<hr>
+<h2 id="dark-light-name">dark, light, name <a class="here" href="#dark-light-name" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The menu is light or dark as Windows is. Say which one you want, and it stays so whatever Windows does.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.dark = true          dark; false: light
+theme.light = true         light; false: dark
+theme.name = 'dark'        the same; 'light' for light</code></pre>
+<ul>
+<li>Without any of them the menu is light or dark as Windows' apps are (<strong>Settings → Personalization → Colors →
+Choose your mode</strong>).</li>
+<li>When two of them are written, <code>dark</code> wins over <code>light</code>, and both win over <code>name</code>.</li>
+<li><code>theme.dark</code> can be a condition: <code>theme.dark = keys.shift()</code> is dark only while Shift is held.</li>
+<li>With Windows' <strong>Contrast themes</strong> on, the menu has Windows' colors and the theme of the script is left out: whoever
+needs that must be able to read the menu.</li>
+<li><code>theme.name</code> takes only <code>'light'</code> and <code>'dark'</code>. Other names (<code>'modern'</code>, <code>'classic'</code> …) change nothing.</li>
+</ul>
+<p><strong>Why there are no named themes</strong><br>
+In Shell, <code>theme.name</code> picks a ready theme (<code>modern</code>, <code>classic</code>, <code>white</code>, <code>black</code> …) and the script changes it from
+there. Nearly everyone starts from <code>modern</code>, so in ReShell <code>modern</code> is the menu without a script. And every value of
+the theme can be read back (<code>theme.border.radius</code>, <code>theme.item.back.select</code> …): you can see what the menu is drawn
+with and change exactly that, with no ready theme to remember. The names of Shell's themes (<code>theme.auto</code>, <code>theme.system</code>,
+<code>theme.classic</code>, <code>theme.white</code>, <code>theme.black</code>, <code>theme.modern</code>, <code>theme.custom</code>, <code>theme.highcontrast</code>) still exist as
+numbers, so old scripts that use them in an expression keep working.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i><i class="p">.name</i> = <i class="s">'dark'</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Dark '</i> + <i class="k">theme</i>.isdark + <i class="s">', light '</i> + <i class="k">theme</i>.islight)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy'</i>)</code></pre>
+<p><strong>You should see:</strong> a dark menu with <em>Dark 1, light 0</em> and <em>Copy</em>.</p>
+<p><img src="../images/theme/dark.png" alt="a dark menu"></p>
+<hr>
+<h2 id="isdark-islight-ishighcontrast-mode-dpi">isdark, islight, ishighcontrast, mode, dpi <a class="here" href="#isdark-islight-ishighcontrast-mode-dpi" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+What the menu is drawn with now, to use in a title or a condition.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.isdark               1 when the menu is dark, else 0; also theme.dark outside the theme block
+theme.islight              1 when the menu is light, else 0; also theme.light
+theme.ishighcontrast       1 when Windows' Contrast themes are on
+theme.mode                 1 dark, 0 light
+theme.dpi                  Windows' scale as a DPI: 96 at 100 %, 120 at 125 %, 144 at 150 %</code></pre>
+<ul>
+<li><code>theme.dpi</code> is the scale of the main screen, the one <code>sys.screen.width</code> measures. <code>sys.screen.width / (theme.dpi / 96)</code> is the width of the screen in the sizes of the theme.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Scale '</i> + <i class="k">theme</i>.dpi * <i class="n">100</i> / <i class="n">96</i> + <i class="s">' %'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Dark mode'</i> <i class="p">where</i>=<i class="k">theme</i>.isdark)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Light mode'</i> <i class="p">where</i>=<i class="k">theme</i>.islight)</code></pre>
+<p><strong>You should see:</strong> <em>Scale 100 %</em> (or the scale of your screen: 125 %, 150 % …) and <em>Dark mode</em> or <em>Light mode</em>, as
+Windows' apps are.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell) and the words its released
+<code>shell.dll</code> 1.9.18 and 1.9.19 know.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>theme { … }</code>, <code>theme.name = value</code>, blocks in blocks</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>Inside <code>theme { }</code>, <code>theme.name</code> is the value before the script</td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td>Without a theme: Shell's <code>modern</code></td><td class="mid"><code>=</code></td><td><code>theme.name = 'modern'</code></td></tr>
+<tr><td><code>theme.name</code>: only light or dark; every value can be read back instead</td><td class="mid"><code>≠</code></td><td>Named themes: <code>auto</code>, <code>classic</code>, <code>white</code>, <code>black</code>, <code>modern</code> …</td></tr>
+<tr><td><code>theme.dark</code>, <code>theme.light</code> read back: 1 or 0</td><td class="mid"><code>≠</code></td><td>The numbers of the named themes (7, 8)</td></tr>
+<tr><td><code>theme.isdark</code>, <code>islight</code>, <code>ishighcontrast</code>, <code>dpi</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../settings.html"><small>Previous</small>Settings</a><a class="next" href="../theme/background.html"><small>Next</small>Background</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

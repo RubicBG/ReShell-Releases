@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>sel — what you right-clicked — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html" aria-current="page">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="sel--what-you-right-clicked">sel — what you right-clicked</h1>
+<p><code>sel</code> is short for <strong>selection</strong>: the files, folders or drives you selected before the right click. The
+<code>sel</code> functions tell you about them — their paths, names, kind, how many there are — so a menu item can
+show only for the right files and pass them to a program.</p>
+<p>When you right-click the <strong>empty space</strong> of a folder, the selection is the folder itself:
+<code>sel.path</code> is the open folder, and <code>sel.back</code> is <code>1</code>.</p>
+<blockquote>
+<p><strong>Two kinds of answers.</strong> Most <code>sel</code> functions answer about <strong>one</strong> object — the first selected
+(<code>sel.path</code>, <code>sel.name</code>). Those with a plural name answer about <strong>all</strong> of them, as one text
+(<code>sel.paths</code>, <code>sel.names</code>, <code>sel.files</code>).</p>
+</blockquote>
+<blockquote>
+<p><strong>Brackets are optional</strong> where nothing is given: <code>sel.path</code> and <code>sel.path()</code> are the same.</p>
+</blockquote>
+<h2 id="the-examples-on-this-page">The examples on this page <a class="here" href="#the-examples-on-this-page" aria-label="Link to this part">#</a></h2>
+<p>Open <code>C:\Windows</code> in Explorer. &quot;Right-click <code>notepad.exe</code>&quot; means select only that file. &quot;Select three&quot;
+means click <code>notepad.exe</code>, then hold <strong>Ctrl</strong> and click <code>win.ini</code> and the folder <code>System32</code>, then
+right-click one of them.</p>
+<p>Examples that need several selected objects use <code>mode=multiple</code>, so the item is shown for them.</p>
+<h2 id="quotes-and-separators">Quotes and separators <a class="here" href="#quotes-and-separators" aria-label="Link to this part">#</a></h2>
+<p>Many <code>sel</code> functions take the same two optional values: <code>(quote, separator)</code>.</p>
+<div class="wide"><table><thead><tr><th>Value</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>quote</code></td><td>Puts marks around each path: <code>1</code> or <code>true</code> → <code>&quot;…&quot;</code>, <code>2</code> → <code>'…'</code>, any text → that text. Without it: no marks.</td></tr>
+<tr><td><code>separator</code></td><td>What goes between the paths, when there are several. Without it: one space.</td></tr>
+</tbody></table></div>
+<p>A program gets a path with spaces right only in quotes: <code>sel(true)</code> gives <code>&quot;C:\My Files\a.txt&quot;</code>.
+Functions whose name ends in <code>.quote</code> put <code>&quot;</code> by themselves: <code>sel.path.quote</code>.</p>
+<h2 id="all-sel-functions">All sel functions <a class="here" href="#all-sel-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#sel-seln-selget">sel, sel[n], sel.get</a></td><td>The paths of all selected objects, or of one</td></tr>
+<tr><td><a href="#selpath-selraw-selshort">sel.path, sel.raw, sel.short</a></td><td>The path of the selected object</td></tr>
+<tr><td><a href="#selname-seltitle-selfileext">sel.name, sel.title, sel.file.ext</a></td><td>Its name, the name without extension, the extension</td></tr>
+<tr><td><a href="#selparent-seldir-selroot-selworkdir">sel.parent, sel.dir, sel.root, sel.workdir</a></td><td>The folder it is in, the drive</td></tr>
+<tr><td><a href="#selcount-selmode">sel.count, sel.mode</a></td><td>How many are selected</td></tr>
+<tr><td><a href="#seltype-selback">sel.type, sel.back</a></td><td>What kind of object it is</td></tr>
+<tr><td><a href="#selreadonly-selhidden">sel.readonly, sel.hidden</a></td><td>Its attributes</td></tr>
+<tr><td><a href="#selpaths-selfiles-seldirs-selroots-selnamespaces">sel.paths, sel.files, sel.dirs, sel.roots, sel.namespaces</a></td><td>All of them, or only the files, only the folders …</td></tr>
+<tr><td><a href="#selnames-seltitles-selexts-seltypes-selshorts">sel.names, sel.titles, sel.exts, sel.types, sel.shorts</a></td><td>A list of one part of each</td></tr>
+<tr><td><a href="#sellnk">sel.lnk</a></td><td>Where a selected shortcut points to</td></tr>
+<tr><td><a href="#selmeta">sel.meta</a></td><td>A property Windows keeps for a file</td></tr>
+<tr><td><a href="#seldrop">sel.drop</a></td><td>Where dragged files are dropped</td></tr>
+<tr><td><a href="#seltofile">sel.tofile</a></td><td>All selected paths, written in a file</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sel-seln-selget">sel, sel[n], sel.get <a class="here" href="#sel-seln-selget" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>sel</code> alone is the path of every selected object, one after another — what you give to a program to
+open them all. <code>sel[0]</code> is only the first, <code>sel[1]</code> the second, and so on.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel(quote?, separator?, slash?) → string     all paths
+sel[n](quote?, slash?) → string              the path of object n (0 = the first)
+sel.get(n, quote?) → string                  the same; also: sel.index(n, mark?), sel.i(n, mark?)</code></pre>
+<ul>
+<li><code>slash</code>: a text that replaces every <code>\</code> in the paths: <code>sel(0, ' ', '/')</code> → <code>C:/Windows/notepad.exe</code>.</li>
+<li><code>sel[n]</code> works with the other functions too: <code>sel.name[1]</code> is the name of the second object.</li>
+<li>A number past the last object gives empty.</li>
+<li><code>sel.index</code> takes the marks as text only: <code>sel.index(0, '&quot;')</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Select three:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=sel <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=sel(<i class="k">true</i>, <i class="s">', '</i>) <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=sel[<i class="n">1</i>] <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=sel.name[<i class="n">2</i>] <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'One per line'</i> <i class="p">mode</i>=multiple <i class="p">cmd</i>=msg(sel(<i class="s">'\&quot;'</i>, <i class="s">&quot;\n&quot;</i>, <i class="s">'&gt;'</i>)))</code></pre>
+<p><strong>You should see:</strong></p>
+<ul>
+<li><code>C:\Windows\notepad.exe C:\Windows\win.ini C:\Windows\System32</code></li>
+<li><code>&quot;C:\Windows\notepad.exe&quot;, &quot;C:\Windows\win.ini&quot;, &quot;C:\Windows\System32&quot;</code></li>
+<li><code>C:\Windows\win.ini</code></li>
+<li><code>System32</code></li>
+<li><code>One per line</code>: a click shows a message with three lines, <code>\&quot;C:&gt;Windows&gt;notepad.exe\&quot;</code>,
+<code>\&quot;C:&gt;Windows&gt;win.ini\&quot;</code>, <code>\&quot;C:&gt;Windows&gt;System32\&quot;</code>. Between single quotes <code>\</code> is an ordinary
+character, so the mark is the two characters <code>\&quot;</code>; <code>&quot;\n&quot;</code> is a new line; <code>&gt;</code> takes the place of every <code>\</code>.</li>
+</ul>
+<p>The order is the order of the selection; the item you right-clicked is not always the first.</p>
+<hr>
+<h2 id="selpath-selraw-selshort">sel.path, sel.raw, sel.short <a class="here" href="#selpath-selraw-selshort" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The whole path of the selected object. <code>raw</code> is the path as Windows knows it inside — the same for
+files, but different for virtual places such as This PC. <code>short</code> is the old 8-character form.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.path(quote?, slash?) → string     also: sel.full, sel.item
+sel.path.quote → string               the path in &quot;…&quot;
+sel.path.name → string                its name (= sel.name)
+sel.path.title → string               its name without extension (= sel.title)
+sel.path.len → number                 how many characters; also: sel.len, sel.length, sel.item.len
+sel.raw(quote?) → string              the parsing name: ::{20D04FE0-3AEA-1069-A2D8-08002B30309D} for This PC
+sel.short → string                    C:\PROGRA~1 — empty when Windows keeps no short names</code></pre>
+<ul>
+<li><code>sel.path(0, '/')</code> → <code>C:/Windows/notepad.exe</code>: the second value replaces every <code>\</code>.</li>
+<li>The forms with <code>.len</code> or <code>.length</code> give the length of that text.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click <code>notepad.exe</code>:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=sel.path)
+<i class="k">item</i>(<i class="p">title</i>=sel.path.quote)
+<i class="k">item</i>(<i class="p">title</i>=sel.path(<i class="n">0</i>, <i class="s">'/'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'length: '</i> + sel.path.len)</code></pre>
+<p><strong>You should see:</strong> <code>C:\Windows\notepad.exe</code>, <code>&quot;C:\Windows\notepad.exe&quot;</code>, <code>C:/Windows/notepad.exe</code>,
+<code>length: 22</code>.</p>
+<hr>
+<h2 id="selname-seltitle-selfileext">sel.name, sel.title, sel.file.ext <a class="here" href="#selname-seltitle-selfileext" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>name</code> is the file name with its extension, <code>title</code> without it, <code>file.ext</code> only the extension with its
+dot. For a folder, the name is the folder's name; for a drive, its letter.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.name → string          also: sel.file, sel.file.name
+sel.title → string         also: sel.file.title
+sel.file.ext → string      .exe — empty for folders and drives</code></pre>
+<ul>
+<li>All of them have <code>.len</code> / <code>.length</code>: <code>sel.file.ext.len</code> → <code>4</code>.</li>
+<li>The extension starts at the last dot: the title of <code>archive.tar.gz</code> is <code>archive.tar</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click <code>notepad.exe</code>:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=sel.name)
+<i class="k">item</i>(<i class="p">title</i>=sel.title)
+<i class="k">item</i>(<i class="p">title</i>=sel.file.ext)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Edit '</i> + sel.title + <i class="s">' in Notepad'</i> <i class="p">find</i>=<i class="s">'.txt|.ini|.log'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=sel.path.quote)</code></pre>
+<p><strong>You should see:</strong> <code>notepad.exe</code>, <code>notepad</code>, <code>.exe</code>. The last item is not there — it is only for
+<code>.txt</code>, <code>.ini</code> and <code>.log</code> files. Right-click <code>win.ini</code>: it shows <code>Edit win in Notepad</code>.</p>
+<hr>
+<h2 id="selparent-seldir-selroot-selworkdir">sel.parent, sel.dir, sel.root, sel.workdir <a class="here" href="#selparent-seldir-selroot-selworkdir" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>parent</code> is the folder the selected objects are in. <code>dir</code> is the selected folder itself, or — for a
+file — the folder it is in: the right place to start a program. <code>root</code> is the drive.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.parent(quote?) → string        also: sel.location
+sel.parent.name → string           the name of that folder
+sel.parent.quote → string          in &quot;…&quot;
+sel.dir(quote?) → string           a folder: itself; a file: its parent; also: sel.directory
+sel.dir.quote → string
+sel.root → string                  C: — the drive letter, without \
+sel.workdir → string               where a command starts; also: sel.curdir, sel.currentdirectory</code></pre>
+<ul>
+<li><code>sel.parent(1)</code> puts <code>&quot;</code> around the path whatever mark is given.</li>
+<li>On empty space <code>sel.workdir</code> is the open folder; else it is the parent.</li>
+<li><code>sel.parent.raw</code>: the parsing name of the parent, as <code>sel.raw</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click the folder <code>System32</code>:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=sel.parent)
+<i class="k">item</i>(<i class="p">title</i>=sel.parent.name)
+<i class="k">item</i>(<i class="p">title</i>=sel.dir)
+<i class="k">item</i>(<i class="p">title</i>=sel.root)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Command prompt here'</i> <i class="p">cmd</i>=<i class="s">'cmd.exe'</i> <i class="p">dir</i>=sel.dir)</code></pre>
+<p><strong>You should see:</strong> <code>C:\Windows</code>, <code>Windows</code>, <code>C:\Windows\System32</code> (a folder: itself), <code>C:</code>, and an
+item that opens a command prompt in <code>C:\Windows\System32</code>. On <code>notepad.exe</code> <code>sel.dir</code> is <code>C:\Windows</code>.</p>
+<hr>
+<h2 id="selcount-selmode">sel.count, sel.mode <a class="here" href="#selcount-selmode" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>count</code> is how many objects are selected. <code>mode</code> says the same in words: one, several of one kind,
+several of different kinds.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.count → number
+sel.mode → number          see mode.* in Enumerations</code></pre>
+<div class="wide"><table><thead><tr><th><code>sel.mode</code></th><th>When</th></tr></thead><tbody>
+<tr><td><code>mode.none</code> (0)</td><td>Nothing selected</td></tr>
+<tr><td><code>mode.single</code> (1)</td><td>One object, or the empty space of a folder</td></tr>
+<tr><td><code>mode.multi_unique</code> (2)</td><td>Several, all of one kind: only <code>.txt</code> files, only folders</td></tr>
+<tr><td><code>mode.multi_single</code> (3)</td><td>Several files with different extensions, or drives of different kinds</td></tr>
+<tr><td><code>mode.multiple</code> (4)</td><td>Several of different groups: files and folders together</td></tr>
+</tbody></table></div>
+<ul>
+<li>The numbers and the names are in <a href="../enumerations.html#mode--how-many-are-selected">Enumerations → mode</a>.</li>
+<li>On the empty space of a folder <code>sel.count</code> is <code>1</code>: the folder itself.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Select three:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'selected: '</i> + sel.count <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'mode: '</i> + sel.mode <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'several kinds'</i> <i class="p">mode</i>=multiple <i class="p">vis</i>=sel.mode == mode.multiple)</code></pre>
+<p><strong>You should see:</strong> <code>selected: 3</code>, <code>mode: 4</code>, <code>several kinds</code>. Select only <code>notepad.exe</code> and <code>win.ini</code>:
+<code>mode: 3</code> (files with different extensions), and <code>several kinds</code> is gone.</p>
+<hr>
+<h2 id="seltype-selback">sel.type, sel.back <a class="here" href="#seltype-selback" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>type</code> is the kind of the selected object — a file, a folder, a hard disk, a USB stick — as a number.
+<code>sel.type(…)</code> asks a question instead: is there an object of this kind among the selected?
+<code>back</code> is <code>1</code> when you clicked the empty space of a folder.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.type → number              the kind of the first object: type.file, type.dir, type.fixed …
+sel.type(kind) → 1/0           is any selected object of this kind (or of this group)?
+sel.back → 1/0                 the empty space of a folder, a drive or the desktop</code></pre>
+<ul>
+<li>Compare <code>sel.type</code> with <code>==</code> for an exact kind: <code>sel.type == type.file</code>.</li>
+<li>For a group use <code>sel.type(…)</code>: <code>sel.type(type.drive)</code> is true for every kind of drive,
+<code>sel.type(type.back)</code> for the empty space of any folder. Why there are two ways:
+<a href="../enumerations.html#groups-inside-groups-typedrive-and-typeback">Enumerations → Groups inside groups</a>.</li>
+<li>On empty space <code>sel.type</code> is <code>type.back.X</code>: <code>type.back.dir</code> (102) in a folder.</li>
+<li>All the kinds and their numbers: <a href="../enumerations.html#type--what-was-clicked">Enumerations → type</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'type: '</i> + sel.type <i class="p">type</i>=<i class="s">'*'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'a file'</i> <i class="p">type</i>=<i class="s">'*'</i> <i class="p">vis</i>=sel.type == type.file)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'a folder is selected'</i> <i class="p">type</i>=<i class="s">'*'</i> <i class="p">mode</i>=multiple <i class="p">vis</i>=sel.type(type.dir))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'empty space'</i> <i class="p">type</i>=<i class="s">'*'</i> <i class="p">vis</i>=sel.back)</code></pre>
+<p><strong>You should see:</strong> right-click <code>notepad.exe</code> → <code>type: 1</code>, <code>a file</code>. Select three →
+<code>a folder is selected</code> (one of them is <code>System32</code>). Right-click the empty space of <code>C:\Windows</code> →
+<code>type: 102</code>, <code>empty space</code>.</p>
+<hr>
+<h2 id="selreadonly-selhidden">sel.readonly, sel.hidden <a class="here" href="#selreadonly-selhidden" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Is the selected file read-only? Is it hidden?</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.readonly → 1/0
+sel.hidden → 1/0</code></pre>
+<ul>
+<li>They answer for the first selected object; <code>sel.hidden[1]</code> for the second.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'read-only'</i> <i class="p">vis</i>=sel.readonly)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'hidden'</i> <i class="p">vis</i>=sel.hidden)</code></pre>
+<p><strong>You should see:</strong> on most files nothing. Right-click a file whose <em>Properties</em> has <em>Read-only</em> ticked:
+<code>read-only</code>. With hidden files shown in Explorer, right-click one: <code>hidden</code>.</p>
+<hr>
+<h2 id="selpaths-selfiles-seldirs-selroots-selnamespaces">sel.paths, sel.files, sel.dirs, sel.roots, sel.namespaces <a class="here" href="#selpaths-selfiles-seldirs-selroots-selnamespaces" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+All selected paths as one text — or only those of one kind: only the files, only the folders, only the
+drives, only the virtual places (This PC, Recycle Bin …). Each has <code>.count</code>: how many of that kind.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.paths(quote?, separator?) → string           all; .count, .quote, .name, .title
+sel.files(quote?, separator?) → string           only files; .count, .quote, .name, .title, .ext
+sel.dirs(quote?, separator?) → string            only folders; also: sel.directories; .count, .quote, .name, .title
+sel.roots(separator?) → string                   only drives; also: sel.drivers; .count
+sel.namespaces(quote?, separator?) → string      only virtual places; .count</code></pre>
+<ul>
+<li><code>.name</code>, <code>.title</code>, <code>.ext</code>: that part of each one, instead of the whole path.</li>
+<li><code>.quote</code>: each one in <code>&quot;…&quot;</code>.</li>
+<li><code>sel.files('|')</code> — one text alone is the separator, not the marks.</li>
+<li><code>sel.roots</code> puts no marks.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Select three:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=sel.files <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'files: '</i> + sel.files.count + <i class="s">', folders: '</i> + sel.dirs.count <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=sel.files.name(<i class="n">0</i>, <i class="s">' + '</i>) <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=sel.dirs.quote <i class="p">mode</i>=multiple)</code></pre>
+<p><strong>You should see:</strong></p>
+<ul>
+<li><code>C:\Windows\notepad.exe C:\Windows\win.ini</code></li>
+<li><code>files: 2, folders: 1</code></li>
+<li><code>notepad.exe + win.ini</code></li>
+<li><code>&quot;C:\Windows\System32&quot;</code></li>
+</ul>
+<hr>
+<h2 id="selnames-seltitles-selexts-seltypes-selshorts">sel.names, sel.titles, sel.exts, sel.types, sel.shorts <a class="here" href="#selnames-seltitles-selexts-seltypes-selshorts" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+One part of every selected object, in one text: all the names, all the names without extension, all the
+extensions, all the kinds, all the short paths.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.names(quote?, separator?) → string      every name; .count
+sel.titles(quote?, separator?) → string     every name without extension; .count
+sel.exts(quote?, separator?) → string       the extension of every file; .count = how many files
+sel.types(quote?, separator?) → string      the type.* number of every object; .count
+sel.shorts(quote?, separator?) → string     every short path; .count</code></pre>
+<ul>
+<li><code>names</code>, <code>titles</code> and <code>types</code> include folders and drives, not only files.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Select three:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=sel.names(<i class="n">0</i>, <i class="s">', '</i>) <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=sel.exts <i class="p">mode</i>=multiple)
+<i class="k">item</i>(<i class="p">title</i>=sel.types(<i class="n">0</i>, <i class="s">','</i>) <i class="p">mode</i>=multiple)</code></pre>
+<p><strong>You should see:</strong> <code>notepad.exe, win.ini, System32</code>, <code>.exe .ini</code>, <code>1,1,2</code>.</p>
+<hr>
+<h2 id="sellnk">sel.lnk <a class="here" href="#sellnk" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+When the selected file is a shortcut, where does it point, with which arguments, in which folder does it
+start? The same answers as <a href="path.html#pathlnk">path.lnk</a>, for the selected file.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.lnk → string           the target; also: sel.lnk.target, sel.lnktarget
+sel.lnk.args → string
+sel.lnk.raw → string       target and arguments as one command line
+sel.lnk.dir → string       the start folder; also: sel.lnk.location
+sel.lnk.icon → string      'file,index'
+sel.lnk.type → number      1 file, 2 folder, 3 drive, 0 the target does not exist</code></pre>
+<p><strong>Try it</strong></p>
+<p>Right-click a shortcut on your desktop:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open the target folder'</i> <i class="p">find</i>=<i class="s">'.lnk'</i> <i class="p">cmd</i>=path.parent(sel.lnk))</code></pre>
+<p><strong>You should see:</strong> the item only on shortcuts; a click opens the folder of the program the shortcut
+starts.</p>
+<hr>
+<h2 id="selmeta">sel.meta <a class="here" href="#selmeta" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Windows keeps many facts about a file besides its name: the size, the author of a document, the size of
+a picture, the length of a song. <code>meta</code> reads one of them by its name.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.meta(property) → string</code></pre>
+<ul>
+<li><code>property</code> is the name Windows gives it: <code>System.Size</code>, <code>System.Image.Dimensions</code>,
+<code>System.Media.Duration</code>, <code>System.Author</code> … <code>System.</code> may be left out: <code>sel.meta('Size')</code>.</li>
+<li>Which names give something, and on which files: <a href="../windows-names/properties.html">Properties</a>.</li>
+<li>Empty when the file has no such property.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click a picture:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'size: '</i> + sel.meta(<i class="s">'Image.Dimensions'</i>) <i class="p">find</i>=<i class="s">'.jpg|.png'</i>)</code></pre>
+<p><strong>You should see:</strong> <code>size:</code> and the width and height of your picture, as Explorer shows them in <em>Properties → Details</em>.</p>
+<hr>
+<h2 id="seldrop">sel.drop <a class="here" href="#seldrop" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+When you drag files with the <strong>right</strong> mouse button and let go, Windows shows a menu: <em>Copy here</em>, <em>Move
+here</em> … <code>sel.drop</code> is the folder you dropped them on. <code>sel</code> is still the dragged files.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.drop → string           also: sel.dest</code></pre>
+<ul>
+<li>Empty when the menu was not opened by dragging.</li>
+<li>Works in the file list of Explorer; not on the desktop and not in the folder tree on the left.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Dropped on '</i> + path.name(sel.drop) <i class="p">vis</i>=sel.drop != <i class="s">''</i> <i class="p">mode</i>=multiple
+     <i class="p">cmd</i>=msg(sel.count + <i class="s">' objects dropped on '</i> + sel.drop))</code></pre>
+<p><strong>You should see:</strong> drag some files with the right button onto a folder: <code>Dropped on &lt;folder&gt;</code> is in the
+menu, and a click tells how many objects you dragged and the whole path of the folder.</p>
+<hr>
+<h2 id="seltofile">sel.tofile <a class="here" href="#seltofile" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Writes the paths of all selected objects in a text file, one per line, and gives the path of that file.
+Some programs take a list of files that way, when there are too many for a command line.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sel.tofile(quote?, separator?, file?) → string</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>quote</code></td><td>text or 1/0</td><td>Marks around each path: a text, or <code>true</code> for <code>&quot;</code>.</td></tr>
+<tr><td><code>separator</code></td><td>string</td><td>Between the paths. Without it: a new line.</td></tr>
+<tr><td><code>file</code></td><td>string</td><td>Where to write. Without it: <code>%TEMP%\shell-selections.txt</code>.</td></tr>
+</tbody></table></div>
+<ul>
+<li>The file is written in UTF-8, so any language in the names stays right.</li>
+<li>Use it in <code>cmd=</code> or <code>args=</code>: the file is written when the item is clicked.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Select three:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'List in Notepad'</i> <i class="p">mode</i>=multiple <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=sel.tofile())</code></pre>
+<p><strong>You should see:</strong> Notepad opens a file with the three paths, one per line.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>sel</code>, <code>sel[n]</code>, <code>sel.path</code>, <code>sel.name</code>, <code>sel.title</code>, <code>sel.file.ext</code>, <code>sel.parent</code>, <code>sel.dir</code>, <code>sel.count</code>, <code>sel.mode</code>, <code>.len</code>, <code>.quote</code>, the quote and separator values</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>sel.files</code>, <code>sel.dirs</code>, <code>sel.paths</code>, <code>sel.roots</code>, <code>sel.namespaces</code> and their <code>.count</code>, <code>.name</code>, <code>.title</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>sel.type(type.drive)</code>: is any selected object of this kind or group</td><td class="mid"><strong>&gt;</strong></td><td>Reads the value as the place of a selected object (0 = the first) and gives the kind of that object: the question is never asked</td></tr>
+<tr><td><code>sel.names</code>, <code>sel.titles</code>, <code>sel.types</code>: every selected object</td><td class="mid"><strong>&gt;</strong></td><td><code>names</code> and <code>titles</code> only files: folders are left out; <code>types</code> gives nothing</td></tr>
+<tr><td><code>sel.item</code>: the path, as <code>sel.path</code></td><td class="mid"><strong>&gt;</strong></td><td>The text <code>@sel.item</code></td></tr>
+<tr><td><code>sel.drop</code> / <code>sel.dest</code>: where dragged files are dropped</td><td class="mid"><strong>🆕</strong></td><td>Does not exist</td></tr>
+<tr><td><code>sel.lnk.args</code>, <code>sel.lnk.raw</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>sel.tofile</code>: UTF-8, a new line between the paths</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>sel.meta('Size')</code>: <code>System.</code> may be left out</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>sel.root</code> → <code>C:</code></td><td class="mid"><strong>≠</strong></td><td>→ <code>C:\</code></td></tr>
+<tr><td><code>sel.dir.name</code> gives the name without extension, as <code>sel.dir.title</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/run.html"><small>Previous</small>run</a><a class="next" href="../functions/str.html"><small>Next</small>str</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

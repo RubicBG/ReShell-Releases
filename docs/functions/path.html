@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>path — working with file and folder paths — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html" aria-current="page">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="path--working-with-file-and-folder-paths">path — working with file and folder paths</h1>
+<p>A <strong>path</strong> is the address of a file or a folder: <code>C:\Windows\notepad.exe</code>. It is made of parts — the
+drive (<code>C:</code>), the folders (<code>Windows</code>), the name (<code>notepad.exe</code>), and in the name the extension (<code>.exe</code>).</p>
+<p>The <code>path</code> functions do two kinds of work:</p>
+<ul>
+<li><strong>Take a path apart or put one together</strong> — the name, the folder it is in, a new extension. They only
+work with the text: the file does not have to exist.</li>
+<li><strong>Ask Windows about a path</strong> — does it exist, is it a file or a folder, what is in a folder, where does
+a shortcut point to.</li>
+</ul>
+<blockquote>
+<p><strong><code>path</code> or <code>sel</code>?</strong> For what you right-clicked, <code>sel</code> already has the answers: <code>sel.name</code>, <code>sel.title</code>,
+<code>sel.parent</code> … Use <code>path</code> for any other path — one you wrote, one from a setting, one from a shortcut.
+<code>path.name(sel.path)</code> and <code>sel.name</code> give the same.</p>
+</blockquote>
+<blockquote>
+<p><strong>One way to write them.</strong> The <code>path</code> functions are written only as <code>path.name('C:\a.txt')</code>, not after
+the value. See <a href="functions.html#two-ways-to-write-a-function">Two ways to write a function</a>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Backslashes.</strong> Between single quotes <code>\</code> stays as it is: <code>'C:\Windows'</code>. Between double quotes <code>\</code> starts a
+special character, so every <code>\</code> is written twice: <code>&quot;C:\\Windows&quot;</code>. The examples here use single quotes.</p>
+</blockquote>
+<h2 id="all-path-functions">All path functions <a class="here" href="#all-path-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#pathname-pathtitle-pathfileext">path.name, path.title, path.file.ext</a></td><td>The name, the name without extension, the extension</td></tr>
+<tr><td><a href="#pathparent-pathlocation">path.parent, path.location</a></td><td>The folder a path is in</td></tr>
+<tr><td><a href="#pathroot">path.root</a></td><td>The drive</td></tr>
+<tr><td><a href="#pathcombine-pathjoin">path.combine, path.join</a></td><td>Put parts together</td></tr>
+<tr><td><a href="#pathseparator-pathsep">path.separator, path.sep</a></td><td><code>\</code> or <code>/</code></td></tr>
+<tr><td><a href="#pathisabsolute-pathisrelative-pathisroot-pathisclsid-pathisexe">path.isabsolute, path.isrelative, path.isroot, path.isclsid, path.isexe</a></td><td>Questions about the text of a path</td></tr>
+<tr><td><a href="#pathremove_extension-pathrename_extension-pathadd_extension">path.remove_extension, path.rename_extension, path.add_extension</a></td><td>Change the extension</td></tr>
+<tr><td><a href="#pathquote_spaces-pathargs-pathremove_args">path.quote_spaces, path.args, path.remove_args</a></td><td>Quotes and command lines</td></tr>
+<tr><td><a href="#pathcompact">path.compact</a></td><td>A long path, made short to show</td></tr>
+<tr><td><a href="#pathwsl">path.wsl</a></td><td>The path as Linux (WSL) sees it</td></tr>
+<tr><td><a href="#pathfull-pathrelative-pathshort-pathcurdir">path.full, path.relative, path.short, path.curdir</a></td><td>Other forms of a path</td></tr>
+<tr><td><a href="#pathexists-pathisfile-pathisdir-pathempty-pathtype">path.exists, path.isfile, path.isdir, path.empty, path.type</a></td><td>Does it exist, and what is it?</td></tr>
+<tr><td><a href="#pathfiles">path.files</a></td><td>What is in a folder</td></tr>
+<tr><td><a href="#pathlnk">path.lnk</a></td><td>Where a shortcut points to</td></tr>
+<tr><td><a href="#pathlnkcreate">path.lnk.create</a></td><td>Make a shortcut</td></tr>
+<tr><td><a href="#pathfilebox-pathfilesave_box-pathdirbox-pathdirboxl">path.file.box, path.file.save_box, path.dir.box, path.dir.boxl</a></td><td>Let the user choose a file or a folder</td></tr>
+<tr><td><a href="#pathgetknownfolder-pathpackage">path.getknownfolder, path.package</a></td><td>Where Windows keeps a folder or an app</td></tr>
+<tr><td><a href="#pathrefresh-pathrefreshdir">path.refresh, path.refresh.dir</a></td><td>Tell Explorer that something changed</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="pathname-pathtitle-pathfileext">path.name, path.title, path.file.ext <a class="here" href="#pathname-pathtitle-pathfileext" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>name</code> is the last part of a path: the file name with its extension, or the name of the last folder.
+<code>title</code> is the same without the extension. <code>file.ext</code> is only the extension, with its dot.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.name(path) → string         also: path.file, path.file.name, path.dir.name, path.directory.name
+path.title(path) → string        also: path.file.title, path.dir.title, path.directory.title
+path.file.ext(path) → string</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>string</td><td>Any path. It does not have to exist.</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>\</code> and <code>/</code> both count as separators.</li>
+<li>The extension starts at the <strong>last</strong> dot: the title of <code>archive.tar.gz</code> is <code>archive.tar</code>.</li>
+<li>A name that starts with a dot and has no other one (<code>.gitignore</code>) has no extension: its title is the
+whole name.</li>
+<li>For a drive the name is its letter: <code>path.name('D:\')</code> → <code>D</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.name(<i class="s">'C:\Windows\notepad.exe'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.title(<i class="s">'C:\Windows\notepad.exe'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.file.ext(<i class="s">'C:\Windows\notepad.exe'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.title(<i class="s">'C:\Backup\archive.tar.gz'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>notepad.exe</code>, <code>notepad</code>, <code>.exe</code>, <code>archive.tar</code>.</p>
+<hr>
+<h2 id="pathparent-pathlocation">path.parent, path.location <a class="here" href="#pathparent-pathlocation" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The folder that holds a file or a folder — the path without its last part.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.parent(path) → string          also: path.location
+path.parent.name(path) → string     the name of that folder; also: path.location.name
+path.parent.title(path) → string    also: path.location.title</code></pre>
+<ul>
+<li>The parent of a folder right on a drive is the drive, with its <code>\</code>: <code>path.parent('C:\Windows')</code> → <code>C:\</code>.</li>
+<li>The parent of a drive is the drive itself: <code>path.parent('C:\')</code> → <code>C:\</code>.</li>
+<li>A name without any folder has no parent: <code>path.parent('a.txt')</code> → empty.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.parent(<i class="s">'C:\Windows\System32\notepad.exe'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.parent.name(<i class="s">'C:\Windows\System32\notepad.exe'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.parent(<i class="s">'C:\Windows'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>C:\Windows\System32</code>, <code>System32</code>, <code>C:\</code>.</p>
+<hr>
+<h2 id="pathroot">path.root <a class="here" href="#pathroot" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The drive a path is on.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.root(path) → string</code></pre>
+<ul>
+<li>The drive letter with its colon, <strong>without</strong> <code>\</code>: <code>path.root('C:\Windows')</code> → <code>C:</code>.
+To get <code>C:\</code>, add it: <code>path.root(sel.path) + '\'</code>.</li>
+<li>A path without a drive letter — a network path <code>\\server\share</code>, a relative path — gives empty.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.root(<i class="s">'D:\Photos\2024\sea.jpg'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'['</i> + path.root(<i class="s">'\\server\share\a.txt'</i>) + <i class="s">']'</i>)</code></pre>
+<p><strong>You should see:</strong> <code>D:</code> and <code>[]</code>.</p>
+<hr>
+<h2 id="pathcombine-pathjoin">path.combine, path.join <a class="here" href="#pathcombine-pathjoin" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Puts a folder and a name (or several parts) together into one path, with exactly one <code>\</code> between them.
+You do not have to think about whether a part already ends with <code>\</code>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.combine(part1, part2, …) → string     also: path.join</code></pre>
+<ul>
+<li>Any number of parts.</li>
+<li>Exactly one <code>\</code> between two parts, whether they had none, one, or one on each side.</li>
+<li>An empty part starts the path again from the next one.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.combine(<i class="s">'C:\Tools'</i>, <i class="s">'bin'</i>, <i class="s">'run.exe'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.combine(<i class="s">'C:\Tools\'</i>, <i class="s">'\bin\'</i>, <i class="s">'run.exe'</i>))</code></pre>
+<p><strong>You should see:</strong> both <code>C:\Tools\bin\run.exe</code>.</p>
+<hr>
+<h2 id="pathseparator-pathsep">path.separator, path.sep <a class="here" href="#pathseparator-pathsep" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Windows writes paths with <code>\</code>, web addresses and Linux tools with <code>/</code>. This function changes every
+separator into the one you want, and turns a double one (<code>//</code>) into a single one.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.separator(path, separator = '/') → string     also: path.sep</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>string</td><td>Any path.</td></tr>
+<tr><td><code>separator</code></td><td>string</td><td>What to put between the parts. Without it: <code>/</code>.</td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.<i class="k">separator</i>(<i class="s">'C:\Users\Public\Documents'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.<i class="k">separator</i>(<i class="s">'C:/Users//Public'</i>, <i class="s">'\'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>C:/Users/Public/Documents</code> and <code>C:\Users\Public</code>.</p>
+<hr>
+<h2 id="pathisabsolute-pathisrelative-pathisroot-pathisclsid-pathisexe">path.isabsolute, path.isrelative, path.isroot, path.isclsid, path.isexe <a class="here" href="#pathisabsolute-pathisrelative-pathisroot-pathisclsid-pathisexe" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Yes/no questions about how a path is written. They answer <code>1</code> (yes) or <code>0</code> (no) and look only at the
+text — the file does not have to exist.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Function</th><th>Yes when the path …</th></tr></thead><tbody>
+<tr><td><code>path.isabsolute(path)</code></td><td>starts at a drive (<code>C:\…</code>) or a network share (<code>\\server\…</code>)</td></tr>
+<tr><td><code>path.isrelative(path)</code></td><td>is not empty and not absolute: <code>Docs\a.txt</code>, <code>..\a.txt</code></td></tr>
+<tr><td><code>path.isroot(path)</code>, <code>path.isdrive(path)</code></td><td>is a whole drive: <code>C:\</code></td></tr>
+<tr><td><code>path.isclsid(path)</code>, <code>path.isnamespace(path)</code></td><td>is a Windows virtual folder: <code>::{20D04FE0-3AEA-1069-A2D8-08002B30309D}</code> (This PC)</td></tr>
+<tr><td><code>path.isexe(path)</code></td><td>ends with <code>.exe</code>, <code>.com</code>, <code>.cmd</code>, <code>.bat</code>, <code>.cpl</code> or <code>.scr</code> (any case)</td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'absolute: '</i> + path.isabsolute(<i class="s">'C:\Windows'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'relative: '</i> + path.isrelative(<i class="s">'Docs\a.txt'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'root: '</i> + path.isroot(<i class="s">'C:\'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'program: '</i> + path.isexe(<i class="s">'setup.EXE'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>absolute: 1</code>, <code>relative: 1</code>, <code>root: 1</code>, <code>program: 1</code>.</p>
+<hr>
+<h2 id="pathremove_extension-pathrename_extension-pathadd_extension">path.remove_extension, path.rename_extension, path.add_extension <a class="here" href="#pathremove_extension-pathrename_extension-pathadd_extension" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Take away the extension, put another one in its place, or add one where there is none. Useful for
+&quot;convert&quot; commands: from <code>photo.png</code> you get the name of the new file, <code>photo.jpg</code>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.remove_extension(path) → string               also: path.removeextension
+path.rename_extension(path, extension) → string
+path.add_extension(path, extension) → string</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>string</td><td>Any path.</td></tr>
+<tr><td><code>extension</code></td><td>string</td><td>The new extension, <strong>with</strong> its dot: <code>'.jpg'</code>.</td></tr>
+</tbody></table></div>
+<ul>
+<li>Only the last part counts: in <code>C:\v1.2\notes</code> there is no extension, the dot is in a folder name.</li>
+<li>A &quot;dot&quot; followed by a space is not an extension: <code>Mr. Smith</code> stays as it is.</li>
+<li><code>rename_extension</code> on a name without extension adds the new one.</li>
+<li><code>add_extension</code> does nothing if the name already has an extension.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.remove_extension(<i class="s">'C:\Photos\sea.png'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.rename_extension(<i class="s">'C:\Photos\sea.png'</i>, <i class="s">'.jpg'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.add_extension(<i class="s">'C:\Notes\todo'</i>, <i class="s">'.txt'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.add_extension(<i class="s">'C:\Notes\todo.md'</i>, <i class="s">'.txt'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>C:\Photos\sea</code>, <code>C:\Photos\sea.jpg</code>, <code>C:\Notes\todo.txt</code>, <code>C:\Notes\todo.md</code>.</p>
+<hr>
+<h2 id="pathquote_spaces-pathargs-pathremove_args">path.quote_spaces, path.args, path.remove_args <a class="here" href="#pathquote_spaces-pathargs-pathremove_args" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A <strong>command line</strong> is a program and what you give to it: <code>notepad.exe C:\a.txt</code>. A path with spaces
+has to be in quotes there, or Windows reads only up to the first space.
+<code>quote_spaces</code> puts the quotes when they are needed. <code>args</code> gives what comes after the program,
+<code>remove_args</code> the program alone.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.quote_spaces(path) → string
+path.args(command) → string
+path.remove_args(command) → string</code></pre>
+<ul>
+<li><code>quote_spaces</code> adds <code>&quot;</code> around the path only when it has a space and is not in quotes already.</li>
+<li><code>args</code> / <code>remove_args</code>: the program ends at the first space outside quotes. A program in a folder with
+spaces and <strong>without</strong> quotes — <code>C:\Program Files\Office\EXCEL.EXE /e</code>, as many programs write it in
+the registry — ends where an existing file ends, as Windows itself reads such a line.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.quote_spaces(<i class="s">'C:\My Files\a.txt'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.args(<i class="s">'&quot;C:\My Tools\run.exe&quot; -v --fast'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.remove_args(<i class="s">'notepad.exe C:\a.txt'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>&quot;C:\My Files\a.txt&quot;</code>, <code>-v --fast</code>, <code>notepad.exe</code>.</p>
+<hr>
+<h2 id="pathcompact">path.compact <a class="here" href="#pathcompact" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A long path does not fit in a menu title. <code>compact</code> keeps only the end of it — the name and the last
+folders — and puts <code>...</code> in front.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.compact(path, folders, max) → string</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>path</code></td><td>string</td><td>Any path.</td></tr>
+<tr><td><code>folders</code></td><td>number</td><td>How many folders before the name to keep. Without it: only the name.</td></tr>
+<tr><td><code>max</code></td><td>number</td><td>Optional. The name is cut to this many characters, ending with <code>...</code>.</td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.compact(<i class="s">'C:\Users\Ann\Documents\Work\report.docx'</i>, <i class="n">1</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.compact(<i class="s">'C:\Users\Ann\Documents\Work\report.docx'</i>, <i class="n">2</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.compact(<i class="s">'C:\Users\Ann\Documents\a-very-long-name.txt'</i>, <i class="n">0</i>, <i class="n">10</i>))</code></pre>
+<p><strong>You should see:</strong> <code>...\Work\report.docx</code>, <code>...\Documents\Work\report.docx</code>, <code>...\a-very-...</code>.</p>
+<hr>
+<h2 id="pathwsl">path.wsl <a class="here" href="#pathwsl" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+WSL (Windows Subsystem for Linux) sees the drives of Windows under <code>/mnt</code>. This gives the Linux form of
+a Windows path, to pass to a Linux command.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.wsl(path) → string</code></pre>
+<ul>
+<li><code>C:</code> becomes <code>/mnt/c</code>, every <code>\</code> a <code>/</code>, and every space gets a <code>\</code> in front, as Linux needs it.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.wsl(<i class="s">'C:\My Files\a.txt'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>/mnt/c/My\ Files/a.txt</code>.</p>
+<hr>
+<h2 id="pathfull-pathrelative-pathshort-pathcurdir">path.full, path.relative, path.short, path.curdir <a class="here" href="#pathfull-pathrelative-pathshort-pathcurdir" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The same place, written another way. <code>full</code> turns <code>..\Docs\a.txt</code> into a whole path. <code>relative</code> does the
+opposite: the way from the current folder to a path. <code>short</code> is the old 8-character form
+(<code>C:\PROGRA~1</code>), for very old programs. <code>curdir</code> is the current folder: where you right-clicked.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.full(path) → string            also: path.absolute
+path.relative(path) → string
+path.short(path) → string
+path.curdir() → string              also: path.currentdirectory</code></pre>
+<ul>
+<li>The <strong>current folder</strong> is the folder you right-clicked in: the folder of the selected files, or the
+open folder when you right-click its empty space.</li>
+<li><code>full</code>: a relative path is taken from the current folder; <code>.</code> and <code>..</code> are worked out.</li>
+<li><code>relative</code>: starts with <code>.\</code> or <code>..\</code>. Empty when the path is on another drive.</li>
+<li><code>short</code> asks Windows; empty when the path does not exist or Windows keeps no short names on that drive.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click a file in <code>C:\Windows</code>:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.curdir())
+<i class="k">item</i>(<i class="p">title</i>=path.full(<i class="s">'System32\..\notepad.exe'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.relative(<i class="s">'C:\Windows\System32\cmd.exe'</i>))
+<i class="k">item</i>(<i class="p">title</i>=path.short(<i class="s">'C:\Program Files'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>C:\Windows</code>, <code>C:\Windows\notepad.exe</code>, <code>.\System32\cmd.exe</code>, and <code>C:\PROGRA~1</code>
+(or empty, see above).</p>
+<hr>
+<h2 id="pathexists-pathisfile-pathisdir-pathempty-pathtype">path.exists, path.isfile, path.isdir, path.empty, path.type <a class="here" href="#pathexists-pathisfile-pathisdir-pathempty-pathtype" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Questions that Windows answers: is there such a file or folder, which of the two is it, is a folder
+empty. <code>type</code> gives the kind as a number — the same numbers as <code>sel.type</code>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.exists(path, …) → 1/0          1 when any of the paths exists
+path.isfile(path) → 1/0             an existing file (not a folder)
+path.isdir(path) → 1/0              an existing folder; also: path.isdirectory
+path.empty(path, …) → 1/0           1 when any of the folders is empty
+path.type(path) → number            see type.* in Enumerations</code></pre>
+<ul>
+<li>A relative path is taken from the current folder (see <a href="#pathfull-pathrelative-pathshort-pathcurdir">path.curdir</a>).</li>
+<li><code>path.type</code> gives <code>-1</code> when the path does not exist. The numbers are in
+<a href="../enumerations.html#type--what-was-clicked">Enumerations → type</a>.</li>
+<li>The answers are asked once per menu: ten items that ask about the same path cost one question.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'exists: '</i> + path.exists(<i class="s">'C:\Windows\notepad.exe'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'file: '</i> + path.isfile(<i class="s">'C:\Windows'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'folder: '</i> + path.isdir(<i class="s">'C:\Windows'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'type: '</i> + path.type(<i class="s">'C:\Windows'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open notes'</i> <i class="p">vis</i>=path.exists(<i class="s">'C:\Notes\todo.txt'</i>) <i class="p">cmd</i>=<i class="s">'C:\Notes\todo.txt'</i>)</code></pre>
+<p><strong>You should see:</strong> <code>exists: 1</code>, <code>file: 0</code>, <code>folder: 1</code>, <code>type: 2</code>. <code>Open notes</code> is there only if you
+have <code>C:\Notes\todo.txt</code>.</p>
+<hr>
+<h2 id="pathfiles">path.files <a class="here" href="#pathfiles" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The list of what is in a folder. You can ask only for some names (<code>*.jpg</code>), only for files or only for
+folders, with the whole path or in quotes. The list can fill a menu — one item per file.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.files(folder, pattern = '*', flags = 0) → list
+path.files.title(folder, pattern, flags) → list      the names without extension
+path.files.count(folder, pattern, flags) → number
+path.dir.files(folder, pattern)                      the same as path.files; also: path.directory.files</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>folder</code></td><td>string</td><td>The folder to look in. Quotes around it are taken away.</td></tr>
+<tr><td><code>pattern</code></td><td>string</td><td>Which names: <code>*</code> all, <code>*.jpg</code>, <code>report*</code>. Without it: <code>*</code>.</td></tr>
+<tr><td><code>flags</code></td><td>number</td><td>Add the ones you want: <code>2</code> only files, <code>3</code> only folders, <code>8</code> each name in quotes, <code>16</code> the whole path. <code>2 + 16</code> = <code>18</code>: files, with their whole path.</td></tr>
+</tbody></table></div>
+<ul>
+<li>The list is in the order Windows gives it — by name on most drives.</li>
+<li>An empty folder or no match gives empty, not an empty list.</li>
+<li><code>path.files(…)[0]</code> is the first one; <code>len(path.files(…))</code> how many (or <code>path.files.count</code>).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'files in Windows: '</i> + path.files.count(<i class="s">'C:\Windows'</i>, <i class="s">'*'</i>, <i class="n">2</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'first .exe: '</i> + path.files(<i class="s">'C:\Windows'</i>, <i class="s">'*.exe'</i>)[<i class="n">0</i>])
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Fonts folder'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=path.files.title(<i class="s">'C:\Windows\Fonts'</i>, <i class="s">'a*.ttf'</i>)[<i class="n">0</i>])
+    <i class="k">item</i>(<i class="p">title</i>=path.files.title(<i class="s">'C:\Windows\Fonts'</i>, <i class="s">'a*.ttf'</i>)[<i class="n">1</i>])
+}</code></pre>
+<p><strong>You should see:</strong> the number of files in <code>C:\Windows</code>, the first program in it (often <code>bfsvc.exe</code>),
+and in the submenu the names of two fonts, such as <code>arial</code> and <code>arialbd</code>.</p>
+<hr>
+<h2 id="pathlnk">path.lnk <a class="here" href="#pathlnk" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A shortcut (<code>.lnk</code> file) only points to something else. These functions read where it points and how it
+starts it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.lnk(shortcut) → string           the target: what the shortcut opens; also: path.lnk.target
+path.lnk.args(shortcut) → string      the arguments after the target
+path.lnk.raw(shortcut) → string       target and arguments, as one command line
+path.lnk.dir(shortcut) → string       the folder it starts in; also: path.lnk.location
+path.lnk.icon(shortcut) → string      its icon: 'file,index'
+path.lnk.type(shortcut) → number      1 file, 2 folder, 3 drive, 0 the target does not exist</code></pre>
+<ul>
+<li><code>path.lnktarget</code> and all its parts are other names for the same functions.</li>
+<li>Not a shortcut, or a shortcut to a virtual place (Control Panel …): empty.</li>
+<li>For the selected shortcut there is <code>sel.lnk</code> — the same answers.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click a shortcut on your desktop:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'target: '</i> + path.lnk(sel.path) <i class="p">type</i>=<i class="s">'file'</i> <i class="p">find</i>=<i class="s">'.lnk'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'arguments: '</i> + path.lnk.args(sel.path) <i class="p">type</i>=<i class="s">'file'</i> <i class="p">find</i>=<i class="s">'.lnk'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'starts in: '</i> + path.lnk.dir(sel.path) <i class="p">type</i>=<i class="s">'file'</i> <i class="p">find</i>=<i class="s">'.lnk'</i>)</code></pre>
+<p><strong>You should see:</strong> where the shortcut points, its arguments (often empty), and its start folder.</p>
+<hr>
+<h2 id="pathlnkcreate">path.lnk.create <a class="here" href="#pathlnkcreate" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Makes a new shortcut. Use it in <code>cmd=</code> — it is done when the item is clicked.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.lnk.create(shortcut, target, args?, icon?, dir?, window?, comment?, admin?) → 1/0</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>shortcut</code></td><td>string</td><td>Where to make it, with <code>.lnk</code>.</td></tr>
+<tr><td><code>target</code></td><td>string</td><td>What it opens.</td></tr>
+<tr><td><code>args</code></td><td>string</td><td>Arguments for the target.</td></tr>
+<tr><td><code>icon</code></td><td>string</td><td>An icon: <code>'C:\Tools\app.exe'</code> or <code>'shell32.dll,-12'</code>.</td></tr>
+<tr><td><code>dir</code></td><td>string</td><td>The folder it starts in.</td></tr>
+<tr><td><code>window</code></td><td>number</td><td><code>cmd.normal</code>, <code>cmd.minimized</code>, <code>cmd.maximized</code> — see <a href="../enumerations.html#cmd--how-a-programs-window-opens">Enumerations → cmd</a>.</td></tr>
+<tr><td><code>comment</code></td><td>string</td><td>The tooltip of the shortcut.</td></tr>
+<tr><td><code>admin</code></td><td>1/0</td><td><code>1</code>: the shortcut runs as administrator.</td></tr>
+</tbody></table></div>
+<ul>
+<li>Gives <code>1</code> when the shortcut was made.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Shortcut on the desktop'</i> <i class="p">mode</i>=single
+     <i class="p">cmd</i>=path.lnk.create(path.combine(user.desktop, sel.title + <i class="s">'.lnk'</i>), sel.path))</code></pre>
+<p><strong>You should see:</strong> after you click it, a shortcut to the selected file on your desktop.</p>
+<hr>
+<h2 id="pathfilebox-pathfilesave_box-pathdirbox-pathdirboxl">path.file.box, path.file.save_box, path.dir.box, path.dir.boxl <a class="here" href="#pathfilebox-pathfilesave_box-pathdirbox-pathdirboxl" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Opens the window of Windows where you choose a file or a folder — the same one programs show for
+<em>Open</em> and <em>Save as</em>. The function gives the path you chose, or empty when you closed the window with
+<em>Cancel</em>. Use it in <code>cmd=</code>: the window opens when the item is clicked.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.file.box(filter?, folder?, file?, title?) → string        choose a file to open
+path.file.save_box(filter?, folder?, file?, title?) → string   choose where to save a file
+path.dir.box(folder?, title?) → string                         choose a folder; also: path.directory.box
+path.dir.boxl(folder?, title?) → string                        the same, in the older, smaller window; also: path.directory.boxl</code></pre>
+<div class="wide"><table><thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>filter</code></td><td>string</td><td>Which files are shown: a name and its patterns, in pairs, all between <code>|</code>: <code>'Pictures|*.jpg;*.png|All files|*.*'</code>. The first pair is chosen at first. Without it: all files.</td></tr>
+<tr><td><code>folder</code></td><td>string</td><td>Where the window opens. A relative path is taken from the current folder. Without it: where Windows opened it the last time.</td></tr>
+<tr><td><code>file</code></td><td>string</td><td>A file name already written in the window.</td></tr>
+<tr><td><code>title</code></td><td>string</td><td>The title of the window. Without it: the one of Windows.</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>save_box</code> does not write anything. It only gives the path; if the file is already there, the window
+first asks whether to replace it.</li>
+<li>Nothing chosen: empty.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Choose a picture'</i> <i class="p">cmd</i>=msg(path.file.box(<i class="s">'Pictures|*.jpg;*.png|All files|*.*'</i>, user.pictures)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Choose a folder'</i> <i class="p">cmd</i>=msg(path.dir.box(sys.root + <i class="s">'\'</i>, <i class="s">'Where to?'</i>)))</code></pre>
+<p><strong>You should see:</strong> a click on <code>Choose a picture</code> opens the <em>Open</em> window in your Pictures folder,
+showing only <code>.jpg</code> and <code>.png</code> files. The path you choose comes back in a message. <code>Choose a folder</code>
+does the same for a folder, starting from your system drive, with the title <code>Where to?</code>.</p>
+<hr>
+<h2 id="pathgetknownfolder-pathpackage">path.getknownfolder, path.package <a class="here" href="#pathgetknownfolder-pathpackage" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Windows has special folders whose place can change — Downloads, Pictures, Program Files. Each one has
+a fixed ID. <code>getknownfolder</code> gives the real path for an ID. <code>package</code> gives the folder where a Store app
+is installed.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.getknownfolder(id) → string      id: '{374DE290-123F-4565-9164-39C4925E467B}' (Downloads)
+path.package(name) → string           name: the app's family name, or any part of it: 'WindowsNotepad'</code></pre>
+<ul>
+<li>All the IDs: <a href="../windows-names/known-folders.html#all-the-folders">Known folders</a>. For the common folders <code>user.*</code> and
+<code>sys.*</code> are easier: <code>user.downloads</code>, <code>sys.prog</code>.</li>
+<li><code>package</code> takes the first installed app whose full name contains <code>name</code> (any case).</li>
+<li>Unknown ID or app not installed: empty.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=path.getknownfolder(<i class="s">'{374DE290-123F-4565-9164-39C4925E467B}'</i>))</code></pre>
+<p><strong>You should see:</strong> your Downloads folder, e.g. <code>C:\Users\&lt;you&gt;\Downloads</code>.</p>
+<hr>
+<h2 id="pathrefresh-pathrefreshdir">path.refresh, path.refresh.dir <a class="here" href="#pathrefresh-pathrefreshdir" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+After a command changes a file or a folder — its icon, its <code>desktop.ini</code> — Explorer may go on
+showing the old look. <code>refresh</code> tells it to look again. <code>refresh.dir</code> does it for a whole folder.</p>
+<p><strong>Technical</strong></p>
+<pre><code>path.refresh(path?) → 1/0
+path.refresh.dir(folder?) → 1/0</code></pre>
+<ul>
+<li>Without a path: the selected object / the current folder.</li>
+<li><code>refresh</code> also makes Windows read a folder's icon from its <code>desktop.ini</code> again.</li>
+<li><strong>Not for <code>.url</code> files:</strong> a new icon written into a <code>.url</code> is not shown until Explorer starts again.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Refresh this folder'</i> <i class="p">cmd</i>=path.refresh.dir())</code></pre>
+<p><strong>You should see:</strong> after you click it, the open folder is drawn again.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>name</code>, <code>title</code>, <code>file.ext</code>, <code>parent</code> (<code>.name</code>, <code>.title</code>), <code>combine</code>, <code>separator</code>, <code>isabsolute</code>, <code>isrelative</code>, <code>isroot</code>, <code>isclsid</code>, <code>isexe</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>remove_extension</code>, <code>rename_extension</code>, <code>add_extension</code>, <code>quote_spaces</code>, <code>wsl</code>, <code>short</code>, <code>getknownfolder</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>path.package('WindowsNotepad')</code>: any part of the app's name</td><td class="mid"><strong>&gt;</strong></td><td>Only the whole family name: <code>'Microsoft.WindowsNotepad_8wekyb3d8bbwe'</code></td></tr>
+<tr><td><code>exists</code>, <code>isdir</code>, <code>empty</code>, <code>files</code> with the flags <code>2</code> <code>3</code> <code>8</code> <code>16</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>path.root('C:\Windows')</code> → <code>C:</code></td><td class="mid"><strong>≠</strong></td><td>→ <code>C:\</code></td></tr>
+<tr><td><code>path.isfile</code> of a folder → <code>0</code></td><td class="mid"><strong>&gt;</strong></td><td>→ <code>1</code>: true for folders too</td></tr>
+<tr><td><code>path.full</code> / <code>path.absolute</code>, <code>path.relative</code></td><td class="mid"><strong>&gt;</strong></td><td><code>absolute</code> and <code>relative</code> return nothing</td></tr>
+<tr><td><code>path.type</code>: the same numbers as <code>sel.type</code></td><td class="mid"><strong>🆕</strong></td><td>Returns nothing</td></tr>
+<tr><td><code>path.args</code>, <code>remove_args</code>: a program in <code>C:\Program Files\…</code> without quotes is read whole</td><td class="mid"><strong>&gt;</strong></td><td>Cut at the first space: <code>C:\Program</code></td></tr>
+<tr><td><code>path.compact(path, folders, max)</code>: how many folders, how many characters</td><td class="mid"><strong>&gt;</strong></td><td><code>path.compact(path, width)</code>: a width that does not work as expected (Windows needs a screen to measure it)</td></tr>
+<tr><td><code>path.files.count</code>, <code>path.files.title</code>, <code>path.dir.files</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>path.lnk.args</code>, <code>path.lnk.raw</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>path.lnk.create</code>: the same values in the same order</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>path.curdir('C:\x')</code> does nothing: ReShell does not change Explorer's current folder</td><td class="mid"><strong>≠</strong></td><td>Changes it</td></tr>
+<tr><td><code>path.refresh</code> also makes Windows read a folder's icon again; <code>path.refresh.dir</code></td><td class="mid"><strong>&gt;</strong></td><td>Only tells Explorer that the item changed; no <code>refresh.dir</code></td></tr>
+<tr><td><code>path.file.box(filter, folder, file, title)</code>: the folder counts also when a file name is given; a title</td><td class="mid"><strong>&gt;</strong></td><td><code>path.file.box(filter, folder, file)</code>: with a file name the folder is lost; no title</td></tr>
+<tr><td><code>path.dir.box(folder, title)</code>: where it opens, its title</td><td class="mid"><strong>&gt;</strong></td><td><code>path.dir.box()</code>: no values</td></tr>
+<tr><td><code>path.file.save_box</code>, <code>path.dir.boxl</code></td><td class="mid"><strong>=</strong></td><td>Exist <em>(unofficial 1.9.19)</em>; not in 1.9.18</td></tr>
+<tr><td>A relative path is taken from the folder you right-clicked in</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/package.html"><small>Previous</small>package</a><a class="next" href="../functions/process.html"><small>Next</small>process</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

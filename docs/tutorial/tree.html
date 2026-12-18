@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>A folder tree in the menu — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details open><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html" aria-current="page">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="a-folder-tree-in-the-menu">A folder tree in the menu</h1>
+<p>This lesson builds a menu that shows what is in a folder: its folders, each with its own submenu, then its files.
+A click opens them. You see the same tree made in three ways; take the one you like.</p>
+<p>What it stands on: <a href="../menu/repeat.html#repeatf-list">repeat</a> — one row for each file; <a href="../menu/repeat.html#import-id">import id</a>
+— a menu that holds itself; <a href="../menu/click.html#a-clickable-menu-cmd-on-a-menu">a clickable menu</a> — a menu with <code>cmd=</code>.</p>
+<div class="wide"><table><thead><tr><th>Tree</th><th>A click on a folder</th><th>When folders are read</th></tr></thead><tbody>
+<tr><td><a href="#1-a-clickable-menu">1. A clickable menu</a></td><td>Opens it; the arrow shows what is inside</td><td>Each one when you point at it</td></tr>
+<tr><td><a href="#2-open-as-the-first-row">2. Open as the first row</a></td><td>Shows what is inside; the first row opens it</td><td>Each one when you point at it</td></tr>
+<tr><td><a href="#3-a-split-button">3. A split button</a></td><td>Opens it; the arrow shows what is inside</td><td>All levels at once</td></tr>
+</tbody></table></div>
+<p>Start with the first one. Right-click a folder, or the empty space in it.</p>
+<hr>
+<h2 id="1-a-clickable-menu">1. A clickable menu <a class="here" href="#1-a-clickable-menu" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Every folder is one row with two parts: a click on the name opens the folder, the arrow shows what is in it.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Tree'</i>)
+{
+    <i class="v">$d</i> = sel.path
+    <i class="k">menu</i>(<i class="p">id</i>=<i class="s">'tree'</i> <i class="p">title</i>=path.name(d) <i class="p">cmd</i>=d <i class="p">image</i>=icon.res(<i class="s">'shell32.dll'</i>, -<i class="n">4</i>)
+         <i class="p">repeat</i>=[d, path.files(d, <i class="s">'*'</i>, <i class="n">19</i>)] <i class="p">vis</i>=<i class="k">if</i>(this.level &lt; <i class="n">5</i>, <i class="s">'normal'</i>, <i class="s">'disabled'</i>))
+    {
+        <i class="k">import</i> id <i class="s">'tree'</i>
+        <i class="k">separator</i>()
+        <i class="k">item</i>(<i class="p">title</i>=path.name(x) <i class="p">image</i>=x <i class="p">cmd</i>=x <i class="p">repeat</i>=[x, path.files(d, <i class="s">'*'</i>, <i class="n">18</i>)])
+    }
+    <i class="k">separator</i>()
+    <i class="k">item</i>(<i class="p">title</i>=path.name(x) <i class="p">image</i>=x <i class="p">cmd</i>=x <i class="p">repeat</i>=[x, path.files(d, <i class="s">'*'</i>, <i class="n">18</i>)])
+}</code></pre>
+<p><strong>You should see:</strong> <em>Tree</em>, and in it the folders of the folder you clicked, a line, then its files. Point at a
+folder: the same for that folder. A click on a folder or a file opens it. An empty folder has an arrow too: ReShell
+looks inside only when you point at it.</p>
+<p><strong>How it works</strong></p>
+<ul>
+<li><code>$d = sel.path</code> — at the start, <code>d</code> is the folder you clicked.</li>
+<li><code>repeat=[d, path.files(d, '*', 19)]</code> — one copy of the menu for each folder in <code>d</code>. Inside a copy, <code>d</code> is that
+folder. <code>19</code> is only folders with their whole path, <code>18</code> only files (<a href="../functions/path.html#pathfiles">path.files</a>).</li>
+<li><code>import id 'tree'</code> — here comes the same menu again, now for the folders of the new <code>d</code>.</li>
+<li><code>item(… repeat=[x, …])</code> — one row for each file. It stands twice: inside the tree for the files of its folders, and
+at the end for the files of the folder you clicked.</li>
+<li><code>vis=if(this.level &lt; 5, …)</code> — the main menu is level 1, <em>Tree</em> is 2. On the fifth level the folders are grey and do not
+open. Use
+<code>where=this.level &lt; 5</code> to leave them out instead.</li>
+<li><code>separator()</code> — a line only when there is something on both its sides.</li>
+<li><code>icon.res('shell32.dll', -4)</code> — the yellow folder of Windows; <code>image=x</code> — the icon of the file itself.</li>
+</ul>
+<hr>
+<h2 id="2-open-as-the-first-row">2. Open as the first row <a class="here" href="#2-open-as-the-first-row" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Every folder is an ordinary submenu. Its first row opens the folder itself.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Tree'</i>)
+{
+    <i class="v">$d</i> = sel.path
+    <i class="k">menu</i>(<i class="p">id</i>=<i class="s">'tree'</i> <i class="p">title</i>=path.name(d) <i class="p">image</i>=icon.res(<i class="s">'shell32.dll'</i>, -<i class="n">4</i>)
+         <i class="p">repeat</i>=[d, path.files(d, <i class="s">'*'</i>, <i class="n">19</i>)] <i class="p">vis</i>=<i class="k">if</i>(this.level &lt; <i class="n">5</i>, <i class="s">'normal'</i>, <i class="s">'disabled'</i>))
+    {
+        <i class="k">item</i>(<i class="p">title</i>=path.name(d) <i class="p">image</i>=icon.res(<i class="s">'shell32.dll'</i>, -<i class="n">4</i>) <i class="p">cmd</i>=d)
+        <i class="k">separator</i>()
+        <i class="k">import</i> id <i class="s">'tree'</i>
+        <i class="k">separator</i>()
+        <i class="k">item</i>(<i class="p">title</i>=path.name(x) <i class="p">image</i>=x <i class="p">cmd</i>=x <i class="p">repeat</i>=[x, path.files(d, <i class="s">'*'</i>, <i class="n">18</i>)])
+    }
+    <i class="k">separator</i>()
+    <i class="k">item</i>(<i class="p">title</i>=path.name(x) <i class="p">image</i>=x <i class="p">cmd</i>=x <i class="p">repeat</i>=[x, path.files(d, <i class="s">'*'</i>, <i class="n">18</i>)])
+}</code></pre>
+<p><strong>You should see:</strong> the folders and files of the folder you clicked. In the submenu of a folder first its own name, which
+opens it, then its folders, then its files.</p>
+<hr>
+<h2 id="3-a-split-button">3. A split button <a class="here" href="#3-a-split-button" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+It looks like the first tree, but the row is made of buttons (<a href="../menu/place.html#expanded">expanded</a>): the first row
+inside the menu is the wide button, all the others are under the arrow.</p>
+<p>⚠️ A row of buttons is made together with the menu it is in, so ReShell reads <strong>all</strong> the folders down to the last level
+at once. In a big folder this takes time: keep the number in <code>where=</code> small, and keep the tree in a submenu, as here —
+then only opening <em>Tree</em> waits, not the main menu.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Tree'</i>)
+{
+    <i class="v">$d</i> = sel.path
+    <i class="k">menu</i>(<i class="p">id</i>=<i class="s">'tree'</i> <i class="p">expanded</i>=[<i class="n">3</i>, align.stretch, <i class="n">1</i>] <i class="p">where</i>=this.level &lt; <i class="n">4</i> <i class="p">repeat</i>=[d, path.files(d, <i class="s">'*'</i>, <i class="n">19</i>)])
+    {
+        <i class="k">item</i>(<i class="p">title</i>=path.name(d) <i class="p">image</i>=icon.res(<i class="s">'shell32.dll'</i>, -<i class="n">4</i>) <i class="p">cmd</i>=d)
+        <i class="k">import</i> id <i class="s">'tree'</i>
+        <i class="k">separator</i>(<i class="p">vis</i>=this.pos &gt; <i class="n">1</i>)
+        <i class="k">item</i>(<i class="p">title</i>=path.name(x) <i class="p">image</i>=x <i class="p">cmd</i>=x <i class="p">repeat</i>=[x, path.files(d, <i class="s">'*'</i>, <i class="n">18</i>)])
+    }
+    <i class="k">separator</i>()
+    <i class="k">item</i>(<i class="p">title</i>=path.name(x) <i class="p">image</i>=x <i class="p">cmd</i>=x <i class="p">repeat</i>=[x, path.files(d, <i class="s">'*'</i>, <i class="n">18</i>)])
+}</code></pre>
+<p><strong>You should see:</strong> one row for each folder: the name opens it, the arrow shows its folders and files. A folder with
+nothing in it has no arrow.</p>
+<ul>
+<li><code>separator(vis=this.pos &gt; 1)</code> — the button counts as a row before the line, so a folder without folders would begin
+with a line. <code>this.pos</code> is the place of the line: <code>1</code> right after the button.</li>
+</ul>
+<hr>
+<h2 id="hidden-and-system-files">Hidden and system files <a class="here" href="#hidden-and-system-files" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>path.files</code> gives everything in the folder, hidden and system files too (<code>desktop.ini</code>, <code>AppData</code>). <code>where=</code> leaves
+out the ones you do not want.</p>
+<p><strong>Try it</strong></p>
+<p>The first tree without hidden files and folders:</p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Tree'</i>)
+{
+    <i class="v">$d</i> = sel.path
+    <i class="k">menu</i>(<i class="p">id</i>=<i class="s">'tree'</i> <i class="p">title</i>=path.name(d) <i class="p">cmd</i>=d <i class="p">image</i>=icon.res(<i class="s">'shell32.dll'</i>, -<i class="n">4</i>)
+         <i class="p">where</i>=this.level &lt; <i class="n">5</i> &amp;&amp; !io.attribute.hidden(d) <i class="p">repeat</i>=[d, path.files(d, <i class="s">'*'</i>, <i class="n">19</i>)])
+    {
+        <i class="k">import</i> id <i class="s">'tree'</i>
+        <i class="k">separator</i>()
+        <i class="k">item</i>(<i class="p">title</i>=path.name(x) <i class="p">image</i>=x <i class="p">cmd</i>=x <i class="p">where</i>=!io.attribute.hidden(x) <i class="p">repeat</i>=[x, path.files(d, <i class="s">'*'</i>, <i class="n">18</i>)])
+    }
+    <i class="k">separator</i>()
+    <i class="k">item</i>(<i class="p">title</i>=path.name(x) <i class="p">image</i>=x <i class="p">cmd</i>=x <i class="p">where</i>=!io.attribute.hidden(x) <i class="p">repeat</i>=[x, path.files(d, <i class="s">'*'</i>, <i class="n">18</i>)])
+}</code></pre>
+<p><strong>You should see:</strong> the same tree without the hidden ones. For system files write <code>io.attribute.system</code>
+(<a href="../functions/io.html#ioattributes-ioattribute">io.attribute</a>).</p>
+<hr>
+<h2 id="when-something-is-missing">When something is missing <a class="here" href="#when-something-is-missing" aria-label="Link to this part">#</a></h2>
+<ul>
+<li><strong>Only the first 100</strong> files or folders are shown: <code>settings.limit.repeat = 300</code> gives more
+(<a href="../menu/repeat.html#how-many-copies">How many copies</a>). The hidden ones that <code>where=</code> leaves out are counted too.</li>
+<li><strong>A folder looks empty</strong>, though it is not: reading it took longer than 100 ms — a network drive, a very big folder.
+<code>settings.limit.expression.stop = 1000</code> gives it a second (<a href="../settings.html#limitexpression-limitcmd-limitmenu">Settings</a>).</li>
+<li><strong>The folder <code>R&amp;D</code> is shown as <code>RD</code>:</strong> one <code>&amp;</code> in a title marks the key of the row (<a href="../menu/look.html#title">title</a>). Write
+<code>title=str.replace(path.name(d), '&amp;', '&amp;&amp;')</code>.</li>
+<li>The first two are written in <code>reshell.log</code>, as <code>NSS3014</code> and <code>NSS3001</code> (<a href="../log.html">The log</a>).</li>
+</ul>
+<footer><a class="previous" href="../tutorial/base.html"><small>Previous</small>A menu with base()</a><a class="next" href="../tutorial/svg.html"><small>Next</small>Pictures (SVG)</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

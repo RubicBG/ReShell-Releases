@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Many rows from one — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details open><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html" aria-current="page">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="many-rows-from-one">Many rows from one</h1>
+<p>One row written once, shown many times: once for every selected file, for every item of a list, or as many times as a
+counter says. Each copy knows its own value. And one menu written once that holds itself: a tree.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Section</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#repeatf-list">repeat=[f, list]</a></td><td>One copy for every item of a list: the selected files, a written list</td></tr>
+<tr><td><a href="#repeati--0-i--n">repeat=[i = 0, i &lt; n]</a></td><td>One copy for every step of a counter</td></tr>
+<tr><td><a href="#a-menu-with-repeat">A menu with repeat</a></td><td>Every copy of a menu has its own submenu</td></tr>
+<tr><td><a href="#import-id">import id</a></td><td>The element with that <code>id</code>, here; a menu that holds itself</td></tr>
+<tr><td><a href="#how-many-copies">How many copies</a></td><td><code>settings.limit.repeat</code>, <code>settings.limit.depth</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="repeatf-list">repeat=[f, list] <a class="here" href="#repeatf-list" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The row is shown once for every item of the list. <code>f</code> is the item of this copy: write it in the title, in the
+command, anywhere in the row.</p>
+<p><strong>Technical</strong></p>
+<pre><code>repeat=[f, sel.paths]          once for every selected object
+repeat=[f, sel.files]          only the files; sel.dirs - only the folders
+repeat=[f, [1, 2, 'A']]        once for every item of a written list
+repeat=[f, &quot;one\ntwo&quot;]         text: once for every line</code></pre>
+<ul>
+<li><code>repeat</code> fits <code>item</code>, <code>menu</code> and <code>sep</code>.</li>
+<li>The name is yours: <code>f</code>, <code>file</code>, <code>x</code> … It is seen by every property of the copy (<code>title</code>, <code>where</code>, <code>image</code>, <code>cmd</code>,
+<code>args</code> …) and in its submenu.</li>
+<li><code>sel.paths</code>, <code>sel.files</code> and <code>sel.dirs</code> give the objects one by one, also when a name has a space in it.</li>
+<li><code>where=</code> is asked for every copy: <code>where=f != 2</code> leaves out only that copy.</li>
+<li>An empty list gives no row.</li>
+<li>A row for several files needs <code>mode=multiple</code> (<a href="when.html">When a row shows</a>), as any row.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Select two files and one folder, right-click them:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open '</i> + path.name(f) <i class="p">mode</i>=multiple <i class="p">repeat</i>=[f, sel.files] <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@f&quot;'</i>)
+<i class="k">item</i>(<i class="p">title</i>=f <i class="p">mode</i>=multiple <i class="p">repeat</i>=[f, [<i class="s">'Red'</i>, <i class="s">'Green'</i>, <i class="s">'Blue'</i>]] <i class="p">cmd</i>=command.copy(f))</code></pre>
+<p><strong>You should see:</strong> <em>Open</em> with the name of each file — one row for each, none for the folder. A click opens that file
+in Notepad. Then <em>Red</em>, <em>Green</em>, <em>Blue</em>; a click puts that word on the clipboard.</p>
+<hr>
+<h2 id="repeati--0-i--n">repeat=[i = 0, i &lt; n] <a class="here" href="#repeati--0-i--n" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A counter, as in <code>for</code>: it starts at the first value and grows by 1 after every copy, while the condition is true.</p>
+<p><strong>Technical</strong></p>
+<pre><code>repeat=[i = 0, i &lt; 3]          i is 0, 1, 2
+repeat=[i = 1, i &lt;= sel.count] i is 1 … the number of the selected objects</code></pre>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Row '</i> + i <i class="p">repeat</i>=[<i class="p">i</i> = <i class="n">1</i>, i &lt;= <i class="n">3</i>])</code></pre>
+<p><strong>You should see:</strong> <em>Row 1</em>, <em>Row 2</em>, <em>Row 3</em>.</p>
+<hr>
+<h2 id="a-menu-with-repeat">A menu with repeat <a class="here" href="#a-menu-with-repeat" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A <code>menu</code> with <code>repeat</code> is shown once for every item, and each copy has its own submenu: the rows inside see the value
+of their copy. Two <code>repeat</code> inside each other see both values.</p>
+<p><strong>Try it</strong></p>
+<p>Select two files, right-click them:</p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=path.name(f) <i class="p">mode</i>=multiple <i class="p">repeat</i>=[f, sel.paths])
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the path'</i> <i class="p">cmd</i>=command.copy(f))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open with Notepad'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@f&quot;'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> a submenu for each file, with its name. <em>Copy the path</em> in the submenu of the second file puts
+the path of the second file on the clipboard.</p>
+<hr>
+<h2 id="import-id">import id <a class="here" href="#import-id" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>import id 'tree'</code> brings in the element that has <code>id='tree'</code>, as if it were written here. A menu can bring in itself:
+each submenu is the same menu again, one level deeper. With <code>repeat</code> this makes a tree — of folders, for example.</p>
+<p><strong>Technical</strong></p>
+<pre><code>menu(id='tree' …) { … import id 'tree' … }    the menu brings in itself
+import id 'hello'                             an item, a menu or a sep with id='hello'
+settings.limit.depth = 32                     the deepest level import id goes to</code></pre>
+<ul>
+<li><code>id=</code> fits <code>item</code>, <code>menu</code> and <code>sep</code>. If two elements have the same <code>id</code>, the first one written counts. Big and
+small letters are the same.</li>
+<li>The element brought in is made with the values of its new place: <code>this.level</code>, the variables of <code>repeat</code> around it.
+The element where <code>id=</code> is written stays where it is too.</li>
+<li>A submenu is made only when it is opened, so a tree costs nothing until you go into it.</li>
+<li><code>where=this.level &lt; 4</code> stops the tree at the level you want. Without it, it stops at <code>settings.limit.depth</code>, with
+<code>WARN NSS3017</code> in the log. An <code>id</code> that no element has: <code>WARN NSS3016</code>, nothing is brought in.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click a folder that has folders inside:</p>
+<pre class="nss"><code><i class="v">$d</i> = sel.path
+<i class="k">menu</i>(<i class="p">id</i>=<i class="s">'tree'</i> <i class="p">title</i>=path.name(d) <i class="p">where</i>=this.level &lt; <i class="n">4</i> <i class="p">repeat</i>=[d, path.files(d, <i class="s">'*'</i>, <i class="n">19</i>)])
+{
+    <i class="k">import</i> id <i class="s">'tree'</i>
+    <i class="k">item</i>(<i class="p">title</i>=path.name(x) <i class="p">repeat</i>=[x, path.files(d, <i class="s">'*'</i>, <i class="n">18</i>)] <i class="p">cmd</i>=x)
+}</code></pre>
+<p><strong>You should see:</strong> a submenu for each folder inside. In it — its own folders, as submenus again, and then its files.
+Three levels deep, no more. A click on a file opens it.</p>
+<ul>
+<li>How it works: at the top, <code>d</code> is the <code>$d</code> of the script — the folder you clicked. In each copy, <code>d</code> is one of its
+folders (<code>path.files(…, 19)</code> gives only folders, with the whole path; <code>18</code> only files). Inside, <code>import id 'tree'</code>
+makes the same menu again, now with the folders of that <code>d</code>.</li>
+<li>A whole tree with pictures, in three ways: <a href="../tutorial/tree.html">A folder tree in the menu</a>.</li>
+</ul>
+<hr>
+<h2 id="how-many-copies">How many copies <a class="here" href="#how-many-copies" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A long list would make a long menu. One <code>repeat</code> makes at most 100 copies; the setting changes it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.limit.repeat = 100    the copies of one repeat=; above them, a line in the log
+settings.limit.depth = 32      the deepest level of import id (see above)</code></pre>
+<ul>
+<li>More than that: the first 100 are shown, and <code>reshell.log</code> has <code>WARN NSS3014 … repeat= stopped after 100 copies</code>.</li>
+<li>A <code>repeat</code> that is not one of the two forms: no row, and <code>WARN NSS3015</code> in the log (<a href="../log.html">The log</a>).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.limit.repeat</i> = <i class="n">2</i>
+<i class="k">item</i>(<i class="p">title</i>=f <i class="p">repeat</i>=[f, [<i class="s">'one'</i>, <i class="s">'two'</i>, <i class="s">'three'</i>]])</code></pre>
+<p><strong>You should see:</strong> <em>one</em>, <em>two</em>. In <code>reshell.log</code>: <code>NSS3014</code>, with the line of the script.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell), and from the released
+<code>shell.dll</code> 1.9.18 and 1.9.19.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>repeat=[f, list]</code>, <code>repeat=[i = 0, i &lt; n]</code> on <code>item</code>, <code>menu</code>, <code>sep</code></td><td class="mid"><code>🆕</code></td><td>No such property: every row is written once</td></tr>
+<tr><td><code>import id 'name'</code>: the element with <code>id='name'</code>, also inside itself</td><td class="mid"><code>🆕</code></td><td><code>id=</code> is taken and not used</td></tr>
+<tr><td><code>settings.limit.repeat</code>, <code>settings.limit.depth</code></td><td class="mid"><code>🆕</code></td><td>—</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../menu/own.html"><small>Previous</small>A menu of its own</a><a class="next" href="../settings.html"><small>Next</small>Settings</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

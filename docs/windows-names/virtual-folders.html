@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Virtual folders — This PC, Recycle Bin, Control Panel … — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details open><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html" aria-current="page">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="virtual-folders--this-pc-recycle-bin-control-panel-">Virtual folders — This PC, Recycle Bin, Control Panel …</h1>
+<p>Some folders of Explorer are not on the disk: <em>This PC</em>, <em>Recycle Bin</em>, <em>Network</em>, the pages of <em>Control Panel</em>. They have no path
+such as <code>C:\…</code>, so Windows knows them by an ID. This page shows how to open them, how to show a row only in them, and lists them.
+At the end are the commands that are written in the same way but open no folder, such as <em>Run</em>.</p>
+<p>Folders that are on the disk (<em>Downloads</em>, <em>Startup</em>, <em>Fonts</em> …) are in <a href="known-folders.html">Known folders</a>.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Section</th><th>What you find</th></tr></thead><tbody>
+<tr><td><a href="#to-open-one">To open one</a></td><td><code>shell:MyComputerFolder</code>, <code>shell:::{…}</code>, <code>control.exe /name</code></td></tr>
+<tr><td><a href="#a-row-only-there">A row only there</a></td><td><code>type='computer'</code>, <code>sel.raw</code></td></tr>
+<tr><td><a href="#the-folders">The folders</a></td><td><em>This PC</em>, <em>Recycle Bin</em>, <em>Network</em>, <em>Home</em> …</td></tr>
+<tr><td><a href="#control-panel">Control Panel</a></td><td>Its pages: <em>Sound</em>, <em>Power Options</em> …</td></tr>
+<tr><td><a href="#commands-not-folders">Commands, not folders</a></td><td><em>Run</em>, <em>Folder Options</em> …</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="to-open-one">To open one <a class="here" href="#to-open-one" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Write in <code>cmd=</code> the name or the ID of the folder instead of a path.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Way</th><th>Example</th><th>Good for</th></tr></thead><tbody>
+<tr><td><code>shell:</code> and the name</td><td><code>cmd='shell:RecycleBinFolder'</code></td><td>The folders that have a name</td></tr>
+<tr><td><code>shell:::</code> and the ID</td><td><code>cmd='shell:::{645FF040-5081-101B-9F08-00AA002F954E}'</code></td><td>All of them. Three colons, and the ID with its <code>{ }</code></td></tr>
+<tr><td><code>control.exe /name</code></td><td><code>cmd='control.exe' args='/name Microsoft.Sound'</code></td><td>The pages of <em>Control Panel</em></td></tr>
+<tr><td><a href="../functions/command.html#commandnavigate-goback-goforward-goup-gohome">command.navigate</a></td><td><code>cmd=command.navigate('::{645FF040-5081-101B-9F08-00AA002F954E}')</code></td><td>To go there in the <strong>same</strong> window. Two colons, without <code>shell</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>The first two work also in <em>Run</em> (<code>Win</code>+<code>R</code>) and in the address bar of Explorer.</li>
+<li>Capital or small letters do not matter.</li>
+<li>The desktop has no window to change: there <code>command.navigate</code> gives false, and <code>run</code> in the example opens a new one.</li>
+<li>For <em>Control Panel</em> and its pages Explorer closes the window and opens another in its place.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Places'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'This PC'</i> <i class="p">cmd</i>=<i class="s">'shell:MyComputerFolder'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'All programs'</i> <i class="p">cmd</i>=<i class="s">'shell:AppsFolder'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Network connections'</i> <i class="p">cmd</i>=<i class="s">'shell:ConnectionsFolder'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'All tasks of Control Panel'</i> <i class="p">cmd</i>=<i class="s">'shell:::{ED7BA470-8E54-465E-825C-99712043E01C}'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Sound'</i> <i class="p">cmd</i>=<i class="s">'control.exe'</i> <i class="p">args</i>=<i class="s">'/name Microsoft.Sound'</i>)
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Recycle Bin, in this window'</i> <i class="p">type</i>=<i class="s">'back'</i>
+     <i class="p">cmd</i>=<i class="k">if</i>(!command.navigate(<i class="s">'::{645FF040-5081-101B-9F08-00AA002F954E}'</i>), run(<i class="s">'shell:RecycleBinFolder'</i>)))</code></pre>
+<p><strong>You should see:</strong> a submenu; the first four rows open a window of Explorer, <em>Sound</em> a small window of <em>Control Panel</em>. The last
+row is on the empty space of a folder, and changes the same window; on the desktop it opens a new one.</p>
+<hr>
+<h2 id="a-row-only-there">A row only there <a class="here" href="#a-row-only-there" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<em>This PC</em> and <em>Recycle Bin</em> have a <a href="../menu/when.html#type">type</a> of their own. Know the others by their ID.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>You want</th><th>Write</th></tr></thead><tbody>
+<tr><td>On the icon of <em>This PC</em> / <em>Recycle Bin</em></td><td><code>type='computer'</code>, <code>type='recyclebin'</code></td></tr>
+<tr><td>On the empty space inside them</td><td><code>type='back.computer'</code>, <code>type='back.recyclebin'</code></td></tr>
+<tr><td>On the icon of any other virtual folder</td><td><code>type='namespace'</code></td></tr>
+<tr><td>On the empty space inside it</td><td><code>type='back.namespace'</code></td></tr>
+<tr><td>Only one of them</td><td>The ID too: <code>where=str.contains(sel.raw, '{7007ACC7-3202-11D1-AAD2-00805FC1270E}', true)</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><a href="../functions/sel.html#selpath-selraw-selshort">sel.raw</a> is the ID of the folder: <code>::{645FF040-…}</code>. The pages of <em>Control Panel</em> have
+several, one inside the other, so look for yours with <code>str.contains</code>. The <code>true</code> at the end: big and small letters alike.</li>
+<li><a href="../functions/sel.html#selpaths-selfiles-seldirs-selroots-selnamespaces">sel.namespaces</a> gives those of several selected.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Empty it'</i> <i class="p">type</i>=<i class="s">'recyclebin|back.recyclebin'</i> <i class="p">cmd</i>=command.empty_recycle_bin)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Manage the computer'</i> <i class="p">type</i>=<i class="s">'computer|back.computer'</i> <i class="p">cmd</i>=<i class="s">'compmgmt.msc'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Device Manager'</i> <i class="p">type</i>=<i class="s">'back.namespace'</i> <i class="p">cmd</i>=<i class="s">'devmgmt.msc'</i>
+     <i class="p">where</i>=str.contains(sel.raw, <i class="s">'{7007ACC7-3202-11D1-AAD2-00805FC1270E}'</i>, <i class="k">true</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'What is this: '</i> + sel.raw <i class="p">type</i>=<i class="s">'namespace|back.namespace'</i> <i class="p">cmd</i>=clipboard.set(sel.raw))</code></pre>
+<p><strong>You should see:</strong> <em>Empty it</em> on the <em>Recycle Bin</em> and inside it; <em>Manage the computer</em> on <em>This PC</em> and inside it; <em>Device Manager</em>
+only on the empty space of <em>Network Connections</em>. The last row shows the ID of the virtual folder you are in; a click copies it.</p>
+<hr>
+<h2 id="the-folders">The folders <a class="here" href="#the-folders" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Folder</th><th>After <code>shell:</code></th><th>ID</th></tr></thead><tbody>
+<tr><td><em>This PC</em></td><td><code>MyComputerFolder</code></td><td><code>{20D04FE0-3AEA-1069-A2D8-08002B30309D}</code></td></tr>
+<tr><td><em>Recycle Bin</em></td><td><code>RecycleBinFolder</code></td><td><code>{645FF040-5081-101B-9F08-00AA002F954E}</code></td></tr>
+<tr><td><em>Network</em></td><td><code>NetworkPlacesFolder</code></td><td><code>{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}</code></td></tr>
+<tr><td><em>Home</em> (Windows 11)</td><td></td><td><code>{F874310E-B6B7-47DC-BC84-B9E6B38F5903}</code></td></tr>
+<tr><td><em>Quick access</em> (Windows 10)</td><td></td><td><code>{679F85CB-0220-4080-B29B-5540CC05AAB6}</code></td></tr>
+<tr><td><em>Gallery</em> (Windows 11)</td><td></td><td><code>{E88865EA-0E1C-4E20-9AA6-EDCD0212C87C}</code></td></tr>
+<tr><td><em>Recent folders</em></td><td></td><td><code>{22877A6D-37A1-461A-91B0-DBDA5AAEBC99}</code></td></tr>
+<tr><td><em>Libraries</em></td><td><code>UsersLibrariesFolder</code></td><td><code>{031E4825-7B94-4DC3-B131-E946B44C8DD5}</code></td></tr>
+<tr><td>The folder of the user</td><td><code>UsersFilesFolder</code></td><td><code>{59031A47-3F72-44A7-89C5-5595FE6B30EE}</code></td></tr>
+<tr><td><em>Applications</em>: all programs, those from the Store too</td><td><code>AppsFolder</code></td><td><code>{4234D49B-0245-4DF3-B780-3893943456E1}</code></td></tr>
+<tr><td><em>Linux</em>: the files of WSL, when it is installed</td><td></td><td><code>{B2B4A4D1-2754-4140-A2EB-9A76D9D7CDC6}</code></td></tr>
+<tr><td><em>Control Panel</em>, by category</td><td></td><td><code>{26EE0668-A00A-44D7-9371-BEB064C98683}</code></td></tr>
+<tr><td><em>All Control Panel Items</em></td><td><code>ControlPanelFolder</code></td><td><code>{21EC2020-3AEA-1069-A2DD-08002B30309D}</code></td></tr>
+<tr><td><em>All Tasks</em>: every setting of Control Panel in one list (&quot;God mode&quot;)</td><td></td><td><code>{ED7BA470-8E54-465E-825C-99712043E01C}</code></td></tr>
+<tr><td><em>Programs and Features</em></td><td><code>ChangeRemoveProgramsFolder</code></td><td><code>{7B81BE6A-CE2B-4676-A29E-EB907A5126C5}</code></td></tr>
+<tr><td><em>Installed Updates</em></td><td><code>AppUpdatesFolder</code></td><td><code>{D450A8A1-9568-45C7-9C0E-B4F9FB4537BD}</code></td></tr>
+<tr><td><em>Network Connections</em></td><td><code>ConnectionsFolder</code></td><td><code>{7007ACC7-3202-11D1-AAD2-00805FC1270E}</code></td></tr>
+<tr><td><em>Printers</em></td><td><code>PrintersFolder</code></td><td><code>{2227A280-3AEA-1069-A2DE-08002B30309D}</code></td></tr>
+<tr><td><em>Windows Tools</em></td><td></td><td><code>{D20EA4E1-3957-11D2-A40B-0C5020524153}</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="control-panel">Control Panel <a class="here" href="#control-panel" aria-label="Link to this part">#</a></h2>
+<p>Each page has a name that is the same in every language: <code>cmd='control.exe' args='/name Microsoft.Sound'</code>. The ID is for <code>shell:::</code>
+and for <code>sel.raw</code>. Windows 11 opens some of them in its new <em>Settings</em>, and more with every version.</p>
+<div class="wide"><table><thead><tr><th>Page</th><th>After <code>/name</code></th><th>ID</th></tr></thead><tbody>
+<tr><td><em>AutoPlay</em></td><td><code>Microsoft.AutoPlay</code></td><td><code>{9C60DE1E-E5FC-40F4-A487-460851A8D915}</code></td></tr>
+<tr><td><em>Backup and Restore (Windows 7)</em></td><td><code>Microsoft.BackupAndRestore</code></td><td><code>{B98A2BEA-7D42-4558-8BD1-832F41BAC6FD}</code></td></tr>
+<tr><td><em>BitLocker Drive Encryption</em></td><td><code>Microsoft.BitLockerDriveEncryption</code></td><td><code>{D9EF8727-CAC2-4E60-809E-86F80A666C91}</code></td></tr>
+<tr><td><em>Color Management</em></td><td><code>Microsoft.ColorManagement</code></td><td><code>{B2C761C6-29BC-4F19-9251-E6195265BAF1}</code></td></tr>
+<tr><td><em>Credential Manager</em></td><td><code>Microsoft.CredentialManager</code></td><td><code>{1206F5F1-0569-412C-8FEC-3204630DFB70}</code></td></tr>
+<tr><td><em>Date and Time</em></td><td><code>Microsoft.DateAndTime</code></td><td><code>{E2E7934B-DCE5-43C4-9576-7FE4F75E7480}</code></td></tr>
+<tr><td><em>Default Programs</em></td><td><code>Microsoft.DefaultPrograms</code></td><td><code>{17CD9488-1228-4B2F-88CE-4298E93E0966}</code></td></tr>
+<tr><td><em>Device Manager</em></td><td><code>Microsoft.DeviceManager</code></td><td><code>{74246BFC-4C96-11D0-ABEF-0020AF6B0B7A}</code></td></tr>
+<tr><td><em>Devices and Printers</em></td><td><code>Microsoft.DevicesAndPrinters</code></td><td><code>{A8A91A66-3A7D-4424-8D24-04E180695C7A}</code></td></tr>
+<tr><td><em>Ease of Access Center</em></td><td><code>Microsoft.EaseOfAccessCenter</code></td><td><code>{D555645E-D4F8-4C29-A827-D93C859C4F2A}</code></td></tr>
+<tr><td><em>File Explorer Options</em></td><td><code>Microsoft.FolderOptions</code></td><td><code>{6DFD7C5C-2451-11D3-A299-00C04F8EF6AF}</code></td></tr>
+<tr><td><em>File History</em></td><td><code>Microsoft.FileHistory</code></td><td><code>{F6B6E965-E9B2-444B-9286-10C9152EDBC5}</code></td></tr>
+<tr><td><em>Fonts</em></td><td><code>Microsoft.Fonts</code></td><td><code>{BD84B380-8CA2-1069-AB1D-08000948F534}</code></td></tr>
+<tr><td><em>Indexing Options</em></td><td><code>Microsoft.IndexingOptions</code></td><td><code>{87D66A43-7B11-4A28-9811-C86EE395ACF7}</code></td></tr>
+<tr><td><em>Internet Options</em></td><td><code>Microsoft.InternetOptions</code></td><td><code>{A3DD4F92-658A-410F-84FD-6FBBBEF2FFFE}</code></td></tr>
+<tr><td><em>Keyboard</em></td><td><code>Microsoft.Keyboard</code></td><td><code>{725BE8F7-668E-4C7B-8F90-46BDB0936430}</code></td></tr>
+<tr><td><em>Mouse</em></td><td><code>Microsoft.Mouse</code></td><td><code>{6C8EEC18-8D75-41B2-A177-8831D59D2D50}</code></td></tr>
+<tr><td><em>Network and Sharing Center</em></td><td><code>Microsoft.NetworkAndSharingCenter</code></td><td><code>{8E908FC9-BECC-40F6-915B-F4CA0E70D03D}</code></td></tr>
+<tr><td><em>Personalization</em></td><td><code>Microsoft.Personalization</code></td><td><code>{ED834ED6-4B5A-4BFE-8F11-A626DCB6A921}</code></td></tr>
+<tr><td><em>Phone and Modem</em></td><td><code>Microsoft.PhoneAndModem</code></td><td><code>{40419485-C444-4567-851A-2DD7BFA1684D}</code></td></tr>
+<tr><td><em>Power Options</em></td><td><code>Microsoft.PowerOptions</code></td><td><code>{025A5937-A6BE-4686-A844-36FE4BEC8B6D}</code></td></tr>
+<tr><td><em>Programs and Features</em></td><td><code>Microsoft.ProgramsAndFeatures</code></td><td><code>{7B81BE6A-CE2B-4676-A29E-EB907A5126C5}</code></td></tr>
+<tr><td><em>Recovery</em></td><td><code>Microsoft.Recovery</code></td><td><code>{9FE63AFD-59CF-4419-9775-ABCC3849F861}</code></td></tr>
+<tr><td><em>Region</em></td><td><code>Microsoft.RegionAndLanguage</code></td><td><code>{62D8ED13-C9D0-4CE8-A914-47DD628FB1B0}</code></td></tr>
+<tr><td><em>RemoteApp and Desktop Connections</em></td><td><code>Microsoft.RemoteAppAndDesktopConnections</code></td><td><code>{241D7C96-F8BF-4F85-B01F-E2B043341A4B}</code></td></tr>
+<tr><td><em>Security and Maintenance</em></td><td><code>Microsoft.ActionCenter</code></td><td><code>{BB64F8A7-BEE7-4E1A-AB8D-7D8273F7FDB6}</code></td></tr>
+<tr><td><em>Sound</em></td><td><code>Microsoft.Sound</code></td><td><code>{F2DDFC82-8F12-4CDD-B7DC-D4FE1425AA4D}</code></td></tr>
+<tr><td><em>Text to Speech</em></td><td><code>Microsoft.TextToSpeech</code></td><td><code>{D17D1D6D-CC3F-4815-8FE3-607E7D5D10B3}</code></td></tr>
+<tr><td><em>Storage Spaces</em></td><td><code>Microsoft.StorageSpaces</code></td><td><code>{F942C606-0914-47AB-BE56-1321B8035096}</code></td></tr>
+<tr><td><em>Sync Center</em></td><td><code>Microsoft.SyncCenter</code></td><td><code>{9C73F5E5-7AE7-4E32-A8E8-8D23B85255BF}</code></td></tr>
+<tr><td><em>System</em></td><td><code>Microsoft.System</code></td><td><code>{BB06C0E4-D293-4F75-8A90-CB05B6477EEE}</code></td></tr>
+<tr><td><em>Troubleshooting</em></td><td><code>Microsoft.Troubleshooting</code></td><td><code>{C58C4893-3BE0-4B45-ABB5-A63E4B8C8651}</code></td></tr>
+<tr><td><em>User Accounts</em></td><td><code>Microsoft.UserAccounts</code></td><td><code>{60632754-C523-4B62-B45C-4172DA012619}</code></td></tr>
+<tr><td><em>Windows Defender Firewall</em></td><td><code>Microsoft.WindowsFirewall</code></td><td><code>{4026492F-2F69-46B8-B9BF-5654FC07E423}</code></td></tr>
+<tr><td><em>Windows Mobility Center</em>, only on a laptop</td><td><code>Microsoft.MobilityCenter</code></td><td><code>{5EA4F148-308C-46D7-98A9-49041B1DD468}</code></td></tr>
+<tr><td><em>Windows Tools</em></td><td><code>Microsoft.AdministrativeTools</code></td><td><code>{D20EA4E1-3957-11D2-A40B-0C5020524153}</code></td></tr>
+</tbody></table></div>
+<p>The categories are a number after the ID of <em>Control Panel</em>: <code>cmd='shell:::{26EE0668-A00A-44D7-9371-BEB064C98683}\5'</code>.</p>
+<div class="wide"><table><thead><tr><th class="mid">Number</th><th>Category</th></tr></thead><tbody>
+<tr><td class="mid"><code>1</code></td><td><em>Appearance and Personalization</em></td></tr>
+<tr><td class="mid"><code>2</code></td><td><em>Hardware and Sound</em></td></tr>
+<tr><td class="mid"><code>3</code></td><td><em>Network and Internet</em></td></tr>
+<tr><td class="mid"><code>5</code></td><td><em>System and Security</em></td></tr>
+<tr><td class="mid"><code>6</code></td><td><em>Clock and Region</em></td></tr>
+<tr><td class="mid"><code>7</code></td><td><em>Ease of Access</em></td></tr>
+<tr><td class="mid"><code>8</code></td><td><em>Programs</em></td></tr>
+<tr><td class="mid"><code>9</code></td><td><em>User Accounts</em></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="commands-not-folders">Commands, not folders <a class="here" href="#commands-not-folders" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Some IDs open no folder: they do something. The best known is <em>Run</em>, the window of <code>Win</code>+<code>R</code>.</p>
+<p><strong>Technical</strong><br>
+Written as the folders: <code>shell:::</code> and the ID. It works in <code>cmd=</code>, and also in <em>Run</em> and in the address bar.</p>
+<div class="wide"><table><thead><tr><th>What it does</th><th>Easier</th><th>After <code>shell:::</code></th></tr></thead><tbody>
+<tr><td>The window <em>Run</em> (<code>Win</code>+<code>R</code>)</td><td><code>command.run</code></td><td><code>{2559A1F3-21D7-11D4-BDAF-00C04F60B9F0}</code></td></tr>
+<tr><td>The search of Windows (<code>Win</code>+<code>S</code>)</td><td><code>command.search</code></td><td><code>{2559A1F8-21D7-11D4-BDAF-00C04F60B9F0}</code></td></tr>
+<tr><td>A window of Explorer to search for files</td><td><code>command.find</code></td><td><code>{2559A1F0-21D7-11D4-BDAF-00C04F60B9F0}</code></td></tr>
+<tr><td>Shows the desktop; once more: the windows</td><td><code>command.toggle_desktop</code></td><td><code>{3080F90D-D7AD-11D9-BD98-0000947B0257}</code></td></tr>
+<tr><td>Task View (<code>Win</code>+<code>Tab</code>)</td><td><code>command.switcher</code></td><td><code>{3080F90E-D7AD-11D9-BD98-0000947B0257}</code></td></tr>
+<tr><td><em>Folder Options</em></td><td><code>command.folder_options</code></td><td><code>{6DFD7C5C-2451-11D3-A299-00C04F8EF6AF}</code></td></tr>
+<tr><td>The taskbar, in <em>Settings</em> of Windows 11</td><td></td><td><code>{0DF44EAA-FF21-4412-828E-260A8728E7F1}</code></td></tr>
+<tr><td><em>Control Panel</em>, the old one</td><td></td><td><code>{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}</code></td></tr>
+<tr><td><em>Default apps</em>, in <em>Settings</em> of Windows 11: which program opens what</td><td></td><td><code>{2559A1F7-21D7-11D4-BDAF-00C04F60B9F0}</code></td></tr>
+<tr><td><em>Windows Features</em>: turn parts of Windows on and off</td><td><code>'optionalfeatures.exe'</code></td><td><code>{67718415-C450-4F3C-BF8A-B487642DC39B}</code></td></tr>
+<tr><td><em>User Accounts</em>, the old window</td><td><code>'netplwiz.exe'</code></td><td><code>{7A9D77BD-5403-11D2-8785-2E0420524153}</code></td></tr>
+<tr><td><em>Add Network Location</em>: a folder on the network in <em>This PC</em></td><td></td><td><code>{D4480A50-BA28-11D1-8E75-00C04FA31A86}</code></td></tr>
+<tr><td><em>Windows Mobility Center</em>, only on a laptop</td><td><code>'mblctr.exe'</code></td><td><code>{5EA4F148-308C-46D7-98A9-49041B1DD468}</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><em>Easier</em> does the same and is easier to read: <code>cmd=command.run</code>, <code>cmd='netplwiz.exe'</code>. See
+<a href="../functions/command.html">command</a>.</li>
+<li>These have no path and nothing in them: they are only for <code>cmd=</code>, not for <code>path.getknownfolder</code>.</li>
+<li>In old lists on the internet there are more, such as <em>Help and Support</em> and <em>E-mail</em>. Windows 11 does not have them any more.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Windows tools'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Run …'</i> <i class="p">cmd</i>=<i class="s">'shell:::{2559A1F3-21D7-11D4-BDAF-00C04F60B9F0}'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Settings of the taskbar'</i> <i class="p">cmd</i>=<i class="s">'shell:::{0DF44EAA-FF21-4412-828E-260A8728E7F1}'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Windows Features'</i> <i class="p">cmd</i>=<i class="s">'shell:::{67718415-C450-4F3C-BF8A-B487642DC39B}'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Add a network location'</i> <i class="p">cmd</i>=<i class="s">'shell:::{D4480A50-BA28-11D1-8E75-00C04FA31A86}'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> a submenu; each row opens a window of Windows, not a folder.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell).</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>cmd='shell:::{…}'</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>type='computer'</code>, <code>type='recyclebin'</code>, <code>type='namespace'</code>, and with <code>back.</code> in front</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>command.navigate</code>: in the same window; in <em>Open</em> and <em>Save as</em> too</td><td class="mid"><strong>&gt;</strong></td><td>Only in Explorer</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../windows-names/known-folders.html"><small>Previous</small>Known folders</a><a class="next" href="../reshell-console.html"><small>Next</small>reshell-console.exe</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

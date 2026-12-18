@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Known folders — Downloads, Startup, Fonts … — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details open><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html" aria-current="page">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="known-folders--downloads-startup-fonts-">Known folders — Downloads, Startup, Fonts …</h1>
+<p>Windows has a list of folders with a special meaning: <em>Downloads</em>, the <em>Start menu</em>, the folder whose programs start by
+themselves. Each has a name and an ID that are the same on every computer, while the folder itself may be in another place:
+<em>Documents</em> is often in OneDrive, or on drive <code>D:</code>. This page shows how to reach them, and lists them.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Section</th><th>What you find</th></tr></thead><tbody>
+<tr><td><a href="#three-ways-to-a-folder">Three ways to a folder</a></td><td><code>user.downloads</code>, <code>shell:Downloads</code>, <code>path.getknownfolder('{…}')</code></td></tr>
+<tr><td><a href="#all-the-folders">All the folders</a></td><td>Name, usual place and ID, in groups</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="three-ways-to-a-folder">Three ways to a folder <a class="here" href="#three-ways-to-a-folder" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Do not write <code>C:\Users\Me\Documents</code> in a script: on another computer, or after the folder was moved, it is wrong. Ask Windows
+where the folder is. There are three ways; take the first one that has your folder.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Way</th><th>Example</th><th>Good for</th></tr></thead><tbody>
+<tr><td>A word of ReShell</td><td><code>user.downloads</code>, <code>sys.prog</code></td><td>Everything: it gives the path</td></tr>
+<tr><td><code>shell:</code> and the name</td><td><code>cmd='shell:Startup'</code></td><td>Only to <strong>open</strong> the folder</td></tr>
+<tr><td>The ID</td><td><code>path.getknownfolder('{B97D20BB-F46A-4C97-BA10-5E3608430854}')</code></td><td>Everything: it gives the path</td></tr>
+</tbody></table></div>
+<ul>
+<li>The words of ReShell are all in <a href="../functions/user.html#userhome-userdesktop-userdocuments">user</a> and
+<a href="../functions/sys.html#sys-sysroot-sysbin-sysprog">sys</a>.</li>
+<li><code>shell:</code> works also outside ReShell: in the address bar of Explorer and in <em>Run</em> (<code>Win</code>+<code>R</code>). A folder inside may follow the
+name: <code>'shell:Downloads\Music'</code>.</li>
+<li>Write the name exactly as in the tables, with its spaces: <em>Documents</em> is <code>shell:Personal</code>, <em>Pictures</em> is
+<code>shell:My Pictures</code>. Capital or small letters do not matter.</li>
+<li>The ID is written with its <code>{ }</code>. <a href="../functions/path.html#pathgetknownfolder-pathpackage">path.getknownfolder</a> gives the path
+without a <code>\</code> at the end, and empty text when this computer has no such folder.</li>
+</ul>
+<p><strong>Try it</strong> — open a folder:</p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Special folders'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Startup'</i> <i class="p">cmd</i>=<i class="s">'shell:Startup'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Start menu for all users'</i> <i class="p">cmd</i>=<i class="s">'shell:Common Start Menu'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Fonts'</i> <i class="p">cmd</i>=<i class="s">'shell:Fonts'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Recent files'</i> <i class="p">cmd</i>=<i class="s">'shell:Recent'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Screenshots'</i> <i class="p">cmd</i>=<i class="s">'shell:Screenshots'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> a submenu; each row opens its folder in Explorer. What is in <em>Startup</em> starts together with Windows.</p>
+<p><strong>Try it</strong> — use the path:</p>
+<pre class="nss"><code><i class="v">$startup</i> = path.getknownfolder(<i class="s">'{B97D20BB-F46A-4C97-BA10-5E3608430854}'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Start with Windows'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">find</i>=<i class="s">'.exe'</i>
+     <i class="p">cmd</i>=path.lnk.create(path.combine(startup, sel.title + <i class="s">'.lnk'</i>), sel.path))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'This is Downloads'</i> <i class="p">type</i>=<i class="s">'back.dir'</i> <i class="p">where</i>=sel.path == user.downloads)</code></pre>
+<p><strong>You should see:</strong> on a program (<code>.exe</code>), <em>Start with Windows</em> puts a shortcut to it in <em>Startup</em>. To stop it, delete the
+shortcut there. The second row is only on the empty space of your <em>Downloads</em>.</p>
+<hr>
+<h2 id="all-the-folders">All the folders <a class="here" href="#all-the-folders" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Column</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>shell:</code> name</td><td>Write it after <code>shell:</code>, e.g. <code>cmd='shell:SendTo'</code></td></tr>
+<tr><td>Usually</td><td>Where the folder is when nobody has moved it. <code>&lt;you&gt;</code> is the folder of the user</td></tr>
+<tr><td>ReShell</td><td>The shorter word that gives the same path</td></tr>
+<tr><td>ID</td><td>For <code>path.getknownfolder('{…}')</code></td></tr>
+</tbody></table></div>
+<p>Windows has some more, but they are only for programs. <em>This PC</em>, <em>Recycle Bin</em> and <em>Control Panel</em> are not on the disk and have no
+path: they are in <a href="virtual-folders.html">Virtual folders</a>, with the commands such as <em>Run</em> that are also written with <code>shell:</code>.</p>
+<h3 id="the-user">The user <a class="here" href="#the-user" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th><code>shell:</code> name</th><th>Usually</th><th>ReShell</th><th>ID</th></tr></thead><tbody>
+<tr><td><code>Profile</code></td><td><code>C:\Users\&lt;you&gt;</code></td><td><code>user.home</code></td><td><code>{5E6C858F-0E22-4760-9AFE-EA3317B67173}</code></td></tr>
+<tr><td><code>Desktop</code></td><td><code>C:\Users\&lt;you&gt;\Desktop</code></td><td><code>user.desktop</code></td><td><code>{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}</code></td></tr>
+<tr><td><code>Downloads</code></td><td><code>C:\Users\&lt;you&gt;\Downloads</code></td><td><code>user.downloads</code></td><td><code>{374DE290-123F-4565-9164-39C4925E467B}</code></td></tr>
+<tr><td><code>Personal</code></td><td><code>C:\Users\&lt;you&gt;\Documents</code></td><td><code>user.documents</code></td><td><code>{FDD39AD0-238F-46AF-ADB4-6C85480369C7}</code></td></tr>
+<tr><td><code>My Pictures</code></td><td><code>C:\Users\&lt;you&gt;\Pictures</code></td><td><code>user.pictures</code></td><td><code>{33E28130-4E1E-4676-835A-98395C3BC3BB}</code></td></tr>
+<tr><td><code>Camera Roll</code></td><td><code>C:\Users\&lt;you&gt;\Pictures\Camera Roll</code></td><td></td><td><code>{AB5FB87B-7CE2-4F83-915D-550846C9537B}</code></td></tr>
+<tr><td><code>SavedPictures</code></td><td><code>C:\Users\&lt;you&gt;\Pictures\Saved Pictures</code></td><td></td><td><code>{3B193882-D3AD-4EAB-965A-69829D1FB59F}</code></td></tr>
+<tr><td><code>Screenshots</code></td><td><code>C:\Users\&lt;you&gt;\Pictures\Screenshots</code></td><td></td><td><code>{B7BEDE81-DF94-4682-A7D8-57A52620B86F}</code></td></tr>
+<tr><td><code>My Music</code></td><td><code>C:\Users\&lt;you&gt;\Music</code></td><td><code>user.music</code></td><td><code>{4BD8D571-6D19-48D3-BE97-422220080E43}</code></td></tr>
+<tr><td><code>My Video</code></td><td><code>C:\Users\&lt;you&gt;\Videos</code></td><td><code>user.videos</code></td><td><code>{18989B1D-99B5-455B-841C-AB7C74E4DDFC}</code></td></tr>
+<tr><td><code>Captures</code></td><td><code>C:\Users\&lt;you&gt;\Videos\Captures</code></td><td></td><td><code>{EDC0FE71-98D8-4F4A-B920-C8DC133CB165}</code></td></tr>
+<tr><td><code>Favorites</code></td><td><code>C:\Users\&lt;you&gt;\Favorites</code></td><td><code>user.favorites</code></td><td><code>{1777F761-68AD-4D8A-87BD-30B759FA33DD}</code></td></tr>
+<tr><td><code>Contacts</code></td><td><code>C:\Users\&lt;you&gt;\Contacts</code></td><td><code>user.contacts</code></td><td><code>{56784854-C6CB-462B-8169-88E350ACB882}</code></td></tr>
+<tr><td><code>Links</code></td><td><code>C:\Users\&lt;you&gt;\Links</code></td><td></td><td><code>{BFB9D5E0-C6A9-404C-B2B2-AE6DB6AF4968}</code></td></tr>
+<tr><td><code>Searches</code></td><td><code>C:\Users\&lt;you&gt;\Searches</code></td><td></td><td><code>{7D1D3A04-DEBB-4115-95CF-2F29DA2920DA}</code></td></tr>
+<tr><td><code>SavedGames</code></td><td><code>C:\Users\&lt;you&gt;\Saved Games</code></td><td></td><td><code>{4C5C32FF-BB9D-43B0-B5B4-2D72E54EAAA4}</code></td></tr>
+<tr><td><code>OneDrive</code></td><td><code>C:\Users\&lt;you&gt;\OneDrive</code></td><td></td><td><code>{A52BBA46-E9E1-435F-B3D9-28DAA648C0F6}</code></td></tr>
+</tbody></table></div>
+<h3 id="the-start-menu-send-to-the-taskbar">The Start menu, Send to, the taskbar <a class="here" href="#the-start-menu-send-to-the-taskbar" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th><code>shell:</code> name</th><th>Usually</th><th>ReShell</th><th>ID</th></tr></thead><tbody>
+<tr><td><code>Start Menu</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Start Menu</code></td><td><code>user.startmenu</code></td><td><code>{625B53C3-AB48-4EC1-BA1F-A1EF4146FC19}</code></td></tr>
+<tr><td><code>Programs</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Start Menu\Programs</code></td><td></td><td><code>{A77F5D77-2E2B-44C3-A6A2-ABA601054A51}</code></td></tr>
+<tr><td><code>Startup</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\StartUp</code></td><td></td><td><code>{B97D20BB-F46A-4C97-BA10-5E3608430854}</code></td></tr>
+<tr><td><code>Administrative Tools</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Administrative Tools</code></td><td></td><td><code>{724EF170-A42D-4FEF-9F26-B60E846FBA4F}</code></td></tr>
+<tr><td><code>SendTo</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\SendTo</code></td><td><code>user.sendto</code></td><td><code>{8983036C-27C0-404B-8F08-102D10DCFD74}</code></td></tr>
+<tr><td><code>Recent</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Recent</code></td><td></td><td><code>{AE50C081-EBD2-438A-8655-8A092E34987A}</code></td></tr>
+<tr><td><code>Quick Launch</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch</code></td><td><code>user.quicklaunch</code></td><td><code>{52A4F021-7B75-48A9-9F6B-4B87A210BC8F}</code></td></tr>
+<tr><td><code>User Pinned</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\User Pinned</code></td><td></td><td><code>{9E3995AB-1F9C-4F13-B827-48B24B6C7174}</code></td></tr>
+<tr><td><code>Templates</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Templates</code></td><td><code>user.templates</code></td><td><code>{A63293E8-664E-48DB-A079-DF759E0509F7}</code></td></tr>
+<tr><td><code>NetHood</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Network Shortcuts</code></td><td></td><td><code>{C5ABBF53-E17F-4121-8900-86626FC2C973}</code></td></tr>
+<tr><td><code>PrintHood</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Printer Shortcuts</code></td><td></td><td><code>{9274BD8D-CFD1-41C3-B35E-B13F55A758F4}</code></td></tr>
+</tbody></table></div>
+<h3 id="for-all-users">For all users <a class="here" href="#for-all-users" aria-label="Link to this part">#</a></h3>
+<p>To change something in those under <code>C:\ProgramData</code> you must be administrator.</p>
+<div class="wide"><table><thead><tr><th><code>shell:</code> name</th><th>Usually</th><th>ReShell</th><th>ID</th></tr></thead><tbody>
+<tr><td><code>Common Start Menu</code></td><td><code>C:\ProgramData\Microsoft\Windows\Start Menu</code></td><td></td><td><code>{A4115719-D62E-491D-AA7C-E74B8BE3B067}</code></td></tr>
+<tr><td><code>Common Programs</code></td><td><code>C:\ProgramData\Microsoft\Windows\Start Menu\Programs</code></td><td></td><td><code>{0139D44E-6AFE-49F2-8690-3DAFCAE6FFB8}</code></td></tr>
+<tr><td><code>Common Startup</code></td><td><code>C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp</code></td><td></td><td><code>{82A5EA35-D9CD-47C5-9629-E15D2F714E6E}</code></td></tr>
+<tr><td><code>Common Administrative Tools</code></td><td><code>C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Administrative Tools</code></td><td></td><td><code>{D0384E7D-BAC3-4797-8F14-CBA229B392B5}</code></td></tr>
+<tr><td><code>Common Templates</code></td><td><code>C:\ProgramData\Microsoft\Windows\Templates</code></td><td><code>sys.templates</code></td><td><code>{B94237E7-57AC-4347-9151-B08C6C32D1F7}</code></td></tr>
+<tr><td><code>Public</code></td><td><code>C:\Users\Public</code></td><td></td><td><code>{DFDF76A2-C82A-4D63-906A-5644AC457385}</code></td></tr>
+<tr><td><code>Common Desktop</code></td><td><code>C:\Users\Public\Desktop</code></td><td></td><td><code>{C4AA340D-F20F-4863-AFEF-F87EF2E6BA25}</code></td></tr>
+<tr><td><code>Common Documents</code></td><td><code>C:\Users\Public\Documents</code></td><td></td><td><code>{ED4824AF-DCE4-45A8-81E2-FC7965083634}</code></td></tr>
+<tr><td><code>CommonDownloads</code></td><td><code>C:\Users\Public\Downloads</code></td><td></td><td><code>{3D644C9B-1FB8-4F30-9B45-F670235F79C0}</code></td></tr>
+<tr><td><code>CommonPictures</code></td><td><code>C:\Users\Public\Pictures</code></td><td></td><td><code>{B6EBFB86-6907-413C-9AF7-4FC2ABF07CC5}</code></td></tr>
+<tr><td><code>CommonMusic</code></td><td><code>C:\Users\Public\Music</code></td><td></td><td><code>{3214FAB5-9757-4298-BB61-92A9DEAA44FF}</code></td></tr>
+<tr><td><code>CommonVideo</code></td><td><code>C:\Users\Public\Videos</code></td><td></td><td><code>{2400183A-6185-49FB-A2D8-4A392A602BA3}</code></td></tr>
+</tbody></table></div>
+<h3 id="programs-and-their-data">Programs and their data <a class="here" href="#programs-and-their-data" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th><code>shell:</code> name</th><th>Usually</th><th>ReShell</th><th>ID</th></tr></thead><tbody>
+<tr><td><code>ProgramFiles</code></td><td><code>C:\Program Files</code></td><td><code>sys.prog</code></td><td><code>{905E63B6-C1BF-494E-B29C-65B732D3D21A}</code></td></tr>
+<tr><td><code>ProgramFilesX86</code></td><td><code>C:\Program Files (x86)</code></td><td><code>sys.prog32</code></td><td><code>{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}</code></td></tr>
+<tr><td><code>ProgramFilesCommon</code></td><td><code>C:\Program Files\Common Files</code></td><td></td><td><code>{F7F1ED05-9F6D-47A2-AAAE-29D317C6F066}</code></td></tr>
+<tr><td><code>ProgramFilesCommonX86</code></td><td><code>C:\Program Files (x86)\Common Files</code></td><td></td><td><code>{DE974D24-D9C6-4D3E-BF91-F4455120B917}</code></td></tr>
+<tr><td><code>UserProgramFiles</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Local\Programs</code></td><td></td><td><code>{5CD7AEE2-2219-4A67-B85D-6C9CE15660CB}</code></td></tr>
+<tr><td><code>AppData</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming</code></td><td><code>user.appdata</code></td><td><code>{3EB685DB-65F9-4CF6-A03A-E3EF65729F3D}</code></td></tr>
+<tr><td><code>Local AppData</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Local</code></td><td><code>user.localappdata</code></td><td><code>{F1B32785-6FBA-4FCF-9D55-7B8E7F157091}</code></td></tr>
+<tr><td><code>LocalAppDataLow</code></td><td><code>C:\Users\&lt;you&gt;\AppData\LocalLow</code></td><td></td><td><code>{A520A1A4-1780-4FF6-BD18-167343C5AF16}</code></td></tr>
+<tr><td><code>Common AppData</code></td><td><code>C:\ProgramData</code></td><td><code>sys.programdata</code></td><td><code>{62AB5D82-FDC1-4DC3-A9DD-070D1D495D97}</code></td></tr>
+<tr><td><code>Cache</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Local\Microsoft\Windows\INetCache</code></td><td></td><td><code>{352481E8-33BE-4251-BA85-6007CAEDCF9D}</code></td></tr>
+<tr><td><code>Cookies</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Local\Microsoft\Windows\INetCookies</code></td><td></td><td><code>{2B0F765D-C0E9-4171-908E-08A611B84FF6}</code></td></tr>
+<tr><td><code>History</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Local\Microsoft\Windows\History</code></td><td></td><td><code>{D9DC8A3B-B784-432E-A781-5A1130A75963}</code></td></tr>
+<tr><td><code>CD Burning</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Local\Microsoft\Windows\Burn\Burn</code></td><td></td><td><code>{9E52AB10-F80D-49DF-ACB8-4330F5687855}</code></td></tr>
+<tr><td><code>AccountPictures</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\AccountPictures</code></td><td></td><td><code>{008CA0B1-55B4-4C56-B8A8-4DE4B299D3BE}</code></td></tr>
+</tbody></table></div>
+<h3 id="windows">Windows <a class="here" href="#windows" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th><code>shell:</code> name</th><th>Usually</th><th>ReShell</th><th>ID</th></tr></thead><tbody>
+<tr><td><code>Windows</code></td><td><code>C:\Windows</code></td><td><code>sys</code></td><td><code>{F38BF404-1D43-42F2-9305-67DE0B28FC23}</code></td></tr>
+<tr><td><code>System</code></td><td><code>C:\Windows\System32</code></td><td><code>sys.bin</code></td><td><code>{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}</code></td></tr>
+<tr><td><code>SystemX86</code></td><td><code>C:\Windows\SysWOW64</code></td><td><code>sys.bin32</code></td><td><code>{D65231B0-B2F1-4857-A4CE-A8E7C6EA7D27}</code></td></tr>
+<tr><td><code>Fonts</code></td><td><code>C:\Windows\Fonts</code></td><td></td><td><code>{FD228CB7-AE11-4AE3-864C-16F3910AB8FE}</code></td></tr>
+<tr><td><code>ResourceDir</code></td><td><code>C:\Windows\Resources</code></td><td></td><td><code>{8AD10C31-2ADB-4296-A8F7-E4701232C972}</code></td></tr>
+<tr><td><code>UserProfiles</code></td><td><code>C:\Users</code></td><td><code>sys.users</code></td><td><code>{0762D272-C50A-4BB0-A382-697DCD729B80}</code></td></tr>
+</tbody></table></div>
+<h3 id="libraries">Libraries <a class="here" href="#libraries" aria-label="Link to this part">#</a></h3>
+<p><code>shell:</code> opens the library itself. The path is where Windows keeps its description: a folder and a file in it.</p>
+<div class="wide"><table><thead><tr><th><code>shell:</code> name</th><th>Usually</th><th>ReShell</th><th>ID</th></tr></thead><tbody>
+<tr><td><code>Libraries</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Libraries</code></td><td><code>user.libraries</code></td><td><code>{1B3EA5DC-B587-4786-B4EF-BD1DC332AEAE}</code></td></tr>
+<tr><td><code>DocumentsLibrary</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Libraries\Documents.library-ms</code></td><td><code>user.documentslibrary</code></td><td><code>{7B0DB17D-9CD2-4A93-9733-46CC89022E7C}</code></td></tr>
+<tr><td><code>PicturesLibrary</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Libraries\Pictures.library-ms</code></td><td></td><td><code>{A990AE9F-A03B-4E80-94BC-9912D7504104}</code></td></tr>
+<tr><td><code>MusicLibrary</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Libraries\Music.library-ms</code></td><td></td><td><code>{2112AB0A-C86A-4FFE-A368-0DE96E47012E}</code></td></tr>
+<tr><td><code>VideosLibrary</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming\Microsoft\Windows\Libraries\Videos.library-ms</code></td><td></td><td><code>{491E922F-5643-4AF4-A7EB-4E7A138D8174}</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell).</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>path.getknownfolder('{…}')</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>cmd='shell:Startup'</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../windows-names/properties.html"><small>Previous</small>File properties</a><a class="next" href="../windows-names/virtual-folders.html"><small>Next</small>Virtual folders</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

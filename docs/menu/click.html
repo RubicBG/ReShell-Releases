@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What a click does — cmd, args, dir, window, admin, verb, wait, invoke, commands — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details open><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html" aria-current="page">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="what-a-click-does--cmd-args-dir-window-admin-verb-wait-invoke-commands">What a click does — cmd, args, dir, window, admin, verb, wait, invoke, commands</h1>
+<p>What happens when a row of yours is clicked: a program starts, a file opens, or a function of ReShell does its work.
+The menu closes first; then the command runs, on its own, so a slow one never holds the menu.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#cmd">cmd</a></td><td>What to start: a program, a file, a folder — or an expression</td></tr>
+<tr><td><a href="#args">args</a></td><td>What the program gets after its name</td></tr>
+<tr><td><a href="#dir">dir</a></td><td>The folder the program starts in</td></tr>
+<tr><td><a href="#window">window</a></td><td>Its window: normal, hidden, small or big</td></tr>
+<tr><td><a href="#admin-verb">admin, verb</a></td><td>As administrator; print, edit … in place of open</td></tr>
+<tr><td><a href="#wait">wait</a></td><td>Waits until the program ends, before the next command</td></tr>
+<tr><td><a href="#invoke">invoke</a></td><td>Once for every selected file</td></tr>
+<tr><td><a href="#commands">commands</a></td><td>Several commands, one after another</td></tr>
+<tr><td><a href="#a-clickable-menu-cmd-on-a-menu">A clickable menu: cmd on a menu</a></td><td>A click on the title runs, the arrow opens the submenu</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="cmd">cmd <a class="here" href="#cmd" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+What a click starts. A program, a document, a folder, a web address — anything you could start from <em>Run</em>
+(<em>Win+R</em>). Or something ReShell does itself, like copying a text.</p>
+<p><strong>Technical</strong></p>
+<pre><code>cmd='notepad.exe'               a program; a bare name is looked for as Windows does
+cmd='C:\Notes\todo.txt'         a document: it opens in its program; a folder opens in Explorer
+cmd=clipboard.set(sel.name)     an expression: it runs; when it gives no text, nothing more starts
+cmd                             (nothing after it) the command prompt
+cmd-line='/k dir'               the command prompt with these arguments; also cmd-prompt=
+cmd-ps='Get-Date'               PowerShell with this script; also cmd-powershell=
+cmd-pwsh='-c Get-Date'          PowerShell 7 (pwsh.exe); it needs -c before the code
+cmd-explorer=sel.dir            Explorer with this folder; also cmd-shell=
+cmd=id.copy.command             the row of Windows: as if it were clicked
+command=…                       the same as cmd=</code></pre>
+<ul>
+<li>The quotes around the name of a program fall away: <code>cmd='&quot;C:\Program Files\App\app.exe&quot;'</code> works.</li>
+<li><code>cmd=</code> is worked out at the click, not when the menu is made: <code>sel.*</code> and <code>this.*</code> are what they were then.</li>
+<li><code>cmd-line='/c …'</code> closes the window when the command ends, <code>cmd-line='/k …'</code> keeps it open.</li>
+<li><code>cmd-ps=</code> with a script of several lines works: ReShell gives it to PowerShell whole.</li>
+<li>The switches of PowerShell (<code>-NoExit</code>, <code>-NoProfile</code> …), the quotes, keeping a window open: the lesson
+<a href="../tutorial/console.html">The command prompt and PowerShell</a>.</li>
+<li><code>cmd=id.copy.command</code>: also <code>id.cut</code>, <code>id.paste</code>, <code>id.delete</code> … ; without that row in this menu nothing happens.</li>
+<li>How long a command may work: <a href="../settings.html#limitexpression-limitcmd-limitmenu">settings.limit.cmd</a>. A program
+that does not start is written in <code>reshell.log</code> (NSS3006).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the name'</i> <i class="p">cmd</i>=clipboard.set(sel.name))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Command prompt'</i> cmd)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'The folder, in the command prompt'</i> cmd-<i class="p">line</i>=<i class="s">'/k dir'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'PowerShell'</i> cmd-<i class="p">ps</i>=<i class="s">'Get-Date; Read-Host &quot;Enter to close&quot;'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'The folder in a new window'</i> cmd-<i class="p">explorer</i>=sel.dir)</code></pre>
+<p><strong>You should see:</strong> on a file: <em>Notepad</em> starts Notepad. <em>Copy the name</em> puts the name of the file in the clipboard,
+and nothing opens. <em>Command prompt</em> opens one in the file's folder; the next row lists that folder in it.
+<em>PowerShell</em> shows the date and waits for <em>Enter</em>. The last row opens the folder of the file in a new window.</p>
+<hr>
+<h2 id="args">args <a class="here" href="#args" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+What the program gets after its name: usually the file to open.</p>
+<p><strong>Technical</strong></p>
+<pre><code>args='&quot;@sel.path&quot;'      the selected file, in quotes (a path with spaces needs them)
+args=sel(true)          all selected files, each in quotes
+arguments=…             the same as args=; also arg=, argument=</code></pre>
+<ul>
+<li>With <code>cmd-line=</code>, <code>cmd-ps=</code> … the arguments are written there; <code>args=</code> is for <code>cmd='program'</code> and for <code>cmd</code> alone.</li>
+<li>The paths: <a href="../functions/sel.html#sel-seln-selget">sel</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open in Notepad'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@sel.path&quot;'</i>)</code></pre>
+<p><strong>You should see:</strong> the file opens in Notepad.</p>
+<hr>
+<h2 id="dir">dir <a class="here" href="#dir" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The folder the program starts in — where it looks first for files, and where a command prompt opens.</p>
+<p><strong>Technical</strong></p>
+<pre><code>dir='C:\Windows'        this folder; also directory=
+dir                     (nothing after it) the folder of the program</code></pre>
+<ul>
+<li>Not written: the folder of the selected file, or the open folder when the click was on its empty space.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Here'</i> cmd-<i class="p">line</i>=<i class="s">'/k cd'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'In Windows'</i> cmd-<i class="p">line</i>=<i class="s">'/k cd'</i> <i class="p">dir</i>=<i class="s">'C:\Windows'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'In its own folder'</i> <i class="p">cmd</i>=<i class="s">'C:\Windows\System32\cmd.exe'</i> dir)</code></pre>
+<p><strong>You should see:</strong> three command prompts: in the folder of the file, in <code>C:\Windows</code>, in <code>C:\Windows\System32</code>.</p>
+<hr>
+<h2 id="window">window <a class="here" href="#window" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+How the window of the program opens: as usual, not at all, small or big.</p>
+<p><strong>Technical</strong></p>
+<pre><code>window=cmd.normal       as usual (the default)
+window=cmd.hidden       no window at all: for a command that only does something
+window=cmd.minimized    small, in the taskbar
+window=cmd.maximized    over the whole screen</code></pre>
+<ul>
+<li>Also as words (<code>window='hidden'</code>) or numbers 0–3: <a href="../enumerations.html#cmd--how-a-programs-window-opens">Enumerations → cmd</a>.</li>
+<li>A program may choose its window itself; then <code>window=</code> does not change it.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad, big'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">window</i>=cmd.maximized)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Hidden'</i> cmd-<i class="p">line</i>=<i class="s">'/c echo hi &gt; &quot;%TEMP%\hi.txt&quot;'</i> <i class="p">window</i>=cmd.hidden)</code></pre>
+<p><strong>You should see:</strong> Notepad over the whole screen. <em>Hidden</em> shows nothing, but the file <code>hi.txt</code> is in your <code>%TEMP%</code>
+folder.</p>
+<hr>
+<h2 id="admin-verb">admin, verb <a class="here" href="#admin-verb" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>admin</code> starts the program as administrator: Windows asks first. <code>verb</code> asks the file for another action than
+<em>Open</em> — such as <em>Print</em> or <em>Edit</em>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>admin                   as administrator; also admin=1, admin=true
+admin=key.shift()       any expression: as administrator only while Shift is held
+verb='print'            print; also 'edit', 'openas' (Open with), 'runas' (as admin) …</code></pre>
+<ul>
+<li>With <code>admin</code> true, <code>verb=</code> is not used.</li>
+<li>The actions a file has are in the registry, under its type: <code>print</code> and <code>edit</code> are common, but not every file has
+them.</li>
+<li>The verb is asked of what is in <code>cmd=</code>. With <code>cmd=sel.path</code> this is what you clicked: on a folder or a file without this
+verb the row does not do its work, so limit it with <a href="when.html#type">type=</a>.</li>
+<li>All verbs of Windows' own rows are in the tables of <a href="../windows-names/system-items.html#all-the-names">System items</a>. The verb of
+any row in the menu: <code>modify(where=this.verb!='' keys=this.verb)</code> writes it on the right of the row.</li>
+<li>&quot;No&quot; to the question of Windows is written in <code>reshell.log</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad as administrator'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> admin)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Print it'</i> <i class="p">cmd</i>=sel.path <i class="p">verb</i>=<i class="s">'print'</i>)</code></pre>
+<p><strong>You should see:</strong> Windows asks whether Notepad may change the computer; after <em>Yes</em>, Notepad as administrator.
+<em>Print it</em> on a <code>.txt</code> file prints it on the default printer.</p>
+<hr>
+<h2 id="wait">wait <a class="here" href="#wait" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Waits until the program ends, before the next command of the same click. The menu never waits.</p>
+<p><strong>Technical</strong></p>
+<pre><code>wait                    wait; also wait=1, wait=true
+wait=0                  do not wait (the default)</code></pre>
+<ul>
+<li>It matters only with several commands: <a href="#commands">commands</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Paint, then Calculator'</i> commands { <i class="p">cmd</i>=<i class="s">'mspaint.exe'</i> wait, <i class="p">cmd</i>=<i class="s">'calc.exe'</i> })</code></pre>
+<p><strong>You should see:</strong> Paint starts; Calculator only when you close Paint.</p>
+<hr>
+<h2 id="invoke">invoke <a class="here" href="#invoke" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+With several files selected: start the command once for each of them, instead of once for all.</p>
+<p><strong>Technical</strong></p>
+<pre><code>invoke=multiple         once for every selected object; also invoke=1, invoke=true
+invoke=500              the same, with a pause of 500 ms between them
+invoke=single           once (the default); also invoke=0</code></pre>
+<ul>
+<li>In each run, <code>sel.path</code> is that object (it is the first of the selection then).</li>
+<li><code>cmd.invoked</code> is how many runs were before this one: 0 in the first, 1 in the second …</li>
+<li>The row needs <code>mode=multiple</code> to be shown for several files: <a href="when.html#mode">mode</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Each in its own Notepad'</i> <i class="p">mode</i>=multiple <i class="p">invoke</i>=multiple <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@sel.path&quot;'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'All in one'</i> <i class="p">mode</i>=multiple <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=sel(<i class="k">true</i>))</code></pre>
+<p><strong>You should see:</strong> on two text files: <em>Each in its own Notepad</em> opens two Notepads, one with each file. <em>All in one</em>
+starts one Notepad, which gets both paths (Notepad itself opens only one of them).</p>
+<hr>
+<h2 id="commands">commands <a class="here" href="#commands" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Several commands for one click, one after another.</p>
+<p><strong>Technical</strong></p>
+<pre><code>item(… cmd='a.exe' commands { cmd='b.exe', cmd='c.exe' })     the row's own cmd=, then each one in { }
+item(…) { cmd='a.exe', cmd='b.exe' }                          the same, in { } after the row</code></pre>
+<ul>
+<li>A comma ends one command; each may have its own <code>args=</code>, <code>dir=</code>, <code>window=</code>, <code>admin</code>, <code>wait</code>, <code>invoke=</code>.</li>
+<li>They start one right after another; <code>wait</code> makes the next one wait for the program to end.</li>
+<li><code>cmds { }</code> is the same as <code>commands { }</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Three programs'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> commands { <i class="p">cmd</i>=<i class="s">'mspaint.exe'</i> wait, <i class="p">cmd</i>=<i class="s">'calc.exe'</i> })
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Also so'</i>) { <i class="p">cmd</i>=<i class="s">'notepad.exe'</i>, <i class="p">cmd</i>=<i class="s">'calc.exe'</i> }</code></pre>
+<p><strong>You should see:</strong> <em>Three programs</em> starts Notepad and Paint; Calculator when Paint is closed. <em>Also so</em> starts
+Notepad and Calculator.</p>
+<hr>
+<h2 id="a-clickable-menu-cmd-on-a-menu">A clickable menu: cmd on a menu <a class="here" href="#a-clickable-menu-cmd-on-a-menu" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A <code>menu</code> can have a command too. Its row then has two parts: a click on the title runs the command, the arrow on the
+right opens the submenu. A thin line stands between them. Pointing at the row opens the submenu, as for any menu.</p>
+<p><strong>Technical</strong></p>
+<pre><code>menu(title='Documents' cmd='C:\Users\Me\Documents') { … }</code></pre>
+<ul>
+<li>On a <code>menu</code>: <code>cmd</code>, <code>cmd-line</code>, <code>cmd-ps</code> … , <code>args</code>, <code>dir</code>, <code>window</code>, <code>wait</code>, <code>verb</code>, <code>admin</code>.</li>
+<li>With the keys: Enter runs the command, Right opens the submenu.</li>
+<li>The rows inside run their own commands.</li>
+<li>In the menu of Windows (<code>settings.menu.windows</code>) a submenu row cannot run anything: there it is only a submenu.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click a folder:</p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Open '</i> + sel.name <i class="p">cmd</i>=sel.path)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the path'</i> <i class="p">cmd</i>=command.copy(sel.path))
+}</code></pre>
+<p><strong>You should see:</strong> a row with a line before its arrow. A click on <em>Open …</em> opens the folder. Point at the arrow: the
+submenu with <em>Copy the path</em>.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell).
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>cmd=</code>, <code>cmd</code> alone, <code>cmd-line</code>, <code>cmd-ps</code>, <code>cmd-pwsh</code>, <code>cmd-explorer</code>; an expression in <code>cmd=</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>cmd-ps=</code> with a script of several lines</td><td class="mid"><strong>&gt;</strong></td><td>The lines go to PowerShell as they are</td></tr>
+<tr><td><code>cmd=id.copy.command</code>: the row of Windows</td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td>How long a command may work: <code>settings.limit.cmd</code></td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td><code>args</code>, <code>dir</code>, <code>dir</code> alone, <code>window</code>, <code>wait</code>, <code>verb</code>, <code>admin</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>invoke=multiple</code>, a number for a pause; <code>cmd.invoked</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>menu(cmd=…)</code>: a clickable menu</td><td class="mid"><code>🆕</code></td><td><code>cmd=</code> only on <code>item</code>; on a <code>menu</code> it is a mistake</td></tr>
+<tr><td><code>commands { }</code> and <code>{ }</code> after the row</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../menu/place.html"><small>Previous</small>Where a row stands</a><a class="next" href="../menu/windows.html"><small>Next</small>Windows' own rows</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

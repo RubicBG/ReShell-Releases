@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Rows — their colors, sizes and text — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details open><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html" aria-current="page">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="rows--their-colors-sizes-and-text">Rows — their colors, sizes and text</h1>
+<p>How each row of the menu looks: its colors when it is under the mouse or greyed out, its height, the font of its
+title, the lines between rows and the small symbols (the check mark, the arrow of a submenu).</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#itemtext-itemback">item.text, item.back</a></td><td>The colors of the title and of the row, in each state</td></tr>
+<tr><td><a href="#itemborder-itemradius-itemopacity">item.border, item.radius, item.opacity</a></td><td>A frame around each row, its corners, how solid the rows are</td></tr>
+<tr><td><a href="#view-itempadding-itemmargin">view, item.padding, item.margin</a></td><td>How high the rows are and how far the text is from the edges</td></tr>
+<tr><td><a href="#font-fontname-fontsize-fontweight-fontitalic">font, font.name, font.size, font.weight, font.italic</a></td><td>The font of the titles</td></tr>
+<tr><td><a href="#keyssize-keysopacity">keys.size, keys.opacity</a></td><td>The keys on the right of a row: smaller, paler</td></tr>
+<tr><td><a href="#itemtextalign">item.text.align</a></td><td>The title at the start, in the middle or at the end</td></tr>
+<tr><td><a href="#style">style</a></td><td>A look with a name, for single rows</td></tr>
+<tr><td><a href="#itemprefix">item.prefix</a></td><td>The letter after <code>&amp;</code>: underlined, hidden, or in a box</td></tr>
+<tr><td><a href="#separator">separator.*</a></td><td>The lines between rows and the titles of <code>sep(title=)</code></td></tr>
+<tr><td><a href="#symbol">symbol.*</a></td><td>The check mark, the dot and the arrow of a submenu</td></tr>
+</tbody></table></div>
+<p>The examples write <code>background.effect = 'none'</code>, so the colors look the same on every computer (see
+<a href="background.html#backgroundeffect-backgroundopacity-backgroundtintcolor">Background</a>).</p>
+<hr>
+<h2 id="itemtext-itemback">item.text, item.back <a class="here" href="#itemtext-itemback" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The color of the titles and of the row under the mouse. Each state of a row can have its own: normal, under the mouse
+(select), greyed out (disabled), and greyed out under the mouse.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.item.text = #000000                  the title, in every state but disabled
+theme.item.text.normal = #000000           the title of a row not under the mouse
+theme.item.text.select = #FFFFFF           the title of the row under the mouse
+theme.item.text.normal.disabled = #808080  the title of a greyed out row (vis=vis.disable)
+theme.item.back = #F0F0F0                  the row under the mouse; the same as item.back.select
+theme.item.back.select = #F0F0F0
+theme.item.back.normal = #EAF3FB           every row not under the mouse: a small box behind each row
+theme.item.back.normal.disabled            a greyed out row
+theme.item.back.select.disabled            a greyed out row under the mouse</code></pre>
+<ul>
+<li>The defaults are those of the <code>modern</code> theme of Shell: in the light menu the text <code>#000000</code>, greyed out <code>#808080</code>, the
+row under the mouse <code>#F0F0F0</code>; in the dark menu <code>#FFFFFF</code>, <code>#6D6D6D</code>, <code>#383838</code>.</li>
+<li>Without <code>item.back.normal</code> the rows have no box: the background of the menu is seen.</li>
+<li>The keys on the right of a row (<code>keys=</code>) and the symbols follow the color of the title, unless <code>symbol.*</code> says
+another.</li>
+<li>Read back, each name gives the color it is drawn with; <code>theme.item.back.normal</code> not written gives the background of
+the menu.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    <i class="k">item</i><i class="p">.text.select</i> = <i class="n">#FFFFFF</i>
+    <i class="k">item</i><i class="p">.back.select</i> = <i class="n">#0078D4</i>
+    <i class="k">item</i><i class="p">.text.normal.disabled</i> = <i class="n">#B0B0B0</i>
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Not now'</i> <i class="p">vis</i>=vis.disable)</code></pre>
+<p><strong>You should see:</strong> <em>Open</em>, <em>Copy</em> and a light grey <em>Not now</em>. The row under the mouse is blue, its title white:</p>
+<p><img src="../images/theme/rows-colors.png" alt="a blue row under the mouse"></p>
+<hr>
+<h2 id="itemborder-itemradius-itemopacity">item.border, item.radius, item.opacity <a class="here" href="#itemborder-itemradius-itemopacity" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A thin frame around each row, how round the corners of a row are, and how solid the boxes of the rows are.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.item.border = #9CC7EE                 a frame of 1 px around the box of a row, in every state
+theme.item.border.normal / .select / .normal.disabled / .select.disabled    in one state only
+theme.item.radius = 3                       the corners of the box of a row: 0 to 4 are steps (0, 4, 8, 12, 16 px);
+                                            a larger number is pixels
+theme.item.opacity = 100                    0 to 100: how solid the boxes of the rows are</code></pre>
+<ul>
+<li>The default <code>item.radius</code> is 4 px on Windows 11 (step 1), 0 on Windows 10.</li>
+<li>A row has a box only where there is a color for it: <code>item.back.normal</code> for every row, <code>item.back.select</code> for the row
+under the mouse. The frame is drawn only where it has a color.</li>
+<li>Read back: <code>theme.item.radius</code> in pixels (step 3 gives 12).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    <i class="k">item</i><i class="p">.back.normal</i> = <i class="n">#EAF3FB</i>
+    <i class="k">item</i><i class="p">.border.normal</i> = <i class="n">#9CC7EE</i>
+    <i class="k">item</i><i class="p">.radius</i> = <i class="n">3</i>
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Radius '</i> + <i class="k">theme</i>.<i class="k">item</i>.radius)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Radius 12</em> and <em>Copy</em>, each in a light blue box with a blue frame and round corners.</p>
+<p><img src="../images/theme/rows-boxes.png" alt="rows in boxes"></p>
+<hr>
+<h2 id="view-itempadding-itemmargin">view, item.padding, item.margin <a class="here" href="#view-itempadding-itemmargin" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+How high the rows are. <code>view</code> is the quick way: from <code>compact</code> (the rows touch) to <code>wide</code>. <code>item.padding</code> and
+<code>item.margin</code> say it exactly, side by side.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.view = view.large         the room above and below each title: compact 0, small 2, medium 4, midsize 6,
+                                large 8, wide 10; or a number 0 to 48; view.auto (-1) as the theme has it
+theme.item.padding = 4          the room between the box of the row and its title
+theme.item.margin = 2           the room between the edge of the menu and the box of the row
+                                each: one number (four sides), [x, y], or [left, top, right, bottom]
+theme.item.padding.left / .top / .right / .bottom      one side
+theme.item.margin.left / .top / .right / .bottom</code></pre>
+<ul>
+<li>The height of a row is the picture (16) + <code>padding</code> above and below + <code>margin</code> above and below. The defaults:
+padding 4 and margin 2 above and below, so a row is 28 px.</li>
+<li><code>view</code> sets only the padding above and below; a written <code>item.padding.top</code> or <code>.bottom</code> wins over it.</li>
+<li>The names of <code>view</code> are in <a href="../enumerations.html#view--the-size-of-the-menu">Enumerations → view</a>.</li>
+<li>Read back: <code>theme.view</code>; <code>theme.item.padding.left</code> / <code>.right</code> and <code>theme.item.margin.*</code> as they are drawn.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    <i class="p">view</i> = view.large
+    <i class="k">item</i><i class="p">.margin</i> = [<i class="n">8</i>, <i class="n">2</i>]
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Large '</i> + <i class="k">theme</i>.view)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Large 8</em> and <em>Copy</em> in high rows; the row under the mouse stays 8 px from the sides.</p>
+<p><img src="../images/theme/rows-view.png" alt="high rows"></p>
+<hr>
+<h2 id="font-fontname-fontsize-fontweight-fontitalic">font, font.name, font.size, font.weight, font.italic <a class="here" href="#font-fontname-fontsize-fontweight-fontitalic" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The font of the titles: its name, its size, how bold it is and whether it is slanted.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.font.name = 'Georgia'     a font installed on the computer
+theme.font.size = 16            6 to 200 pixels
+theme.font.weight = 7           1 to 9: 4 normal, 7 bold (x 100, as fonts count it)
+theme.font.italic = true
+theme.font = [16, 'Georgia', 7, true]    the four in one; or only a size, or only a name
+theme.text                      read back: the same as theme.font.name (an old name)</code></pre>
+<ul>
+<li>The default is Windows' font for menus: Segoe UI, 14 px on Windows 11 (12 on Windows 10), larger when Windows'
+text is scaled up.</li>
+<li>The keys on the right of a row follow the font (<a href="#keyssize-keysopacity">their size</a> can be another). The titles of banners and the letters in boxes stay as they are.</li>
+<li>A font that is not installed: Windows takes another. <code>font.exists('Georgia')</code> says whether it is installed.</li>
+<li>Read back: <code>theme.font.name</code>, <code>.size</code>, <code>.weight</code> (4, 7 …) and <code>.italic</code> (1 or 0).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    font { <i class="p">name</i> = <i class="s">'Georgia'</i>  <i class="p">size</i> = <i class="n">16</i>  <i class="p">weight</i> = <i class="n">7</i>  <i class="p">italic</i> = <i class="k">true</i> }
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="k">theme</i>.font.name + <i class="s">' '</i> + <i class="k">theme</i>.font.size)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Georgia 16</em> and <em>Copy</em>, bold and slanted.</p>
+<p><img src="../images/theme/rows-font.png" alt="a menu in Georgia"></p>
+<hr>
+<h2 id="keyssize-keysopacity">keys.size, keys.opacity <a class="here" href="#keyssize-keysopacity" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The text on the right of a row (<em>Ctrl+C</em>) can be smaller and paler than the title, so the titles are read first.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.keys.size = 11         6 pixels or more; never larger than the titles
+theme.keys.opacity = 40      0 to 100: 100 as strong as the title, 0 not seen</code></pre>
+<ul>
+<li>Not written: the keys are as large as the titles, in a gray of the theme.</li>
+<li><code>keys.opacity</code> goes from the color of the titles, <code>item.text</code>. The named colors of <a href="../menu/look.html#keys">keys</a>, such as
+<code>keys.danger</code>, get it too; a color of your own is drawn as you wrote it.</li>
+<li>The keys keep their color when the row is under the mouse.</li>
+<li>Read back: <code>theme.keys.size</code> and <code>theme.keys.opacity</code> (50 when not written).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    <i class="p">keys.size</i> = <i class="n">11</i>
+    <i class="p">keys.opacity</i> = <i class="n">40</i>
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy'</i> <i class="p">keys</i>=<i class="s">'Ctrl+C'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Keys '</i> + <i class="k">theme</i>.keys.size <i class="p">keys</i>=<i class="s">'Ctrl+Shift+K'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Copy</em> and <em>Keys 11</em>, with small pale keys on the right.</p>
+<p><img src="../images/theme/rows-keys.png" alt="small pale keys"></p>
+<hr>
+<h2 id="itemtextalign">item.text.align <a class="here" href="#itemtextalign" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Where the title stands in its row: at the start (as usual), in the middle, or at the end, next to the keys.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.item.text.align = align.center     align.left 0 (the default), align.right 1, align.center 2;
+                                         align.stretch is align.left</code></pre>
+<ul>
+<li>Only the titles move: the pictures, the check marks, the keys and the arrow stay in their place.</li>
+<li>The names are in <a href="../enumerations.html#align--buttons-on-a-row">Enumerations → align</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    <i class="k">item</i><i class="p">.text.align</i> = align.center
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Middle '</i> + <i class="k">theme</i>.<i class="k">item</i>.text.align)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'A much longer title'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Middle 2</em> in the middle of its row, over the longer title.</p>
+<p><img src="../images/theme/rows-align.png" alt="titles in the middle"></p>
+<hr>
+<h2 id="style">style <a class="here" href="#style" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A look with a name of your own: write it once here, and use it on any row with
+<a href="../menu/look.html#style">style=</a>. The theme itself is for all rows.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.style.mine = { text=#5C4400 back=#FFF4CE }   then item(… style=style.mine)
+theme.style.mine = [style.bold, #C42B1C]           a list works too
+theme.style.danger = #FF0000                       the name of a ready one: yours is used instead</code></pre>
+<ul>
+<li>The names in <code>{ }</code> are in <a href="../menu/look.html#style">How a row looks</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i> { <i class="p">style.mine</i> = [style.bold, <i class="n">#FFFFFF</i>, <i class="n">#107C10</i>] }
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Mine'</i> <i class="p">style</i>=style.mine)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Plain'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Mine</em> in bold, white on green; <em>Plain</em> as always.</p>
+<hr>
+<h2 id="itemprefix">item.prefix <a class="here" href="#itemprefix" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A letter after <code>&amp;</code> in a title is the key of that row: press it and the row runs. Here you say how the letter is shown.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.item.prefix = 0     hidden until Alt is pressed; any number not below is the same (3 too)
+theme.item.prefix = 1     always underlined
+theme.item.prefix = 2     &amp; is a plain character: shown as it is, no letter, no key
+theme.item.prefix = 4     hidden; after Alt, each letter in a small box at the right edge of its row (as Windows 11)
+theme.item.prefix = 5     the same as 4, and every row gets a letter</code></pre>
+<ul>
+<li>Not written: as 0; holding Shift at the right click shows them underlined from the start (as Shell).</li>
+<li>With 4 and 5 nothing shows until Alt is pressed: then the boxes come, and stay until the menu closes.</li>
+<li>With 5, a row without <code>&amp;</code> gets the first letter of its title that no other row of the menu has.</li>
+<li>The letter works as a key in all of them, but 2.</li>
+<li>Read back: <code>theme.item.prefix</code> (0 when not written).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i><i class="p">.item.prefix</i> = <i class="n">4</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'&amp;Open'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'&amp;Copy'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Paste'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Open</em>, <em>Copy</em> and <em>Paste</em>, no letter shown. Press Alt: small boxes with <strong>O</strong> and <strong>C</strong> show at the
+right edge of their rows. Press C: <em>Copy</em> runs.</p>
+<p><img src="../images/theme/rows-prefix.png" alt="the letters in boxes after Alt"></p>
+<hr>
+<h2 id="separator">separator.* <a class="here" href="#separator" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The lines between rows (<code>sep</code>, <code>sep=</code>) and the titles of <code>sep(title=)</code>: their color, their thickness, and the room
+around them.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.separator.color = #EAEAEA      the line; also theme.separator
+theme.separator.opacity = 100        0 to 100
+theme.separator.size = 1             0 to 40 px: how thick the line is
+theme.separator.margin = [12, 4]     the room around the line: one number, [x, y] or [left, top, right, bottom]
+theme.separator.margin.left / .top / .right / .bottom
+theme.separator.text = #0078D4       the title of sep(title=)</code></pre>
+<ul>
+<li>The line goes across the whole menu by default (as in Shell's <code>modern</code>); <code>margin.left</code> and <code>.right</code> make it
+shorter.</li>
+<li><code>margin.top</code> and <code>.bottom</code> are the room above and below the line, 0 to 40.</li>
+<li>Read back: each name gives what is drawn; <code>theme.separator.text</code> not written gives the color of the titles of
+<code>sep(title=)</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    <i class="k">separator</i> { <i class="p">size</i> = <i class="n">2</i>  <i class="p">color</i> = <i class="n">#0078D4</i>  <i class="p">margin</i> = [<i class="n">12</i>, <i class="n">4</i>] }
+    <i class="k">separator</i><i class="p">.text</i> = <i class="n">#0078D4</i>
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open'</i>)
+<i class="k">sep</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Line '</i> + <i class="k">theme</i>.<i class="k">separator</i>.size)
+<i class="k">sep</i>(<i class="p">title</i>=<i class="s">'More'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Paste'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Open</em>, a blue line, <em>Line 2</em>, the title <em>More</em> in blue, then <em>Paste</em>. The line stops 12 px from the
+sides.</p>
+<p><img src="../images/theme/rows-separator.png" alt="blue lines"></p>
+<hr>
+<h2 id="symbol">symbol.* <a class="here" href="#symbol" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The color of the small symbols in a row: the check mark (<code>checked=1</code>), the dot (<code>checked=2</code>) and the arrow of a
+submenu. Without them, the symbols have the color of the title.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.symbol = #0078D4                    the three symbols, in every state; also theme.symbol.color
+theme.symbol.normal / .select / .normal.disabled / .select.disabled     the three, in one state
+theme.symbol.checkmark = #107C10          the check mark only, in every state
+theme.symbol.checkmark.normal / .select / .normal.disabled / .select.disabled     the check mark, in one state
+theme.symbol.bullet                       the dot only; also .bullet.normal, .bullet.select …
+theme.symbol.chevron                      the arrow of a submenu only; also .chevron.normal, .chevron.select …</code></pre>
+<ul>
+<li>The states: <code>.normal</code> — a row not under the mouse; <code>.select</code> — the row under the mouse; <code>.normal.disabled</code> — a
+greyed out row; <code>.select.disabled</code> — a greyed out row under the mouse.</li>
+<li>The one written for a single symbol wins over <code>theme.symbol.*</code> for all three.</li>
+<li><code>.normal_disabled</code> and <code>.select_disabled</code> (with <code>_</code>) are the same as <code>.normal.disabled</code> and <code>.select.disabled</code>.</li>
+<li>Read back: each name gives the color it is drawn with.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    <i class="p">symbol.checkmark</i> = <i class="n">#107C10</i>
+    <i class="p">symbol.bullet</i> = <i class="n">#E81123</i>
+    <i class="p">symbol.chevron.select</i> = <i class="n">#0078D4</i>
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Check '</i> + <i class="k">theme</i>.symbol.checkmark <i class="p">checked</i>=<i class="n">1</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Dot'</i> <i class="p">checked</i>=<i class="n">2</i>)
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'More'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'One'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> a green check mark next to <em>Check #107C10</em>, a red dot next to <em>Dot</em>, and <em>More</em>. When <em>More</em> is
+under the mouse its arrow turns blue:</p>
+<p><img src="../images/theme/rows-symbols.png" alt="colored symbols"></p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell) and the words its released
+<code>shell.dll</code> 1.9.18 and 1.9.19 know.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>item.text.*</code>, <code>item.back.*</code>, <code>item.border.*</code> in four states</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>item.opacity</code></td><td class="mid"><strong>&gt;</strong></td><td>Read, but not used</td></tr>
+<tr><td><code>item.radius</code>: steps 0 to 4, then pixels</td><td class="mid"><strong>&gt;</strong></td><td>Only the steps</td></tr>
+<tr><td><code>view</code> 0 to 48</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>view.midsize</code> (6)</td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td><code>item.padding</code>, <code>item.margin</code>: one number, <code>[x, y]</code> or four sides</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>font.*</code>, <code>font = [size, name, weight, italic]</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>keys.size</code>, <code>keys.opacity</code>: how small and how pale the keys are</td><td class="mid"><code>🆕</code></td><td>Always 80 % and half as strong</td></tr>
+<tr><td><code>item.text.align</code></td><td class="mid"><strong>&gt;</strong></td><td>Described, does not work</td></tr>
+<tr><td><code>item.prefix = 4</code> and <code>5</code>: the letters in boxes, as Windows 11</td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td><code>separator.*</code>; <code>separator.text</code> for <code>sep(title=)</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>symbol.*</code> in four states, each symbol on its own</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../theme/background.html"><small>Previous</small>Background</a><a class="next" href="../theme/frame.html"><small>Next</small>Frame and size</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

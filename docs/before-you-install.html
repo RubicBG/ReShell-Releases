@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Before you install — ReShell</title>
+<link rel="icon" href="site/reshell.ico">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="index.html"><img src="site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="index.html">Overview</a></li>
+<li><a href="before-you-install.html" aria-current="page">Before you install</a></li>
+<li><a href="get-started.html">Get started</a></li>
+<li><a href="tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="tutorial/commands.html">Your own commands</a></li><li><a href="tutorial/console.html">Console commands</a></li><li><a href="tutorial/program-commands.html">Commands of a program</a></li><li><a href="tutorial/faster.html">A faster menu</a></li><li><a href="tutorial/whole-menu.html">A whole menu</a></li><li><a href="tutorial/base.html">A menu with base()</a></li><li><a href="tutorial/tree.html">A folder tree</a></li><li><a href="tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="syntax.html">Syntax</a></li>
+<li><details><summary><a href="menu/menu.html">Menu</a></summary><ul><li><a href="menu/when.html">When a row shows</a></li><li><a href="menu/look.html">How a row looks</a></li><li><a href="menu/place.html">Where a row stands</a></li><li><a href="menu/click.html">What a click does</a></li><li><a href="menu/windows.html">Windows' own rows</a></li><li><a href="menu/own.html">A menu of its own</a></li><li><a href="menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="settings.html">Settings</a></li>
+<li><details><summary><a href="theme/theme.html">Themes</a></summary><ul><li><a href="theme/background.html">Background</a></li><li><a href="theme/rows.html">Rows</a></li><li><a href="theme/frame.html">Frame and size</a></li><li><a href="theme/images.html">Pictures</a></li><li><a href="theme/banner.html">Banner</a></li><li><a href="theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="functions/functions.html">Functions</a></summary><ul><li><a href="functions/general.html">General</a></li><li><a href="functions/app.html">app</a></li><li><a href="functions/clipboard.html">clipboard</a></li><li><a href="functions/color.html">color</a></li><li><a href="functions/command.html">command</a></li><li><a href="functions/image.html">image</a></li><li><a href="functions/input.html">input</a></li><li><a href="functions/io.html">io</a></li><li><a href="functions/key.html">key</a></li><li><a href="functions/msg.html">msg</a></li><li><a href="functions/package.html">package</a></li><li><a href="functions/path.html">path</a></li><li><a href="functions/process.html">process</a></li><li><a href="functions/reg.html">reg</a></li><li><a href="functions/run.html">run</a></li><li><a href="functions/sel.html">sel</a></li><li><a href="functions/str.html">str</a></li><li><a href="functions/sys.html">sys</a></li><li><a href="functions/this.html">this</a></li><li><a href="functions/toast.html">toast</a></li><li><a href="functions/user.html">user</a></li><li><a href="functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="keywords.html">All keywords</a></li>
+<li><a href="enumerations.html">Enumerations</a></li>
+<li><a href="glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="windows-names/system-items.html">System items</a></li><li><a href="windows-names/properties.html">File properties</a></li><li><a href="windows-names/known-folders.html">Known folders</a></li><li><a href="windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="reshell-console.html">reshell-console.exe</a></li>
+<li><a href="log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="comparison.html">Comparison</a></li>
+<li><a href="journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="before-you-install">Before you install</h1>
+<p>ReShell works inside Windows Explorer, and its files have no paid signature. So a few things are worth knowing <strong>before</strong> you start, not after.</p>
+<blockquote class="warning"><p class="kind">Warning</p>
+<ol>
+<li><strong>Nilesoft Shell, Nilesoft Shell Pro or ReShell 1.x must go first.</strong> Two programs that change the same menu get in each other's
+way. <a href="#1-only-one-program-for-the-menu">How</a></li>
+<li><strong>Windows may block ReShell, because it is not signed.</strong> Unblock the <code>.zip</code> before you unpack it.
+<a href="#2-when-windows-blocks-it">How</a></li>
+<li><strong>Smart App Control lets no unsigned program through.</strong> While it is on, ReShell does not work. <a href="#smart-app-control">What to think about</a></li>
+</ol>
+</blockquote>
+<h2 id="what-you-need">What you need <a class="here" href="#what-you-need" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><tbody>
+<tr><td>Windows</td><td>Windows 10 or Windows 11</td></tr>
+<tr><td>Computer</td><td>64-bit, Intel or AMD (x64). Not for ARM</td></tr>
+<tr><td>Administrator</td><td>Asked once. Without one ReShell works too, with <a href="reshell-console.html#early-load">small limits</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="1-only-one-program-for-the-menu">1. Only one program for the menu <a class="here" href="#1-only-one-program-for-the-menu" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>You have</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Nilesoft Shell, with an installer</td><td>Keep a copy of your <code>shell.nss</code> and of the folder <code>imports</code>. Then <em>Settings → Apps → Installed apps → Nilesoft Shell → Uninstall</em></td></tr>
+<tr><td>Nilesoft Shell Pro</td><td>The same, with its own name in the list</td></tr>
+<tr><td>Nilesoft Shell or ReShell 1.x, only a folder</td><td><code>reshell-console.exe /clean</code> takes it out of the registry; the folder and your scripts stay: <a href="reshell-console.html#clean">/clean</a></td></tr>
+<tr><td>ReShell 2.0, an older version</td><td>Nothing to take away: put the new files in the folder and <a href="reshell-console.html#register">register</a> again</td></tr>
+</tbody></table></div>
+<p>Your script for Shell works in ReShell too: <a href="tutorial/migration.html">From Nilesoft Shell to ReShell</a>.</p>
+<hr>
+<h2 id="2-when-windows-blocks-it">2. When Windows blocks it <a class="here" href="#2-when-windows-blocks-it" aria-label="Link to this part">#</a></h2>
+<p>Windows trusts programs with a paid signature. ReShell has none, so Windows warns about it even when nothing is wrong.</p>
+<blockquote class="important"><p class="kind">Important</p>
+<p>Take ReShell only from <a href="https://github.com/RubicBG/ReShell-Releases">its page in GitHub</a>. The steps below are for that file, not for one you
+found somewhere else.</p>
+</blockquote>
+<h3 id="unblock-the-zip">Unblock the .zip <a class="here" href="#unblock-the-zip" aria-label="Link to this part">#</a></h3>
+<p>Do it <strong>before</strong> you unpack: then all the files inside are unblocked at once.</p>
+<ol>
+<li>Right-click the <code>.zip</code> → <em>Properties</em>.</li>
+<li>At the bottom, tick <em>Unblock</em>, then <em>OK</em>. No such box? Then nothing is blocked.</li>
+<li>Unpack it in a folder that will stay, such as <code>C:\ReShell</code>.</li>
+</ol>
+<h3 id="windows-protected-your-pc">&quot;Windows protected your PC&quot; <a class="here" href="#windows-protected-your-pc" aria-label="Link to this part">#</a></h3>
+<p>This is SmartScreen. Choose <em>More info</em>, then <em>Run anyway</em>.</p>
+<h3 id="smart-app-control">Smart App Control <a class="here" href="#smart-app-control" aria-label="Link to this part">#</a></h3>
+<p>Only on Windows 11, and not on every computer. It blocks programs without a signature and cannot let a single one through.
+See it in <em>Windows Security → App &amp; browser control → Smart App Control settings</em>.</p>
+<ul>
+<li><strong>Off</strong>: nothing to do.</li>
+<li><strong>On</strong> or <strong>Evaluation</strong>: ReShell works only with <em>Off</em>.</li>
+</ul>
+<blockquote class="caution"><p class="kind">Caution</p>
+<p>Switching it off takes away a protection from <strong>all</strong> programs, not only for ReShell. It is your decision. On a Windows 11 without the updates
+of spring 2026 it cannot be switched on again without installing Windows anew. If you want to keep it, do not install ReShell.</p>
+</blockquote>
+<h3 id="an-antivirus-took-a-file-away">An antivirus took a file away <a class="here" href="#an-antivirus-took-a-file-away" aria-label="Link to this part">#</a></h3>
+<p>A program that loads in Explorer and changes its menu can look suspicious. In <em>Windows Security → Virus &amp; threat protection → Protection
+history</em> find the file of ReShell and choose <em>Restore</em>. If that happens, please <a href="tutorial/feedback.html">tell us</a> which file and what the antivirus called it.</p>
+<hr>
+<h2 id="3-if-something-goes-wrong">3. If something goes wrong <a class="here" href="#3-if-something-goes-wrong" aria-label="Link to this part">#</a></h2>
+<p>Good to know before you need it:</p>
+<div class="wide"><table><thead><tr><th>You want</th><th>Do this</th></tr></thead><tbody>
+<tr><td>The menu of Windows, now</td><td><strong>Ctrl + Win + right-click</strong> switches ReShell off in this Explorer. <strong>Ctrl + right-click</strong> switches it on</td></tr>
+<tr><td>ReShell out</td><td><code>reshell-console.exe /unregister /restart</code></td></tr>
+<tr><td>Explorer does not start</td><td><strong>Ctrl + Shift + Esc</strong> → <em>Run new task</em> → the whole path of <code>reshell-console.exe</code>, then <code>/unregister</code></td></tr>
+<tr><td>Explorer crashes again and again</td><td>After 3 crashes in 2 minutes ReShell leaves the menus alone by itself: <a href="reshell-console.html#status">/status</a></td></tr>
+<tr><td>To know why</td><td><code>reshell.log</code> in the folder of ReShell: <a href="log.html">The log</a></td></tr>
+</tbody></table></div>
+<p>ReShell changes no file of Windows. <a href="reshell-console.html#unregister">/unregister</a> takes it out of Explorer; with <code>/clean</code> nothing of it
+stays in the registry.</p>
+<hr>
+<p>Ready? <a href="get-started.html">Get started</a>.</p>
+<footer><a class="previous" href="index.html"><small>Previous</small>Overview</a><a class="next" href="get-started.html"><small>Next</small>Get started</a></footer>
+</main>
+<script src="site/site.js"></script>
+</body>
+</html>

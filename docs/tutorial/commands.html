@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Build your own commands — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details open><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html" aria-current="page">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="build-your-own-commands">Build your own commands</h1>
+<p>This lesson starts with one row that opens Notepad and ends with a small menu of your own. Paste each example, save the
+file, right-click: the menu has it at once.</p>
+<h2 id="steps">Steps <a class="here" href="#steps" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Step</th><th>What you learn</th></tr></thead><tbody>
+<tr><td><a href="#1-one-row">1. One row</a></td><td><code>item</code>, <code>title=</code>, <code>cmd=</code>, <code>image</code></td></tr>
+<tr><td><a href="#2-with-the-file-you-clicked">2. With the file you clicked</a></td><td><code>args=</code>, <code>sel.path</code></td></tr>
+<tr><td><a href="#3-only-where-it-makes-sense">3. Only where it makes sense</a></td><td><code>type=</code>, <code>find=</code>, <code>where=</code></td></tr>
+<tr><td><a href="#4-without-a-program">4. Without a program</a></td><td>Functions in <code>cmd=</code></td></tr>
+<tr><td><a href="#5-several-files">5. Several files</a></td><td><code>mode=</code>, <code>invoke=</code></td></tr>
+<tr><td><a href="#6-ask-first">6. Ask first</a></td><td><code>input</code>, <code>msg</code></td></tr>
+<tr><td><a href="#7-all-together-in-a-submenu">7. All together, in a submenu</a></td><td><code>menu</code>, <code>sep</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="1-one-row">1. One row <a class="here" href="#1-one-row" aria-label="Link to this part">#</a></h2>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i> image <i class="p">cmd</i>=<i class="s">'notepad.exe'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Notepad</em> with its icon. A click starts it.</p>
+<ul>
+<li><code>item</code> is a row. <code>title=</code> is its text, <code>cmd=</code> is what a click starts: a program, a file, a folder or a web address.</li>
+<li><code>image</code> with nothing after it is the icon of the program in <code>cmd=</code>. Other pictures: <a href="../menu/look.html#image">image</a>.</li>
+</ul>
+<hr>
+<h2 id="2-with-the-file-you-clicked">2. With the file you clicked <a class="here" href="#2-with-the-file-you-clicked" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>args=</code> is what the program gets. <code>sel.path</code> is the path of the file you clicked; inside a text it is written <code>@sel.path</code>.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open in Notepad'</i> image <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@sel.path&quot;'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad as administrator'</i> image <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@sel.path&quot;'</i> admin)</code></pre>
+<p><strong>You should see:</strong> a click on <em>Open in Notepad</em> opens the file there. With the second row Windows asks for permission
+first.</p>
+<ul>
+<li>The <code>&quot;…&quot;</code> hold a path together: without them the program gets <code>My file.txt</code> as two words. Write them around every path and
+name that comes from the selection: you do not know where you will click.</li>
+<li>A switch is written as it is, without quotes: <code>args='/A &quot;@sel.path&quot;'</code>. The same for <code>-do_this</code> and <code>--or_do_this</code>.</li>
+</ul>
+<hr>
+<h2 id="3-only-where-it-makes-sense">3. Only where it makes sense <a class="here" href="#3-only-where-it-makes-sense" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The row above is on every file, also on a photo. These properties say where a row belongs.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Edit the text'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">find</i>=<i class="s">'.txt|.ini|.log'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@sel.path&quot;'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Command prompt here'</i> <i class="p">type</i>=<i class="s">'dir|back'</i> cmd-<i class="p">line</i>=<i class="s">'/k cd'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Big file'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">where</i>=io.file.size(sel.path) &gt; <i class="n">100</i> * <i class="n">1024</i> * <i class="n">1024</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Edit the text</em> only on <code>.txt</code>, <code>.ini</code> and <code>.log</code> files. <em>Command prompt here</em> on a folder and in the
+empty space of a folder. <em>Big file</em> only on files over 100 MB.</p>
+<ul>
+<li><code>type=</code> — what was clicked, <code>find=</code> — the name or the extension, <code>where=</code> — any condition:
+<a href="../menu/when.html">When a row shows</a>.</li>
+</ul>
+<hr>
+<h2 id="4-without-a-program">4. Without a program <a class="here" href="#4-without-a-program" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+ReShell can do many things itself. Write the function in <code>cmd=</code>; nothing else has to start.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the name'</i> <i class="p">cmd</i>=clipboard.set(sel.name))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the path'</i> <i class="p">cmd</i>=clipboard.set(sel.path))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Show or hide the hidden files'</i> <i class="p">type</i>=<i class="s">'back'</i> <i class="p">cmd</i>=command.togglehidden)</code></pre>
+<p><strong>You should see:</strong> after <em>Copy the name</em>, Ctrl+V writes the name of the file. <em>Show or hide the hidden files</em> is in the
+empty space of a folder.</p>
+<ul>
+<li>All functions: <a href="../functions/functions.html">Functions</a>. Commands of Windows: <a href="../functions/command.html">command</a>.</li>
+</ul>
+<hr>
+<h2 id="5-several-files">5. Several files <a class="here" href="#5-several-files" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A row is shown for one selected file, unless it says that it can work with more.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy all paths'</i> <i class="p">mode</i>=multiple <i class="p">cmd</i>=clipboard.set(sel(<i class="k">false</i>, <i class="s">&quot;\n&quot;</i>)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open each in Notepad'</i> <i class="p">mode</i>=multiple <i class="p">invoke</i>=multiple <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@sel.path&quot;'</i>)</code></pre>
+<p><strong>You should see:</strong> select two files and right-click one of them. <em>Copy all paths</em> puts both paths on the clipboard, one on
+a line. <em>Open each in Notepad</em> starts Notepad twice.</p>
+<hr>
+<h2 id="6-ask-first">6. Ask first <a class="here" href="#6-ask-first" aria-label="Link to this part">#</a></h2>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'New folder …'</i> <i class="p">type</i>=<i class="s">'back'</i>
+     <i class="p">cmd</i>=<i class="k">if</i>(input(<i class="s">'Name of the folder:'</i>, <i class="s">'New folder'</i>), io.dir.create(path.combine(sel.dir, input.result))))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Delete for good'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">image</i>=image.segoe(\uE74D)
+     <i class="p">cmd</i>=<i class="k">if</i>(msg(<i class="s">'Delete '</i> + sel.name + <i class="s">'?'</i>, <i class="s">'Delete'</i>, msg.yesno | msg.warning) == msg.idyes, io.delete(sel.path)))</code></pre>
+<p><strong>You should see:</strong> <em>New folder …</em> asks for a name and makes the folder. <em>Delete for good</em> asks; only <em>Yes</em> deletes the file
+— it does not go to the Recycle Bin, so try it on a file you do not need.</p>
+<hr>
+<h2 id="7-all-together-in-a-submenu">7. All together, in a submenu <a class="here" href="#7-all-together-in-a-submenu" aria-label="Link to this part">#</a></h2>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'My tools'</i> <i class="p">image</i>=image.segoe(\uE713) <i class="p">mode</i>=multiple)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy all paths'</i> <i class="p">cmd</i>=clipboard.set(sel(<i class="k">false</i>, <i class="s">&quot;\n&quot;</i>)))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the name'</i> <i class="p">mode</i>=single <i class="p">cmd</i>=clipboard.set(sel.name))
+    <i class="k">separator</i>()
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Edit the text'</i> <i class="p">mode</i>=single <i class="p">find</i>=<i class="s">'.txt|.ini|.log'</i> image <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@sel.path&quot;'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Command prompt here'</i> <i class="p">mode</i>=single image cmd-<i class="p">line</i>=<i class="s">'/k cd'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> one row, <em>My tools</em>, with a submenu. With several files selected only <em>Copy all paths</em> is in it.</p>
+<ul>
+<li>The rows inside take <code>mode=multiple</code> from the menu; the ones that can work with one file only say <code>mode=single</code>.</li>
+</ul>
+<h2 id="where-to-go-next">Where to go next <a class="here" href="#where-to-go-next" aria-label="Link to this part">#</a></h2>
+<ul>
+<li>What the command prompt and PowerShell need: <a href="console.html">The command prompt and PowerShell in a script</a>.</li>
+<li>One row for each file: <a href="../menu/repeat.html">Many rows from one</a>.</li>
+<li>A row does not show, or a click does nothing: <a href="feedback.html">When something is wrong</a>.</li>
+</ul>
+<footer><a class="previous" href="../tutorial/windows-rows.html"><small>Previous</small>Windows' own rows</a><a class="next" href="../tutorial/console.html"><small>Next</small>Console commands</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

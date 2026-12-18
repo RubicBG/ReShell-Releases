@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>wnd — the window you clicked in — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html" aria-current="page">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="wnd--the-window-you-clicked-in">wnd — the window you clicked in</h1>
+<p><code>wnd</code> tells <strong>where</strong> you right-clicked: in Explorer, on the desktop, in the tree on the left, in another
+program. With it a row appears only where it makes sense. It can also send commands to a window.</p>
+<p><code>window</code> is the same as <code>wnd</code>: <code>window.title</code> is <code>wnd.title</code>.</p>
+<blockquote>
+<p><strong>What</strong> you clicked — a file, a folder, a drive — is in <a href="sel.html">sel</a>. <strong>Where</strong> is in <code>wnd</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Brackets are optional</strong> where nothing is given: <code>wnd.title</code> and <code>wnd.title()</code> are the same.</p>
+</blockquote>
+<h2 id="the-examples-on-this-page">The examples on this page <a class="here" href="#the-examples-on-this-page" aria-label="Link to this part">#</a></h2>
+<p>Open <code>C:\Windows</code> in Explorer and right-click there; then try the desktop and the tree on the left too.</p>
+<h2 id="all-wnd-functions">All wnd functions <a class="here" href="#all-wnd-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it gives</th></tr></thead><tbody>
+<tr><td><a href="#wndis_explorer-wndis_desktop-wndis_tree-wndis_dialog-wndis_zip">wnd.is_explorer, wnd.is_desktop, wnd.is_tree …</a></td><td>Is it this place</td></tr>
+<tr><td><a href="#wndis_taskbar-wndis_start-wndis_titlebar-wndis_edit-wndis_header-wndis_scrollbar">wnd.is_taskbar, wnd.is_start, wnd.is_titlebar, wnd.is_edit …</a></td><td>Is it one of the other parts of Windows</td></tr>
+<tr><td><a href="#wndcomponent-wndelementid-wndelementname">wnd.component, wnd.element.id, wnd.element.name</a></td><td>The name of the place</td></tr>
+<tr><td><a href="#wndtitle-wndname-wndmodule-wndhandle-wndid">wnd.title, wnd.name, wnd.module, wnd.handle, wnd.id</a></td><td>The window itself</td></tr>
+<tr><td><a href="#wndowner-wndparent">wnd.owner, wnd.parent</a></td><td>The windows it belongs to</td></tr>
+<tr><td><a href="#wndpaths-wndexplorerpaths">wnd.paths, wnd.explorer.paths</a></td><td>The folders of all open Explorer windows and tabs</td></tr>
+<tr><td><a href="#wndsend-wndpost-wndcommand">wnd.send, wnd.post, wnd.command</a></td><td>Tell a window to close, minimize …</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="wndis_explorer-wndis_desktop-wndis_tree-wndis_dialog-wndis_zip">wnd.is_explorer, wnd.is_desktop, wnd.is_tree, wnd.is_dialog, wnd.is_zip <a class="here" href="#wndis_explorer-wndis_desktop-wndis_tree-wndis_dialog-wndis_zip" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Yes/no questions about the place. Show <em>Open in Terminal</em> only in Explorer, or hide a row on the desktop.</p>
+<p><strong>Technical</strong></p>
+<pre><code>wnd.is_explorer → true / false</code></pre>
+<div class="wide"><table><thead><tr><th>Name</th><th>True when you right-clicked …</th></tr></thead><tbody>
+<tr><td><code>wnd.is_explorer</code></td><td>in Explorer: in a window, in the tree, on the desktop — and in an <em>Open</em> / <em>Save</em> window, which shows the same files</td></tr>
+<tr><td><code>wnd.is_desktop</code></td><td>on the desktop</td></tr>
+<tr><td><code>wnd.is_tree</code>, <code>wnd.is_nav</code>, <code>wnd.is_side</code></td><td>in the tree on the left (three names, one answer)</td></tr>
+<tr><td><code>wnd.is_dialog</code></td><td>in an <em>Open</em> / <em>Save</em> window</td></tr>
+<tr><td><code>wnd.is_zip</code></td><td>inside an archive (<code>.zip</code> …) that Windows opens as a folder</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>wnd.is_contextmenuhandler</code> is always true; it is there for old scripts.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'On the desktop'</i> <i class="p">where</i>=wnd.is_desktop)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'In a window of Explorer'</i> <i class="p">where</i>=wnd.is_explorer and !wnd.is_desktop and !wnd.is_tree)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'In the tree'</i> <i class="p">type</i>=<i class="s">'*'</i> <i class="p">where</i>=wnd.is_tree)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Inside an archive'</i> <i class="p">where</i>=wnd.is_zip)</code></pre>
+<p><strong>You should see:</strong> one of the rows, by the place. Inside an open <code>.zip</code>: <code>In a window of Explorer</code> and
+<code>Inside an archive</code>.</p>
+<hr>
+<h2 id="wndis_taskbar-wndis_start-wndis_titlebar-wndis_edit-wndis_header-wndis_scrollbar">wnd.is_taskbar, wnd.is_start, wnd.is_titlebar, wnd.is_edit, wnd.is_header, wnd.is_scrollbar <a class="here" href="#wndis_taskbar-wndis_start-wndis_titlebar-wndis_edit-wndis_header-wndis_scrollbar" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The same questions for the parts of Windows that have a menu of their own: the taskbar, the Start button, the
+title bar of a window, a text box, the headers above the columns, the scroll bar.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>True when you right-clicked …</th></tr></thead><tbody>
+<tr><td><code>wnd.is_taskbar</code></td><td>on the taskbar or in the notification area</td></tr>
+<tr><td><code>wnd.is_start</code></td><td>on the Start button</td></tr>
+<tr><td><code>wnd.is_titlebar</code></td><td>on the title bar of an Explorer window</td></tr>
+<tr><td><code>wnd.is_edit</code></td><td>in a text box of Explorer: while renaming, in the address or the search box</td></tr>
+<tr><td><code>wnd.is_header</code></td><td>on the headers of the columns (<em>Name</em>, <em>Date modified</em> …)</td></tr>
+<tr><td><code>wnd.is_scrollbar</code></td><td>on the scroll bar of the files</td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Minimize everything'</i> <i class="p">type</i>=<i class="s">'titlebar'</i> <i class="p">where</i>=wnd.is_titlebar <i class="p">cmd</i>=command.minimize_all_windows)</code></pre>
+<p><strong>You should see:</strong> <code>Minimize everything</code> in the menu of the title bar of an Explorer window.</p>
+<hr>
+<h2 id="wndcomponent-wndelementid-wndelementname">wnd.component, wnd.element.id, wnd.element.name <a class="here" href="#wndcomponent-wndelementid-wndelementname" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Instead of many questions, one answer: the <strong>name</strong> of the place. Use it to see what a place is called, and
+then to choose it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>wnd.component → string</code></pre>
+<div class="wide"><table><thead><tr><th><code>wnd.component</code></th><th>The place</th></tr></thead><tbody>
+<tr><td><code>files</code>, <code>desktop</code></td><td>The files in a window; the desktop</td></tr>
+<tr><td><code>tree</code>, <code>edit</code>, <code>titlebar</code>, <code>header</code>, <code>scrollbar</code></td><td>As <code>wnd.is_tree</code>, <code>wnd.is_edit</code> …</td></tr>
+<tr><td><code>address</code></td><td>The address bar of Explorer</td></tr>
+<tr><td><code>taskbar</code>, <code>start</code></td><td>The empty space of the taskbar; the Start button</td></tr>
+<tr><td><code>tray.network</code>, <code>tray.sound</code>, <code>tray.battery</code>, <code>tray.clock</code>, <code>tray.input</code>, <code>tray.hidden</code>, <code>tray.bluetooth</code>, <code>tray.app</code>, <code>tray</code></td><td>The icons of the notification area</td></tr>
+<tr><td><code>app</code></td><td>Another program that shows the menu of a file</td></tr>
+<tr><td><code>other</code></td><td>Another menu ReShell shows by itself</td></tr>
+<tr><td><em>(empty)</em></td><td>A place without a name here: see <code>wnd.element</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><code>wnd.element.id</code>, <code>wnd.element.name</code> — in the taskbar and in the top bar of Explorer: what Windows itself calls the
+thing under the mouse. The name is in the language of Windows, the id is not.</li>
+<li>⚠️ <strong>Known limitation</strong>: the names <code>tray.network</code>, <code>tray.sound</code>, <code>tray.battery</code>, <code>tray.clock</code>, <code>tray.input</code> and
+<code>tray.hidden</code> are recognized only in an English Windows; in another language they are <code>tray</code>. Compare
+<code>wnd.element.name</code> there.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'This place: '</i> + wnd.component <i class="p">type</i>=<i class="s">'*'</i>)</code></pre>
+<p><strong>You should see:</strong> <code>This place: files</code> in a folder, <code>This place: desktop</code> on the desktop, <code>This place: tree</code> in the
+tree on the left.</p>
+<hr>
+<h2 id="wndtitle-wndname-wndmodule-wndhandle-wndid">wnd.title, wnd.name, wnd.module, wnd.handle, wnd.id <a class="here" href="#wndtitle-wndname-wndmodule-wndhandle-wndid" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The window you clicked in: what is written on its title bar, what kind of window it is, which program it is of.</p>
+<p><strong>Technical</strong></p>
+<pre><code>wnd.title → string        the title
+wnd.name → string         the kind (the class) of the window
+wnd.module → string       the file of the program, in small letters; also: wnd.instance
+wnd.handle → number       the number Windows gives the window while it is open
+wnd.id → number           the number of the place</code></pre>
+<ul>
+<li><code>wnd.name</code>: <code>CabinetWClass</code> — a window of Explorer, <code>Progman</code> or <code>WorkerW</code> — the desktop.</li>
+<li>It is the main window: in an <em>Open</em> / <em>Save</em> window these are the title and the name of the <strong>program</strong> that opened it
+(<em>Notepad</em>).</li>
+<li><code>wnd.module</code>: the file that made the <strong>part</strong> you clicked. Often it is the program (<code>xyplorer.exe</code>), in Explorer it
+may be one of its libraries (<code>explorerframe.dll</code> for the address bar).</li>
+</ul>
+<div class="wide"><table><thead><tr><th><code>wnd.id</code></th><th>Place</th><th><code>wnd.id</code></th><th>Place</th></tr></thead><tbody>
+<tr><td>0</td><td>Unknown</td><td>8</td><td>The tree</td></tr>
+<tr><td>1</td><td>Another part of Explorer</td><td>9</td><td>This PC</td></tr>
+<tr><td>2</td><td>Title bar</td><td>10</td><td>Recycle Bin</td></tr>
+<tr><td>3</td><td>Text box</td><td>11</td><td>Libraries</td></tr>
+<tr><td>4</td><td>Start</td><td>12</td><td>Home</td></tr>
+<tr><td>5</td><td>Taskbar</td><td>13</td><td>Quick access</td></tr>
+<tr><td>7</td><td>Files, and the desktop</td><td></td><td></td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=wnd.title + <i class="s">' / '</i> + wnd.name)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'A window of Explorer'</i> <i class="p">where</i>=wnd.name==<i class="s">'CabinetWClass'</i>)</code></pre>
+<p><strong>You should see:</strong> in the folder <code>C:\Windows</code>: <code>Windows - File Explorer / CabinetWClass</code> (the words are in the
+language of Windows) and <code>A window of Explorer</code>.</p>
+<hr>
+<h2 id="wndowner-wndparent">wnd.owner, wnd.parent <a class="here" href="#wndowner-wndparent" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Windows are made of windows: <code>wnd.parent</code> is the window that holds the part you clicked; <code>wnd.owner</code> is the
+main window everything belongs to — for an <em>Open</em> window, the program that opened it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>wnd.owner → number            wnd.parent → number            the same as .handle
+wnd.owner.title → string      wnd.parent.title → string
+wnd.owner.name → string       wnd.parent.name → string</code></pre>
+<ul>
+<li><code>wnd.owner</code> is the same window as <code>wnd.handle</code>, <code>wnd.name</code>, <code>wnd.title</code>.</li>
+<li><code>wnd.parent</code> tells apart parts that are in the same window: among the files it is <code>SHELLDLL_DefView</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open window of: '</i> + wnd.owner.title <i class="p">where</i>=wnd.is_dialog)</code></pre>
+<p><strong>You should see:</strong> in Notepad choose <em>File → Open</em> and right-click a file there: <code>Open window of:</code> and the
+title of Notepad's window.</p>
+<hr>
+<h2 id="wndpaths-wndexplorerpaths">wnd.paths, wnd.explorer.paths <a class="here" href="#wndpaths-wndexplorerpaths" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The folders open in Explorer at this moment: of <strong>every window and of every tab</strong> in it. Two windows, one with
+three tabs, the other with one, give four folders.</p>
+<p><strong>Technical</strong></p>
+<pre><code>wnd.paths → list              wnd.paths.count → number
+wnd.paths.raw → list          wnd.paths.raw.count → number</code></pre>
+<ul>
+<li>A tab counts as a window of its own, also when it is not the one in front. The same folder open twice is there twice.</li>
+<li><code>wnd.paths[0]</code> is the first folder, <code>wnd.paths[1]</code> the second …</li>
+<li><code>.raw</code> has the places without a path too — <em>This PC</em>, <em>Control Panel</em> — as <code>::{20D04FE0-…}</code>.</li>
+<li><code>wnd.paths</code> is for every program that shows itself as an Explorer window; <code>wnd.explorer.paths</code> only for the windows
+of Explorer.</li>
+<li>Other file managers (Total Commander, Directory Opus …) are usually not seen.</li>
+<li>Nothing when no window is open; then <code>.count</code> is <code>0</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open folders: '</i> + wnd.paths.count <i class="p">cmd</i>=msg(str.join(wnd.paths, <i class="s">&quot;\n&quot;</i>)))</code></pre>
+<p><strong>You should see:</strong> the number of open folders. Open a new tab (<em>Ctrl+T</em>) with another folder and right-click again: the
+number is one more. A click lists the folders, one on a line.</p>
+<hr>
+<h2 id="wndsend-wndpost-wndcommand">wnd.send, wnd.post, wnd.command <a class="here" href="#wndsend-wndpost-wndcommand" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Every window in Windows understands <strong>messages</strong>: short orders such as <em>close</em>, <em>minimize</em>, <em>maximize</em>. When you
+click the <code>×</code> of a window, Windows sends it the message <em>close</em>. With <code>wnd.post</code> and <code>wnd.send</code> you send such a
+message yourself.</p>
+<p>A message is only numbers, and you cannot guess them. Take a ready line from the table below and change only the
+window it goes to.</p>
+<ul>
+<li><code>wnd.post</code> is like a <strong>letter</strong>: you drop it in the box and go on. Use this one.</li>
+<li><code>wnd.send</code> is like a <strong>phone call</strong>: you wait until the window has done it and answers. Use it only when you
+need the answer, or when the next command must wait.</li>
+</ul>
+<p><strong>Technical</strong></p>
+<pre><code>wnd.post(window, message, wparam, lparam?) → 1 when it was sent, 0 when there is no such window
+wnd.send(window, message, wparam, lparam?) → the answer of the window
+wnd.command(number, window?)</code></pre>
+<ol>
+<li><code>window</code> — <strong>who</strong> gets it:
+<ul>
+<li><code>null</code> — the window you clicked in;</li>
+<li>the name (the class) or the whole title of another window: <code>'Notepad'</code>. The first one found gets it. To see the
+name of an Explorer window use <a href="#wndtitle-wndname-wndmodule-wndhandle-wndid">wnd.name</a>.</li>
+</ul></li>
+<li><code>message</code> — <strong>what</strong> to do: a number. <code>0x10</code> and <code>16</code> are the same number; the documentation of Windows uses the
+first way.</li>
+<li><code>wparam</code>, <code>lparam</code> — two more numbers with <strong>details</strong>. What they mean is different for every message; where it has
+none, write <code>0</code>.</li>
+</ol>
+<p><strong>Ready to use</strong> — put the window you want in place of <code>null</code>. The last two are for the whole computer; <code>'Shell_TrayWnd'</code>
+is the taskbar, which is always there — leave it as it is:</p>
+<div class="wide"><table><thead><tr><th>What it does</th><th>Line</th></tr></thead><tbody>
+<tr><td>Close the window</td><td><code>wnd.post(null, 0x10, 0)</code></td></tr>
+<tr><td>Minimize it</td><td><code>wnd.post(null, 0x112, 0xF020)</code></td></tr>
+<tr><td>Maximize it</td><td><code>wnd.post(null, 0x112, 0xF030)</code></td></tr>
+<tr><td>Back to its normal size</td><td><code>wnd.post(null, 0x112, 0xF120)</code></td></tr>
+<tr><td>Mute the sound, and once more — unmute it</td><td><code>wnd.post('Shell_TrayWnd', 0x319, 0, 0x80000)</code></td></tr>
+<tr><td>Turn the screen off until you move the mouse</td><td><code>wnd.post('Shell_TrayWnd', 0x112, 0xF170, 2)</code></td></tr>
+</tbody></table></div>
+<p>Here <code>0x10</code> is the message <em>close</em> (<code>WM_CLOSE</code>), and <code>0x112</code> is <em>a command of the window's own menu</em>
+(<code>WM_SYSCOMMAND</code>): the number after it says which command. All messages are in the documentation of Microsoft, under
+<em>Windows messages</em>; those of one program only its author knows.</p>
+<ul>
+<li><code>wnd.send</code> waits at most 5 seconds, and not for a window that hangs.</li>
+<li>A program that runs as administrator takes no messages from Explorer.</li>
+<li><code>wnd.command(number)</code> sends the message <code>WM_COMMAND</code>: a command from the menu of the program itself, by its number.
+In Explorer these numbers may be different in different versions of Windows, so use a command with a name where there is
+one: <code>command.refresh</code> refreshes the place you clicked — the files, the desktop or the tree — in every Windows.
+The numbers of Windows' own rows, and which of them were tried:
+<a href="../windows-names/system-items.html#to-run-the-row">System items</a>.</li>
+<li>Such a number works only in the right place: the window does it with what is selected or open in it. <code>wnd.command(29698)</code>
+hides the icons on the desktop, and does nothing in a folder.</li>
+<li><code>wnd.command(403, 'Shell_TrayWnd')</code> sends it to the taskbar (here: <em>Cascade windows</em>). It works from every menu; you need
+not click the taskbar.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click the empty space of a folder:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Minimize this window'</i> <i class="p">type</i>=<i class="s">'back.dir'</i> <i class="p">cmd</i>=wnd.post(<i class="k">null</i>, <i class="n">0x112</i>, <i class="n">0xF020</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Close this window'</i> <i class="p">type</i>=<i class="s">'back.dir'</i> <i class="p">cmd</i>=wnd.post(<i class="k">null</i>, <i class="n">0x10</i>, <i class="n">0</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Close Notepad'</i> <i class="p">type</i>=<i class="s">'back.dir'</i> <i class="p">cmd</i>=wnd.post(<i class="s">'Notepad'</i>, <i class="n">0x10</i>, <i class="n">0</i>))</code></pre>
+<p><strong>You should see:</strong> the first row minimizes the Explorer window, the second closes it with all its tabs. The third
+closes an open Notepad, as a click on its <code>×</code>.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>wnd.is_explorer</code>, <code>is_desktop</code>, <code>is_tree</code>, <code>is_taskbar</code>, <code>is_start</code>, <code>is_titlebar</code>, <code>is_edit</code>, <code>wnd.id</code>, <code>wnd.handle</code>, <code>wnd.name</code>, <code>wnd.title</code>, <code>wnd.module</code>, <code>wnd.owner</code>, <code>wnd.command</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>wnd.is_explorer</code> is true in the tree too</td><td class="mid"><strong>≠</strong></td><td>Only among the files and on the desktop</td></tr>
+<tr><td><code>wnd.parent</code> among the files: the window around the part you clicked (<code>SHELLDLL_DefView</code>)</td><td class="mid"><strong>≠</strong></td><td>One window further up (<code>ShellTabWindowClass</code>)</td></tr>
+<tr><td><code>wnd.is_dialog</code>, <code>wnd.is_zip</code>, <code>wnd.is_header</code>, <code>wnd.is_scrollbar</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>wnd.component</code>, <code>wnd.element.id</code>, <code>wnd.element.name</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>wnd.paths</code>, <code>wnd.explorer.paths</code>: the folders of all windows and tabs</td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>wnd.send(null, …)</code>, <code>wnd.post(null, …)</code>: to the whole window</td><td class="mid"><strong>≠</strong></td><td>To the list of files inside it</td></tr>
+<tr><td><code>wnd.send</code>: gives the answer of the window, and does not wait for one that hangs</td><td class="mid"><strong>&gt;</strong></td><td>Gives nothing; hangs together with the window</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/user.html"><small>Previous</small>user</a><a class="next" href="../keywords.html"><small>Next</small>All keywords</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Get started — ReShell</title>
+<link rel="icon" href="site/reshell.ico">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="index.html"><img src="site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="index.html">Overview</a></li>
+<li><a href="before-you-install.html">Before you install</a></li>
+<li><a href="get-started.html" aria-current="page">Get started</a></li>
+<li><a href="tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="tutorial/commands.html">Your own commands</a></li><li><a href="tutorial/console.html">Console commands</a></li><li><a href="tutorial/program-commands.html">Commands of a program</a></li><li><a href="tutorial/faster.html">A faster menu</a></li><li><a href="tutorial/whole-menu.html">A whole menu</a></li><li><a href="tutorial/base.html">A menu with base()</a></li><li><a href="tutorial/tree.html">A folder tree</a></li><li><a href="tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="syntax.html">Syntax</a></li>
+<li><details><summary><a href="menu/menu.html">Menu</a></summary><ul><li><a href="menu/when.html">When a row shows</a></li><li><a href="menu/look.html">How a row looks</a></li><li><a href="menu/place.html">Where a row stands</a></li><li><a href="menu/click.html">What a click does</a></li><li><a href="menu/windows.html">Windows' own rows</a></li><li><a href="menu/own.html">A menu of its own</a></li><li><a href="menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="settings.html">Settings</a></li>
+<li><details><summary><a href="theme/theme.html">Themes</a></summary><ul><li><a href="theme/background.html">Background</a></li><li><a href="theme/rows.html">Rows</a></li><li><a href="theme/frame.html">Frame and size</a></li><li><a href="theme/images.html">Pictures</a></li><li><a href="theme/banner.html">Banner</a></li><li><a href="theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="functions/functions.html">Functions</a></summary><ul><li><a href="functions/general.html">General</a></li><li><a href="functions/app.html">app</a></li><li><a href="functions/clipboard.html">clipboard</a></li><li><a href="functions/color.html">color</a></li><li><a href="functions/command.html">command</a></li><li><a href="functions/image.html">image</a></li><li><a href="functions/input.html">input</a></li><li><a href="functions/io.html">io</a></li><li><a href="functions/key.html">key</a></li><li><a href="functions/msg.html">msg</a></li><li><a href="functions/package.html">package</a></li><li><a href="functions/path.html">path</a></li><li><a href="functions/process.html">process</a></li><li><a href="functions/reg.html">reg</a></li><li><a href="functions/run.html">run</a></li><li><a href="functions/sel.html">sel</a></li><li><a href="functions/str.html">str</a></li><li><a href="functions/sys.html">sys</a></li><li><a href="functions/this.html">this</a></li><li><a href="functions/toast.html">toast</a></li><li><a href="functions/user.html">user</a></li><li><a href="functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="keywords.html">All keywords</a></li>
+<li><a href="enumerations.html">Enumerations</a></li>
+<li><a href="glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="windows-names/system-items.html">System items</a></li><li><a href="windows-names/properties.html">File properties</a></li><li><a href="windows-names/known-folders.html">Known folders</a></li><li><a href="windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="reshell-console.html">reshell-console.exe</a></li>
+<li><a href="log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="comparison.html">Comparison</a></li>
+<li><a href="journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="get-started">Get started</h1>
+<p>From nothing to a right-click menu with your own rows, in five short steps.</p>
+<blockquote>
+<p><strong>Do you already use Nilesoft Shell, ReShell 1.x or another fork of Shell?</strong> Do not start from zero: your script works here too. Read
+<a href="tutorial/migration.html">From Nilesoft Shell to ReShell</a> instead of this page.</p>
+</blockquote>
+<h2 id="steps">Steps <a class="here" href="#steps" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Step</th><th>What you do</th></tr></thead><tbody>
+<tr><td><a href="#1-give-it-a-folder">1. Give it a folder</a></td><td>A place where ReShell will stay</td></tr>
+<tr><td><a href="#2-write-your-first-script">2. Write your first script</a></td><td>A small text file, <code>reshell.nss</code></td></tr>
+<tr><td><a href="#3-put-it-in-explorer">3. Put it in Explorer</a></td><td><code>/register</code>, once</td></tr>
+<tr><td><a href="#4-change-the-script">4. Change the script</a></td><td>Save, right-click, done</td></tr>
+<tr><td><a href="#5-when-something-does-not-work">5. When something does not work</a></td><td>The log says why</td></tr>
+</tbody></table></div>
+<blockquote class="warning"><p class="kind">Warning</p>
+<p>Read <a href="before-you-install.html">Before you install</a> first: Nilesoft Shell has to go, and Windows may block ReShell because it is not signed.</p>
+</blockquote>
+<p>You need Windows 10 or Windows 11, 64-bit.</p>
+<hr>
+<h2 id="1-give-it-a-folder">1. Give it a folder <a class="here" href="#1-give-it-a-folder" aria-label="Link to this part">#</a></h2>
+<p>Put all the files of ReShell in a folder that will stay, such as <code>C:\ReShell</code>. Not in <em>Downloads</em>, which you may empty one day.</p>
+<div class="wide"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>reshell.dll</code>, <code>reshell.x86.dll</code></td><td>ReShell itself; the second one is for 32-bit programs</td></tr>
+<tr><td><code>reshell-console.exe</code></td><td>Puts ReShell in Explorer and takes it out: <a href="reshell-console.html">all its commands</a></td></tr>
+<tr><td><code>reshell-tray.exe</code></td><td>An icon next to the clock that tells you when the script has an error</td></tr>
+<tr><td><code>THIRD-PARTY.txt</code></td><td>The license of the font with the signs of Shell, which ReShell uses</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="2-write-your-first-script">2. Write your first script <a class="here" href="#2-write-your-first-script" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The script is a text file that says what is in your menu. Open Notepad, paste this, and save it as <code>reshell.nss</code> in the folder of ReShell.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i> image <i class="p">cmd</i>=<i class="s">'notepad.exe'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the path'</i> <i class="p">cmd</i>=clipboard.set(sel.path))</code></pre>
+<ul>
+<li>In the <em>Save</em> window of Notepad choose <em>All files</em> under <em>Save as type</em>. Otherwise the file becomes <code>reshell.nss.txt</code>.</li>
+<li>The script can also be somewhere else, or have another name: <a href="reshell-console.html#register">/register /nss=</a>.</li>
+</ul>
+<hr>
+<h2 id="3-put-it-in-explorer">3. Put it in Explorer <a class="here" href="#3-put-it-in-explorer" aria-label="Link to this part">#</a></h2>
+<p>Right-click the empty space of the folder of ReShell → <em>Open in Terminal</em>, and write:</p>
+<pre class="powershell"><code>.\reshell-console.exe /register /restart</code></pre>
+<ul>
+<li>Windows asks for an administrator once. With <em>No</em> ReShell works too, but in a few places only after your first right-click on a
+file (<a href="reshell-console.html#early-load">why</a>).</li>
+<li><code>/restart</code> closes the open windows of Explorer and starts it again. Without it you are asked first.</li>
+</ul>
+<p><strong>You should see:</strong> the taskbar goes away for a moment. Then right-click a file: the rows of Windows are there, and <em>Notepad</em> and
+<em>Copy the path</em> with them. <em>Copy the path</em> and then Ctrl+V writes where the file is.</p>
+<hr>
+<h2 id="4-change-the-script">4. Change the script <a class="here" href="#4-change-the-script" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Change the file and save it. The next right-click has the change; you do not register again.</p>
+<p><strong>Try it</strong> — add these lines at the end:</p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'My folders'</i> <i class="p">type</i>=<i class="s">'back|desktop'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Downloads'</i> <i class="p">cmd</i>=<i class="s">'shell:Downloads'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Pictures'</i> <i class="p">cmd</i>=<i class="s">'shell:My Pictures'</i>)
+}
+<i class="k">remove</i>(<i class="p">find</i>=id.give_access_to)</code></pre>
+<p><strong>You should see:</strong> a submenu <em>My folders</em> with two rows, only on the empty space of a folder and of the desktop. On a folder the row
+<em>Give access to</em> of Windows is gone.</p>
+<div class="wide"><table><thead><tr><th>Word</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>item</code></td><td>A row</td></tr>
+<tr><td><code>menu</code></td><td>A submenu: its rows are between <code>{</code> and <code>}</code></td></tr>
+<tr><td><code>remove</code></td><td>Takes a row of Windows away</td></tr>
+<tr><td><code>title=</code>, <code>cmd=</code>, <code>type=</code></td><td>The text, what a click does, where the row shows. Without <code>type=</code> a row is on files, folders, drives and empty space</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-when-something-does-not-work">5. When something does not work <a class="here" href="#5-when-something-does-not-work" aria-label="Link to this part">#</a></h2>
+<ul>
+<li><strong>A row is missing?</strong> The part of the script with a mistake is left out, the rest works. Open <code>reshell.log</code> in the folder of ReShell:
+the last <code>ERROR</code> gives the line and what to do. More: <a href="tutorial/feedback.html">When something is wrong</a>.</li>
+<li><strong>The menu is as before?</strong> See what is registered, and which script is used:</li>
+</ul>
+<pre class="powershell"><code>.\reshell-console.exe /status</code></pre>
+<ul>
+<li><strong>You want the menu of Windows for a moment?</strong> <strong>Ctrl + Win + right-click</strong> switches ReShell off, <strong>Ctrl + right-click</strong> switches it on.</li>
+<li><strong>You want it out?</strong> This takes ReShell out; your script stays:</li>
+</ul>
+<pre class="powershell"><code>.\reshell-console.exe /unregister /restart</code></pre>
+<hr>
+<h2 id="where-to-go-next">Where to go next <a class="here" href="#where-to-go-next" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>You want</th><th>Read</th></tr></thead><tbody>
+<tr><td>More rows of your own</td><td><a href="tutorial/commands.html">Build your own commands</a></td></tr>
+<tr><td>Fewer rows of Windows</td><td><a href="tutorial/windows-rows.html">Change or hide Windows' own rows</a></td></tr>
+<tr><td>Other colors, sizes, fonts</td><td><a href="theme/theme.html">Themes</a></td></tr>
+<tr><td>To know how a script is written</td><td><a href="syntax.html">Syntax</a></td></tr>
+<tr><td>What a word in a script means</td><td><a href="keywords.html">All keywords</a></td></tr>
+</tbody></table></div>
+<footer><a class="previous" href="before-you-install.html"><small>Previous</small>Before you install</a><a class="next" href="tutorial/migration.html"><small>Next</small>From Nilesoft Shell</a></footer>
+</main>
+<script src="site/site.js"></script>
+</body>
+</html>

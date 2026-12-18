@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>command — ready commands of Windows — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html" aria-current="page">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="command--ready-commands-of-windows">command — ready commands of Windows</h1>
+<p>Things Windows and Explorer can do themselves: go back, select all, show the hidden files, minimize everything.</p>
+<p>Write them in <code>cmd=</code>. Most have nothing in the brackets, and then the brackets can be left out: <code>cmd=command.goback</code>.</p>
+<h2 id="all-command-functions">All command functions <a class="here" href="#all-command-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#commandrefresh-commandrefreshicons">command.refresh, command.refresh.icons</a></td><td>Refreshes the window; makes the icons anew</td></tr>
+<tr><td><a href="#commandnavigate-goback-goforward-goup-gohome">command.navigate, .goback, .goforward, .goup, .gohome</a></td><td>Goes to another folder in the same window</td></tr>
+<tr><td><a href="#commandselect-select_all-select_none-invert_selection">command.select, .select_all, .select_none, .invert_selection</a></td><td>Marks files</td></tr>
+<tr><td><a href="#commandundo-redo-copy_to_folder-move_to_folder">command.undo, .redo, .copy_to_folder, .move_to_folder</a></td><td>Undo; copy or move the marked files</td></tr>
+<tr><td><a href="#commandtogglehidden-toggleext-folder_options-customize_this_folder">command.togglehidden, .toggleext, .folder_options, .customize_this_folder</a></td><td>Settings of Explorer</td></tr>
+<tr><td><a href="#commandminimize_all_windows-and-the-other-windows">command.minimize_all_windows and the other windows</a></td><td>Arranges the open windows</td></tr>
+<tr><td><a href="#commandrun-search-find-empty_recycle_bin-restart_explorer">command.run, .search, .find, .empty_recycle_bin, .restart_explorer</a></td><td>Windows itself</td></tr>
+<tr><td><a href="#commandcopy-commandsleep">command.copy, command.sleep</a></td><td>Copies a text; waits a little</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="commandrefresh-commandrefreshicons">command.refresh, command.refresh.icons <a class="here" href="#commandrefresh-commandrefreshicons" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>command.refresh</code> does what F5 does. <code>command.refresh.icons</code> makes Windows draw all icons anew — when an icon you changed
+still looks old.</p>
+<p><strong>Technical</strong></p>
+<pre><code>command.refresh → true / false
+command.refresh.icons → true / false</code></pre>
+<ul>
+<li><code>command.refresh</code> works on the place you clicked: the files, the desktop or the tree on the left.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Refresh'</i> <i class="p">type</i>=<i class="s">'back'</i> <i class="p">cmd</i>=command.refresh)</code></pre>
+<p><strong>You should see:</strong> the files blink and are read again.</p>
+<hr>
+<h2 id="commandnavigate-goback-goforward-goup-gohome">command.navigate, .goback, .goforward, .goup, .gohome <a class="here" href="#commandnavigate-goback-goforward-goup-gohome" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Go to another folder in the same window, as with the arrows next to the address.</p>
+<p><strong>Technical</strong></p>
+<pre><code>command.navigate(folder) → true / false
+command.goback           back
+command.goforward        forward
+command.goup             the folder above
+command.gohome           Home (Windows 11), Quick access (Windows 10)</code></pre>
+<ul>
+<li>They work also in the windows <em>Open</em> and <em>Save as</em>.</li>
+<li>On the desktop there is no window to go anywhere, and <code>command.navigate</code> gives false. Then open the folder in a new
+window with <a href="run.html#run-exec-launch-shell">run</a>, as in the example.</li>
+<li>When it did not go there, <code>reshell.log</code> says why (<code>NSS3008</code>).</li>
+<li><code>folder</code> can be a <a href="../windows-names/virtual-folders.html">virtual folder</a> too: <code>command.navigate('::{645FF040-5081-101B-9F08-00AA002F954E}')</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Downloads here'</i> <i class="p">type</i>=<i class="s">'back|desktop'</i>
+    <i class="p">cmd</i>=<i class="k">if</i>(!command.navigate(user.downloads), run(user.downloads)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Up'</i> <i class="p">type</i>=<i class="s">'back'</i> <i class="p">cmd</i>=command.goup)</code></pre>
+<p><strong>You should see:</strong> in a folder <code>Downloads here</code> changes the same window; on the desktop it opens a new one. <code>Up</code> goes to
+the folder above.</p>
+<hr>
+<h2 id="commandselect-select_all-select_none-invert_selection">command.select, .select_all, .select_none, .invert_selection <a class="here" href="#commandselect-select_all-select_none-invert_selection" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Mark files in the window: by name, by size, all of them, none, or the ones that are not marked now.</p>
+<p><strong>Technical</strong></p>
+<pre><code>command.select(which, how?) → true / false
+command.select_all
+command.select_none
+command.invert_selection</code></pre>
+<p><code>which</code> is one of:</p>
+<div class="wide"><table><thead><tr><th>Written</th><th>Marks</th></tr></thead><tbody>
+<tr><td><code>'*.jpg;*.png'</code></td><td>By name; several with <code>;</code></td></tr>
+<tr><td>a condition: <code>sel.type==type.dir</code></td><td>Every file for which it is true. Inside it <code>sel</code> is each file in turn</td></tr>
+<tr><td>a list: <code>path.files(sel.path, '*.txt')</code></td><td>The files in the list</td></tr>
+</tbody></table></div>
+<p><code>how</code> — a number; add them together for more than one:</p>
+<div class="wide"><table><thead><tr><th>Number</th><th>What it does</th></tr></thead><tbody>
+<tr><td>1</td><td>Marks them <em>(when not given)</em></td></tr>
+<tr><td>0</td><td>Takes the mark off them</td></tr>
+<tr><td>4</td><td>Takes the mark off all others</td></tr>
+<tr><td>8</td><td>Scrolls to the file</td></tr>
+<tr><td>16</td><td>Puts the keyboard on it</td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Select'</i> <i class="p">type</i>=<i class="s">'back'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Pictures'</i> <i class="p">cmd</i>=command.select(<i class="s">'*.jpg;*.png'</i>, <i class="n">1</i> + <i class="n">4</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Only folders'</i> <i class="p">cmd</i>=command.select(sel.type==type.dir, <i class="n">1</i> + <i class="n">4</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'The others'</i> <i class="p">cmd</i>=command.invert_selection)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Nothing'</i> <i class="p">cmd</i>=command.select_none)
+}</code></pre>
+<p><strong>You should see:</strong> <code>Pictures</code> marks the pictures in the folder and nothing else; <code>The others</code> marks all that were not
+marked.</p>
+<hr>
+<h2 id="commandundo-redo-copy_to_folder-move_to_folder">command.undo, .redo, .copy_to_folder, .move_to_folder <a class="here" href="#commandundo-redo-copy_to_folder-move_to_folder" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<em>Undo</em> and <em>Redo</em> of Explorer (Ctrl+Z, Ctrl+Y), and its window to choose where to copy or move the marked files.</p>
+<p><strong>Technical</strong></p>
+<pre><code>command.undo
+command.redo
+command.copy_to_folder
+command.move_to_folder</code></pre>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy to folder …'</i> <i class="p">type</i>=<i class="s">'file|dir'</i> <i class="p">mode</i>=<i class="s">'multiple'</i> <i class="p">cmd</i>=command.copy_to_folder)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Undo'</i> <i class="p">type</i>=<i class="s">'back'</i> <i class="p">cmd</i>=command.undo)</code></pre>
+<p><strong>You should see:</strong> a window with a tree of folders; after the copy <code>Undo</code> takes the copy away.</p>
+<hr>
+<h2 id="commandtogglehidden-toggleext-folder_options-customize_this_folder">command.togglehidden, .toggleext, .folder_options, .customize_this_folder <a class="here" href="#commandtogglehidden-toggleext-folder_options-customize_this_folder" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Show or hide the hidden files and the endings of the names (<code>.txt</code>), as in <em>View → Show</em> of Explorer; open the settings of
+the folders.</p>
+<p><strong>Technical</strong></p>
+<pre><code>command.togglehidden(with_system?)
+command.toggleext
+command.folder_options
+command.customize_this_folder</code></pre>
+<ul>
+<li><code>command.togglehidden</code> shows and hides the protected files of Windows too; <code>command.togglehidden(false)</code> — only the
+hidden ones.</li>
+<li><code>command.customize_this_folder</code> opens the page <em>Customize</em> in the properties of the folder.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Hidden files'</i> <i class="p">type</i>=<i class="s">'back'</i> <i class="p">cmd</i>=command.togglehidden(<i class="k">false</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Endings of the names'</i> <i class="p">type</i>=<i class="s">'back'</i> <i class="p">cmd</i>=command.toggleext)</code></pre>
+<p><strong>You should see:</strong> the hidden files come out, and go away with the next click; <code>photo.jpg</code> turns into <code>photo</code> and back.</p>
+<hr>
+<h2 id="commandminimize_all_windows-and-the-other-windows">command.minimize_all_windows and the other windows <a class="here" href="#commandminimize_all_windows-and-the-other-windows" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+What the old menu of the taskbar had: arrange the windows or put them away.</p>
+<p><strong>Technical</strong></p>
+<pre><code>command.minimize_all_windows
+command.restore_all_windows
+command.toggle_desktop               shows the desktop; once more — the windows
+command.cascade_windows
+command.show_windows_stacked
+command.show_windows_side_by_side
+command.switcher                     Task View (Win+Tab)</code></pre>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Windows'</i> <i class="p">type</i>=<i class="s">'taskbar|desktop'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Show the desktop'</i> <i class="p">cmd</i>=command.toggle_desktop)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Side by side'</i> <i class="p">cmd</i>=command.show_windows_side_by_side)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Task View'</i> <i class="p">cmd</i>=command.switcher)
+}</code></pre>
+<p><strong>You should see:</strong> the desktop; the open windows next to each other; all windows as small pictures.</p>
+<hr>
+<h2 id="commandrun-search-find-empty_recycle_bin-restart_explorer">command.run, .search, .find, .empty_recycle_bin, .restart_explorer <a class="here" href="#commandrun-search-find-empty_recycle_bin-restart_explorer" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The window <em>Run</em>, searching, the Recycle Bin, starting Explorer anew.</p>
+<p><strong>Technical</strong></p>
+<pre><code>command.run                  the window Run (Win+R)
+command.search               the search of Windows (Win+S)
+command.find                 a window of Explorer to search for files
+command.empty_recycle_bin    empties the Recycle Bin of all drives; Windows asks first
+command.restart_explorer     closes Explorer and starts it again</code></pre>
+<ul>
+<li><code>command.run</code> opens the window <em>Run</em>; to start a program use <a href="run.html#run-exec-launch-shell">run</a>.</li>
+<li>After <code>command.restart_explorer</code> the open folders may be closed.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Windows itself'</i> <i class="p">type</i>=<i class="s">'desktop|taskbar'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Run …'</i> <i class="p">cmd</i>=command.run)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Search'</i> <i class="p">cmd</i>=command.search)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Empty the Recycle Bin'</i> <i class="p">cmd</i>=command.empty_recycle_bin)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Restart Explorer'</i> <i class="p">cmd</i>=command.restart_explorer)
+}</code></pre>
+<p><strong>You should see:</strong> the window <em>Run</em>, the search, the question of Windows about the Recycle Bin; with the last one the
+taskbar goes away for a moment and comes back.</p>
+<hr>
+<h2 id="commandcopy-commandsleep">command.copy, command.sleep <a class="here" href="#commandcopy-commandsleep" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>command.copy</code> copies a text, so you can paste it. <code>command.sleep</code> waits before the next thing.</p>
+<p><strong>Technical</strong></p>
+<pre><code>command.copy(text) → true / false
+command.sleep(time)</code></pre>
+<ul>
+<li><code>command.copy_to_clipboard</code> and <a href="clipboard.html#clipboardset-clipboardempty">clipboard.set</a> are the same as <code>command.copy</code>.</li>
+<li><code>time</code> — in thousandths of a second: <code>500</code> is half a second. A minute at most.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the path'</i> <i class="p">type</i>=<i class="s">'file|dir'</i> <i class="p">cmd</i>=command.copy(sel.path))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'A clean desktop'</i> <i class="p">type</i>=<i class="s">'desktop'</i>
+    <i class="p">cmd</i>={ command.minimize_all_windows command.sleep(<i class="n">1000</i>) msg(<i class="s">'Ready'</i>, <i class="s">'Desktop'</i>) })</code></pre>
+<p><strong>You should see:</strong> Ctrl+V writes the path. The second one puts the windows away and shows the message a second later.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>The names without a row below</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>command.refresh</code> refreshes the place you clicked, the tree too</td><td class="mid"><strong>&gt;</strong></td><td>Only the files</td></tr>
+<tr><td><code>command.navigate</code>, <code>.goback</code>, <code>.goforward</code> also in <em>Open</em> and <em>Save as</em></td><td class="mid"><strong>&gt;</strong></td><td>Only in Explorer</td></tr>
+<tr><td><code>command.gohome</code> opens <em>Home</em></td><td class="mid"><strong>&gt;</strong></td><td>Does nothing in today's Windows</td></tr>
+<tr><td><code>command.togglehidden(false)</code> — only the hidden files</td><td class="mid"><strong>🆕</strong></td><td>Always with the protected ones</td></tr>
+<tr><td><code>command.sleep</code> waits a minute at most</td><td class="mid"><strong>≠</strong></td><td>As long as you write</td></tr>
+<tr><td><code>command.select</code>, <code>command.goup</code>, <code>command.refresh.icons</code>, <code>command.empty_recycle_bin</code></td><td class="mid"><strong>🆕</strong></td><td>—</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/color.html"><small>Previous</small>color</a><a class="next" href="../functions/image.html"><small>Next</small>image</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

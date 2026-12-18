@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Properties — the names for sel.meta and io.meta — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details open><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html" aria-current="page">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="properties--the-names-for-selmeta-and-iometa">Properties — the names for sel.meta and io.meta</h1>
+<p>Windows keeps many facts about a file besides its name: the size of a picture, the length of a song,
+the author of a document, the program a shortcut starts. Each fact is a <strong>property</strong> with a name such
+as <code>System.Image.Dimensions</code>. <a href="../functions/sel.html#selmeta">sel.meta</a> and <code>io.meta</code> read one by its name.</p>
+<p><code>System.</code> may be left out: <code>sel.meta('Image.Dimensions')</code> is the same as
+<code>sel.meta('System.Image.Dimensions')</code>.</p>
+<p><strong>Try it</strong></p>
+<p>Right-click a <code>.zip</code> file, then open it and right-click a file inside:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'zip: '</i> + sel.meta(<i class="s">'Size'</i>) <i class="p">find</i>=<i class="s">'.zip'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'packed: '</i> + sel.meta(<i class="s">'ZipFolder.CompressedSize'</i>) + <i class="s">', ratio '</i> + sel.meta(<i class="s">'ZipFolder.Ratio'</i>))</code></pre>
+<p><strong>You should see:</strong> on the <code>.zip</code> — <code>zip:</code> and its size, e.g. <code>zip: 1.24 KB</code>. On a file inside the zip —
+how big it is packed and how much smaller than the original, e.g. <code>packed: 345 bytes, ratio 62%</code>.
+Outside a zip the second item shows only <code>packed: , ratio</code>.</p>
+<h2 id="which-properties-give-something">Which properties give something <a class="here" href="#which-properties-give-something" aria-label="Link to this part">#</a></h2>
+<p>Microsoft lists more than 1600 properties, but most are for other places (mail, contacts, calendars,
+search) and give nothing on a file in Explorer. The list below has only those that gave something when
+this page was made, and on which kind of file. A property not in the list may still work on a file of
+another kind — the full list is Microsoft's
+<a href="https://learn.microsoft.com/en-us/windows/win32/properties/props">Windows Properties</a>.</p>
+<p>The values are shown as Explorer shows them, in the language of Windows: sizes with <code>KB</code>, dates in your
+date format.</p>
+<p>Tried on: text file, picture, zip, file in a zip, shortcut (.lnk), internet shortcut (.url), folder, program, sound, drive, photo (.jpg), song (.mp3), video (.mp4), document (.docx/.pdf), item in the Recycle Bin.</p>
+<div class="wide"><table><thead><tr><th>Property</th><th>Gives something on</th><th>Example (from the samples)</th></tr></thead><tbody>
+<tr><td><code>ApplicationName</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Author</code></td><td>song (.mp3), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Capacity</code></td><td>all but file in a zip</td><td><code>952 GB</code></td></tr>
+<tr><td><code>Comment</code></td><td>shortcut (.lnk)</td><td><code>Opens the sample in Notepad</code></td></tr>
+<tr><td><code>Company</code></td><td>program</td><td><code>Microsoft Corporation</code></td></tr>
+<tr><td><code>ComputerName</code></td><td>all but file in a zip, drive</td><td><code>&lt;computer&gt; (this PC)</code></td></tr>
+<tr><td><code>ContentId</code></td><td>all but file in a zip, drive</td><td><code>{Local AppData}\Temp\reshell-meta-samples\sampl...</code></td></tr>
+<tr><td><code>ContentType</code></td><td>text file, picture, zip, program, sound, photo (.jpg), song (.mp3), video (.mp4), document (.docx/.pdf), item in the Recycle Bin</td><td><code>text/plain</code></td></tr>
+<tr><td><code>ContentUri</code></td><td>all but file in a zip, drive</td><td><code>file:///C:/Users/&lt;you&gt;/AppData/Local/Temp/reshe...</code></td></tr>
+<tr><td><code>Copyright</code></td><td>program</td><td><code>© Microsoft Corporation. All rights reserved.</code></td></tr>
+<tr><td><code>DateAccessed</code></td><td>all but file in a zip, drive</td><td><code>11.12.2026 г. 19:30</code></td></tr>
+<tr><td><code>DateAcquired</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>DateCreated</code></td><td>all but file in a zip, drive</td><td><code>11.12.2026 г. 19:30</code></td></tr>
+<tr><td><code>DateImported</code></td><td>all but file in a zip, drive</td><td><code>11.12.2026 г. 19:29</code></td></tr>
+<tr><td><code>DateModified</code></td><td>all but drive</td><td><code>11.12.2026 г. 19:29</code></td></tr>
+<tr><td><code>DescriptionID</code></td><td>all but file in a zip</td><td><code>2; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0;...</code></td></tr>
+<tr><td><code>DuiControlResource</code></td><td>internet shortcut (.url), folder</td><td><code>1200</code></td></tr>
+<tr><td><code>FileAllocationSize</code></td><td>all but file in a zip, folder, drive</td><td><code>0</code></td></tr>
+<tr><td><code>FileAttributes</code></td><td>all but file in a zip</td><td><code>A</code></td></tr>
+<tr><td><code>FileDescription</code></td><td>program</td><td><code>Notepad</code></td></tr>
+<tr><td><code>FileExtension</code></td><td>all but folder, drive</td><td><code>.txt</code></td></tr>
+<tr><td><code>FileFRN</code></td><td>all but file in a zip, drive</td><td><code>3377699721669934</code></td></tr>
+<tr><td><code>FileName</code></td><td>everything</td><td><code>sample.txt</code></td></tr>
+<tr><td><code>FileOwner</code></td><td>all but file in a zip, drive</td><td><code>&lt;computer&gt;\&lt;you&gt;</code></td></tr>
+<tr><td><code>FilePlaceholderStatus</code></td><td>all but file in a zip, drive</td><td><code>6</code></td></tr>
+<tr><td><code>FileReparsePointTag</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>FileVersion</code></td><td>program</td><td><code>10.0.26100.9818</code></td></tr>
+<tr><td><code>FolderNameDisplay</code></td><td>zip, folder, drive, item in the Recycle Bin</td><td><code>sample.zip</code></td></tr>
+<tr><td><code>FreeSpace</code></td><td>all but file in a zip</td><td><code>675 GB</code></td></tr>
+<tr><td><code>InternalName</code></td><td>program</td><td><code>Notepad</code></td></tr>
+<tr><td><code>IsFolder</code></td><td>everything</td><td><code>Files</code></td></tr>
+<tr><td><code>IsPinnedToNameSpaceTree</code></td><td>drive</td><td><code>Yes</code></td></tr>
+<tr><td><code>IsSendToTarget</code></td><td>all but file in a zip</td><td><code>Yes</code></td></tr>
+<tr><td><code>IsShared</code></td><td>all but file in a zip, drive</td><td><code>No</code></td></tr>
+<tr><td><code>ItemAuthors</code></td><td>song (.mp3), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>ItemDate</code></td><td>all but file in a zip, drive</td><td><code>11.12.2026 г. 19:29</code></td></tr>
+<tr><td><code>ItemFolderNameDisplay</code></td><td>all but file in a zip, drive</td><td><code>reshell-meta-samples</code></td></tr>
+<tr><td><code>ItemFolderPathDisplay</code></td><td>all but drive</td><td><code>C:\Users\&lt;you&gt;\AppData\Local\Temp\reshell-meta-...</code></td></tr>
+<tr><td><code>ItemFolderPathDisplayNarrow</code></td><td>all but file in a zip, drive</td><td><code>reshell-meta-samples (C:\Users\&lt;you&gt;\AppData\Lo...</code></td></tr>
+<tr><td><code>ItemName</code></td><td>everything</td><td><code>sample.txt</code></td></tr>
+<tr><td><code>ItemNameDisplay</code></td><td>everything</td><td><code>sample.txt</code></td></tr>
+<tr><td><code>ItemNameDisplayWithoutExtension</code></td><td>everything</td><td><code>sample</code></td></tr>
+<tr><td><code>ItemParticipants</code></td><td>song (.mp3), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>ItemPathDisplay</code></td><td>all but file in a zip</td><td><code>C:\Users\&lt;you&gt;\AppData\Local\Temp\reshell-meta-...</code></td></tr>
+<tr><td><code>ItemPathDisplayNarrow</code></td><td>all but file in a zip</td><td><code>sample (C:\Users\&lt;you&gt;\AppData\Local\Temp\reshe...</code></td></tr>
+<tr><td><code>ItemType</code></td><td>all but drive</td><td><code>Text Document</code></td></tr>
+<tr><td><code>ItemTypeText</code></td><td>everything</td><td><code>Text Document</code></td></tr>
+<tr><td><code>Kind</code></td><td>all but file in a zip</td><td><code>Document</code></td></tr>
+<tr><td><code>KindText</code></td><td>all but file in a zip</td><td><code>Document</code></td></tr>
+<tr><td><code>Language</code></td><td>program</td><td><code>English (United States)</code></td></tr>
+<tr><td><code>MIMEType</code></td><td>picture, sound, photo (.jpg), song (.mp3), video (.mp4)</td><td><code>image/png</code></td></tr>
+<tr><td><code>NamespaceCLSID</code></td><td>zip, folder, drive, item in the Recycle Bin</td><td><code>{E88DCCE0-B7B3-11D1-A9F0-00AA0060FA31}</code></td></tr>
+<tr><td><code>NetworkLocation</code></td><td>shortcut (.lnk), internet shortcut (.url)</td><td><code>Local Network</code></td></tr>
+<tr><td><code>NotUserContent</code></td><td>all but file in a zip, drive</td><td><code>No</code></td></tr>
+<tr><td><code>OriginalFileName</code></td><td>program</td><td><code>NOTEPAD.EXE</code></td></tr>
+<tr><td><code>ParsingName</code></td><td>everything</td><td><code>sample.txt</code></td></tr>
+<tr><td><code>ParsingPath</code></td><td>everything</td><td><code>C:\Users\&lt;you&gt;\AppData\Local\Temp\reshell-meta-...</code></td></tr>
+<tr><td><code>PerceivedType</code></td><td>all but file in a zip</td><td><code>Text</code></td></tr>
+<tr><td><code>PercentFull</code></td><td>all but file in a zip</td><td><code>28%</code></td></tr>
+<tr><td><code>Rating</code></td><td>everything</td><td><code>Unrated</code></td></tr>
+<tr><td><code>SFGAOFlags</code></td><td>everything</td><td><code>1077936503</code></td></tr>
+<tr><td><code>SharingStatus</code></td><td>everything</td><td><code>Private</code></td></tr>
+<tr><td><code>Size</code></td><td>all but folder, drive</td><td><code>44 bytes</code></td></tr>
+<tr><td><code>StatusIcons</code></td><td>all but file in a zip, drive</td><td><code>8D00000031535053214A94C906A4FE488225AEC7E24C211...</code></td></tr>
+<tr><td><code>StorageProviderDescendantSharingStatus</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>StorageProviderError</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>StorageProviderFileIdentifier</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>StorageProviderFullyQualifiedId</code></td><td>all but file in a zip, drive</td><td><code>computer</code></td></tr>
+<tr><td><code>StorageProviderId</code></td><td>all but file in a zip</td><td><code>computer</code></td></tr>
+<tr><td><code>StorageProviderProtectionMode</code></td><td>all but file in a zip, drive</td><td><code>0</code></td></tr>
+<tr><td><code>StorageProviderState</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>StorageProviderStatus</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>StorageProviderUIStatus</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>StorageSystemType</code></td><td>drive</td><td><code>8</code></td></tr>
+<tr><td><code>SyncAvailabilityFlags</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>ThumbnailCacheId</code></td><td>all but file in a zip, drive</td><td><code>6135929584826792729</code></td></tr>
+<tr><td><code>Title</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>VolumeId</code></td><td>all but file in a zip, drive</td><td><code>{C8955876-BF89-4790-8032-CD59ED29B957}</code></td></tr>
+<tr><td><code>ZoneIdentifier</code></td><td>all but file in a zip, drive</td><td><code>0</code></td></tr>
+<tr><td><code>Audio.ChannelCount</code></td><td>sound, song (.mp3), video (.mp4)</td><td><code>2 (stereo)</code></td></tr>
+<tr><td><code>Audio.EncodingBitrate</code></td><td>sound, song (.mp3), video (.mp4)</td><td><code>705kbps</code></td></tr>
+<tr><td><code>Audio.Format</code></td><td>sound, song (.mp3), video (.mp4)</td><td><code>{00000001-0000-0010-8000-00AA00389B71}</code></td></tr>
+<tr><td><code>Audio.IsVariableBitRate</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Audio.SampleRate</code></td><td>sound, song (.mp3), video (.mp4)</td><td><code>22.050 kHz</code></td></tr>
+<tr><td><code>Audio.SampleSize</code></td><td>sound, song (.mp3), video (.mp4)</td><td><code>16 bit</code></td></tr>
+<tr><td><code>Audio.StreamNumber</code></td><td>sound, song (.mp3), video (.mp4)</td><td><code>1</code></td></tr>
+<tr><td><code>Computer.DecoratedFreeSpace</code></td><td>drive</td><td><code>675 GB free of 952 GB</code></td></tr>
+<tr><td><code>Computer.DomainName</code></td><td>internet shortcut (.url), folder</td><td><code>1200</code></td></tr>
+<tr><td><code>DeviceInterface.Bluetooth.DeviceAddress</code></td><td>internet shortcut (.url), folder</td><td><code>1200</code></td></tr>
+<tr><td><code>Devices.SignalStrength</code></td><td>everything</td><td><code>Unknown</code></td></tr>
+<tr><td><code>Devices.Aep.Bluetooth.IssueInquiry</code></td><td>internet shortcut (.url), folder</td><td><code>Yes</code></td></tr>
+<tr><td><code>Devices.Aep.Bluetooth.Le.Appearance</code></td><td>internet shortcut (.url), folder</td><td><code>1200</code></td></tr>
+<tr><td><code>Devices.Notifications.LowBattery</code></td><td>everything</td><td><code>Charge your device or it may disconnect.</code></td></tr>
+<tr><td><code>Devices.Notifications.MissedCall</code></td><td>everything</td><td><code>You missed a call.</code></td></tr>
+<tr><td><code>Devices.Notifications.NewMessage</code></td><td>everything</td><td><code>You have a new text message.</code></td></tr>
+<tr><td><code>Devices.Notifications.NewVoicemail</code></td><td>everything</td><td><code>You have a new voicemail message.</code></td></tr>
+<tr><td><code>Devices.Notifications.StorageFull</code></td><td>everything</td><td><code>Your device is almost full. Delete files to cre...</code></td></tr>
+<tr><td><code>Devices.Notifications.StorageFullLinkText</code></td><td>everything</td><td><code>Browse device storage...</code></td></tr>
+<tr><td><code>Devices.SmartCards.ReaderKind</code></td><td>everything</td><td><code>Unknown</code></td></tr>
+<tr><td><code>Document.CharacterCount</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.DateCreated</code></td><td>all but file in a zip, drive</td><td><code>11.12.2026 г. 19:29</code></td></tr>
+<tr><td><code>Document.DatePrinted</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.DateSaved</code></td><td>all but file in a zip, drive</td><td><code>11.12.2026 г. 19:29</code></td></tr>
+<tr><td><code>Document.LastAuthor</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.LineCount</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.LinksDirty</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.PageCount</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.ParagraphCount</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.RevisionNumber</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.Scale</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.Security</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.Template</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.TotalEditingTime</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Document.WordCount</code></td><td>document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>DRM.IsProtected</code></td><td>sound, song (.mp3), video (.mp4)</td><td><code>No</code></td></tr>
+<tr><td><code>History.UrlHash</code></td><td>internet shortcut (.url), folder</td><td><code>1200</code></td></tr>
+<tr><td><code>Image.BitDepth</code></td><td>picture, photo (.jpg)</td><td><code>32</code></td></tr>
+<tr><td><code>Image.ColorSpace</code></td><td>photo (.jpg)</td><td></td></tr>
+<tr><td><code>Image.Dimensions</code></td><td>picture, photo (.jpg)</td><td><code>320 x 200</code></td></tr>
+<tr><td><code>Image.HorizontalResolution</code></td><td>picture, photo (.jpg)</td><td><code>96 dpi</code></td></tr>
+<tr><td><code>Image.HorizontalSize</code></td><td>picture, photo (.jpg)</td><td><code>320 pixels</code></td></tr>
+<tr><td><code>Image.ResolutionUnit</code></td><td>photo (.jpg)</td><td></td></tr>
+<tr><td><code>Image.VerticalResolution</code></td><td>picture, photo (.jpg)</td><td><code>96 dpi</code></td></tr>
+<tr><td><code>Image.VerticalSize</code></td><td>picture, photo (.jpg)</td><td><code>200 pixels</code></td></tr>
+<tr><td><code>Link.Arguments</code></td><td>shortcut (.lnk)</td><td><code>sample.txt</code></td></tr>
+<tr><td><code>Link.Status</code></td><td>everything</td><td><code>Unresolved</code></td></tr>
+<tr><td><code>Link.TargetExtension</code></td><td>shortcut (.lnk), internet shortcut (.url)</td><td><code>.exe</code></td></tr>
+<tr><td><code>Link.TargetParsingPath</code></td><td>shortcut (.lnk), internet shortcut (.url)</td><td><code>C:\Windows\notepad.exe</code></td></tr>
+<tr><td><code>Link.TargetSFGAOFlags</code></td><td>shortcut (.lnk), internet shortcut (.url)</td><td><code>1077936503</code></td></tr>
+<tr><td><code>Link.TargetSFGAOFlagsStrings</code></td><td>shortcut (.lnk), internet shortcut (.url)</td><td><code>filesys; stream</code></td></tr>
+<tr><td><code>Link.TargetUrl</code></td><td>internet shortcut (.url)</td><td><code>https://example.com/docs/page.html</code></td></tr>
+<tr><td><code>Media.ClassPrimaryID</code></td><td>picture, photo (.jpg)</td><td><code>{6FB2E74A-B8CB-40BB-93F3-FAC5F00FA203}</code></td></tr>
+<tr><td><code>Media.DateEncoded</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Media.DlnaProfileID</code></td><td>picture, photo (.jpg), song (.mp3)</td><td><code>PNG_LRG</code></td></tr>
+<tr><td><code>Media.Duration</code></td><td>sound, song (.mp3), video (.mp4)</td><td><code>00:00:05</code></td></tr>
+<tr><td><code>Media.EncodingSettings</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Media.Year</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>MsGraph.WebAccountId</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>Music.AlbumArtistSortOverride</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Music.AlbumID</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Music.AlbumTitle</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Music.Artist</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Music.ArtistSortOverride</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Music.ContentGroupDescription</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Music.DisplayArtist</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Music.Genre</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Music.PartOfSet</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Music.TrackNumber</code></td><td>song (.mp3)</td><td></td></tr>
+<tr><td><code>Namespace.GroupId</code></td><td>drive</td><td><code>80</code></td></tr>
+<tr><td><code>OfflineFiles.CreatedOffline</code></td><td>internet shortcut (.url), folder</td><td><code>Yes</code></td></tr>
+<tr><td><code>Photo.DateTaken</code></td><td>photo (.jpg)</td><td></td></tr>
+<tr><td><code>Photo.EXIFVersion</code></td><td>photo (.jpg)</td><td></td></tr>
+<tr><td><code>Photo.Orientation</code></td><td>photo (.jpg)</td><td></td></tr>
+<tr><td><code>Photo.OrientationText</code></td><td>photo (.jpg)</td><td></td></tr>
+<tr><td><code>Photo.PhotometricInterpretation</code></td><td>photo (.jpg)</td><td></td></tr>
+<tr><td><code>Photo.PhotometricInterpretationText</code></td><td>photo (.jpg)</td><td></td></tr>
+<tr><td><code>PropList.ConflictPrompt</code></td><td>all but file in a zip, drive</td><td><code>prop:System.ItemTypeText;System.Size;System.Dat...</code></td></tr>
+<tr><td><code>PropList.ContentViewModeForBrowse</code></td><td>all but file in a zip</td><td><code>prop:~System.ItemNameDisplay;System.Author;~Sys...</code></td></tr>
+<tr><td><code>PropList.ContentViewModeForSearch</code></td><td>all but file in a zip</td><td><code>prop:~System.ItemNameDisplay;System.DateModifie...</code></td></tr>
+<tr><td><code>PropList.ExtendedTileInfo</code></td><td>all but file in a zip, drive</td><td><code>prop:System.ItemTypeText;System.Size;System.Dat...</code></td></tr>
+<tr><td><code>PropList.FileOperationPrompt</code></td><td>file in a zip</td><td><code>prop:System.ItemTypeText;System.DateModified;Sy...</code></td></tr>
+<tr><td><code>PropList.FullDetails</code></td><td>all but file in a zip</td><td><code>prop:System.PropGroup.FileSystem;System.ItemNam...</code></td></tr>
+<tr><td><code>PropList.InfoTip</code></td><td>all but file in a zip</td><td><code>prop:System.ItemTypeText;System.Size;System.Dat...</code></td></tr>
+<tr><td><code>PropList.PreviewDetails</code></td><td>everything</td><td><code>prop:System.DateModified;System.Size;System.Dat...</code></td></tr>
+<tr><td><code>PropList.PreviewTitle</code></td><td>all but file in a zip</td><td><code>prop:System.ItemNameDisplay;System.ItemTypeText</code></td></tr>
+<tr><td><code>PropList.QuickTip</code></td><td>all but file in a zip, drive</td><td><code>prop:System.ItemTypeText;System.Size;System.Dat...</code></td></tr>
+<tr><td><code>PropList.SetDefaultsFor</code></td><td>all but file in a zip, drive</td><td><code>prop:System.Author;System.Document.DateCreated</code></td></tr>
+<tr><td><code>PropList.StatusBar</code></td><td>photo (.jpg), document (.docx/.pdf)</td><td></td></tr>
+<tr><td><code>PropList.StatusIcons</code></td><td>all but file in a zip, drive</td><td><code>prop:System.SharingStatus;System.OfflineStatus</code></td></tr>
+<tr><td><code>PropList.TileInfo</code></td><td>all but file in a zip</td><td><code>prop:System.ItemTypeText;System.Size;System.Dat...</code></td></tr>
+<tr><td><code>PropList.XPDetailsPanel</code></td><td>file in a zip</td><td><code>prop:System.ItemNameDisplay;System.ItemTypeText...</code></td></tr>
+<tr><td><code>Search.MatchKind</code></td><td>everything</td><td><code>Unresolved</code></td></tr>
+<tr><td><code>Shell.Exclusion</code></td><td>internet shortcut (.url), folder</td><td><code>1200</code></td></tr>
+<tr><td><code>Shell.IsDavResource</code></td><td>all but file in a zip, drive</td><td><code>No</code></td></tr>
+<tr><td><code>Shell.ItemOfflineStatus</code></td><td>all but file in a zip, drive</td><td><code>Available</code></td></tr>
+<tr><td><code>Shell.NavPaneRootData</code></td><td>internet shortcut (.url), folder</td><td><code>1200</code></td></tr>
+<tr><td><code>Shell.SFGAOFlagsStrings</code></td><td>all but file in a zip, drive</td><td><code>filesys; stream</code></td></tr>
+<tr><td><code>Software.ProductName</code></td><td>program</td><td><code>Microsoft® Windows® Operating System</code></td></tr>
+<tr><td><code>Software.ProductVersion</code></td><td>program</td><td><code>10.0.26100.9818</code></td></tr>
+<tr><td><code>Software.TimesUsed</code></td><td>everything</td><td><code>frequently</code></td></tr>
+<tr><td><code>Sync.EventLevel</code></td><td>everything</td><td><code>Unknown</code></td></tr>
+<tr><td><code>Sync.HandlerType</code></td><td>everything</td><td><code>Unknown</code></td></tr>
+<tr><td><code>Video.Compression</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.EncodingBitrate</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.FourCC</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.FrameHeight</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.FrameRate</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.FrameWidth</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.HorizontalAspectRatio</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.IsSpherical</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.IsStereo</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.Orientation</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.StreamNumber</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.TotalBitrate</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Video.VerticalAspectRatio</code></td><td>video (.mp4)</td><td></td></tr>
+<tr><td><code>Volume.BitLockerCanChangePassphraseByProxy</code></td><td>drive</td><td><code>No</code></td></tr>
+<tr><td><code>Volume.BitLockerCanChangePin</code></td><td>drive</td><td><code>No</code></td></tr>
+<tr><td><code>Volume.BitLockerProtection</code></td><td>drive</td><td><code>Off</code></td></tr>
+<tr><td><code>Volume.BitLockerRequiresAdmin</code></td><td>drive</td><td><code>Yes</code></td></tr>
+<tr><td><code>Volume.FileSystem</code></td><td>drive</td><td><code>NTFS</code></td></tr>
+<tr><td><code>Volume.IsMappedDrive</code></td><td>drive</td><td><code>No</code></td></tr>
+<tr><td><code>Volume.IsRoot</code></td><td>all but file in a zip</td><td><code>No</code></td></tr>
+<tr><td><code>ZipFolder.CompressedSize</code></td><td>file in a zip</td><td><code>43 bytes</code></td></tr>
+<tr><td><code>ZipFolder.CRC32</code></td><td>file in a zip</td><td><code>767D2753</code></td></tr>
+<tr><td><code>ZipFolder.Encrypted</code></td><td>file in a zip</td><td><code>No</code></td></tr>
+<tr><td><code>ZipFolder.Method</code></td><td>file in a zip</td><td><code>Deflated</code></td></tr>
+<tr><td><code>ZipFolder.Ratio</code></td><td>file in a zip</td><td><code>3%</code></td></tr>
+</tbody></table></div>
+<footer><a class="previous" href="../windows-names/system-items.html"><small>Previous</small>System items</a><a class="next" href="../windows-names/known-folders.html"><small>Next</small>Known folders</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

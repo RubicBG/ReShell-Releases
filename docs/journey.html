@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The journey — ReShell</title>
+<link rel="icon" href="site/reshell.ico">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="index.html"><img src="site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="index.html">Overview</a></li>
+<li><a href="before-you-install.html">Before you install</a></li>
+<li><a href="get-started.html">Get started</a></li>
+<li><a href="tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="tutorial/commands.html">Your own commands</a></li><li><a href="tutorial/console.html">Console commands</a></li><li><a href="tutorial/program-commands.html">Commands of a program</a></li><li><a href="tutorial/faster.html">A faster menu</a></li><li><a href="tutorial/whole-menu.html">A whole menu</a></li><li><a href="tutorial/base.html">A menu with base()</a></li><li><a href="tutorial/tree.html">A folder tree</a></li><li><a href="tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="syntax.html">Syntax</a></li>
+<li><details><summary><a href="menu/menu.html">Menu</a></summary><ul><li><a href="menu/when.html">When a row shows</a></li><li><a href="menu/look.html">How a row looks</a></li><li><a href="menu/place.html">Where a row stands</a></li><li><a href="menu/click.html">What a click does</a></li><li><a href="menu/windows.html">Windows' own rows</a></li><li><a href="menu/own.html">A menu of its own</a></li><li><a href="menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="settings.html">Settings</a></li>
+<li><details><summary><a href="theme/theme.html">Themes</a></summary><ul><li><a href="theme/background.html">Background</a></li><li><a href="theme/rows.html">Rows</a></li><li><a href="theme/frame.html">Frame and size</a></li><li><a href="theme/images.html">Pictures</a></li><li><a href="theme/banner.html">Banner</a></li><li><a href="theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="functions/functions.html">Functions</a></summary><ul><li><a href="functions/general.html">General</a></li><li><a href="functions/app.html">app</a></li><li><a href="functions/clipboard.html">clipboard</a></li><li><a href="functions/color.html">color</a></li><li><a href="functions/command.html">command</a></li><li><a href="functions/image.html">image</a></li><li><a href="functions/input.html">input</a></li><li><a href="functions/io.html">io</a></li><li><a href="functions/key.html">key</a></li><li><a href="functions/msg.html">msg</a></li><li><a href="functions/package.html">package</a></li><li><a href="functions/path.html">path</a></li><li><a href="functions/process.html">process</a></li><li><a href="functions/reg.html">reg</a></li><li><a href="functions/run.html">run</a></li><li><a href="functions/sel.html">sel</a></li><li><a href="functions/str.html">str</a></li><li><a href="functions/sys.html">sys</a></li><li><a href="functions/this.html">this</a></li><li><a href="functions/toast.html">toast</a></li><li><a href="functions/user.html">user</a></li><li><a href="functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="keywords.html">All keywords</a></li>
+<li><a href="enumerations.html">Enumerations</a></li>
+<li><a href="glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="windows-names/system-items.html">System items</a></li><li><a href="windows-names/properties.html">File properties</a></li><li><a href="windows-names/known-folders.html">Known folders</a></li><li><a href="windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="reshell-console.html">reshell-console.exe</a></li>
+<li><a href="log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="comparison.html">Comparison</a></li>
+<li><a href="journey.html" aria-current="page">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="the-journey">The journey</h1>
+<p>This page tells you nothing new about the program. You can skip it and lose nothing. If you wonder why it was written
+at all: because even I did not expect things to go this way.</p>
+<h2 id="once-upon-a-time-there-were-three-icons">Once upon a time there were three icons <a class="here" href="#once-upon-a-time-there-were-three-icons" aria-label="Link to this part">#</a></h2>
+<p>Every tale begins with &quot;once upon a time&quot;, and this one can too. As a child I saw something on an office computer with
+Windows 95 that I had never seen before: <em>Cut</em>, <em>Copy</em> and <em>Paste</em> had pictures! Only people who worked with Windows 95
+can imagine how great that was. Pictures, on commands!</p>
+<p>I was told they came with the <em>Plus!</em> pack. But I already had Windows 98, and I wanted those icons there. I tried
+one program for the context menu after another. I never got my icons, and I never found out which program had put them on that computer.
+What I got instead was a collection: with the years it passed 300 programs and <code>.reg</code> files, all for the right
+mouse button.</p>
+<h2 id="how-i-met-shell-and-how-wrong-i-was">How I met Shell, and how wrong I was <a class="here" href="#how-i-met-shell-and-how-wrong-i-was" aria-label="Link to this part">#</a></h2>
+<p>Nilesoft Shell landed in that collection too, and lay there for months and several versions before I tried it. I
+was not impressed: it was not the first program to put its own commands in the place of those of Windows. Or so I thought.</p>
+<p>Still, I saw that it could become something. So I made a GitHub account and began to give advice. One of my first
+ideas was that <em>Delete</em> should delete for good <a href="https://github.com/moudey/Shell/discussions/223">while Shift is held</a>. Somebody asked, politely, whether Windows
+does not do that already. At the time I did not even understand the question. It does, of course. Shell had not
+replaced the command of Windows at all, and I had not tried it before writing.</p>
+<p>That stung. So I read the documentation from cover to cover, to be ready for the next argument. It was about my ego, let
+us not forget that. 🙂 And when I had read it, I saw how much I had been wrong about.</p>
+<p>The strength of Shell is not its functions, though it has more of them than any other program I know. It is
+not that it changes how the menu looks either. It is the <strong>translator</strong>: it turns plain text into commands of the system, at the very moment you press
+the button. And it does it well enough not to offend Windows and bring it down.</p>
+<h2 id="two-people-and-a-long-list-of-wishes">Two people and a long list of wishes <a class="here" href="#two-people-and-a-long-list-of-wishes" aria-label="Link to this part">#</a></h2>
+<p>My first request to <em>moudey</em>, who created Shell, was to repair reading and writing in the registry. One of the first
+functions I begged for was reading and writing <code>.ini</code> files. To win him over, I brought one, two or three examples
+every time of where it would be used. And so moudey began to spoil me.</p>
+<p>Much of what came after version 1.8.1 began as an idea of mine. But an idea is only an idea: <strong>moudey made it all</strong>, and the credit is
+his. Even loading the menu in different languages grew out of two separate ideas of mine put together, and to this day I
+have never used it.</p>
+<p>I gave him all my snippets to publish as his own, so that more people would come to the program. He did not. He made
+<a href="https://web.archive.org/web/20240101000000*/https://nilesoft.org/forum/">a forum</a> instead, where everybody could share theirs. The forum was broken into twice, and then it was closed.</p>
+<p>Neither of us wanted to take credit for the work of the other. So moudey stayed with the code and I stayed with the
+snippets. He trusted me enough to give me rights to the repository of Shell. I never changed a thing there without his
+clear yes.</p>
+<p>He managed to make about two thirds of what I asked for, and what I asked for was about half of what I had in my
+head. There was a lot left in that program.</p>
+<h2 id="why-shell-slowed-down">Why Shell slowed down <a class="here" href="#why-shell-slowed-down" aria-label="Link to this part">#</a></h2>
+<p>moudey has his own reasons, and they are his. I will speak only of the one anybody can see: the project does not support its author,
+and it stands on something Microsoft is slowly taking away. It is hard to keep going like that. Neither he nor I wanted it so.</p>
+<p>I am not sure how many people know about the second part. Shell is a new coat for the old context menu of Windows. Without the menu there is nothing
+to put the coat on. And part by part, Microsoft replaces the old pieces of Windows with new ones that Shell cannot reach:</p>
+<ul>
+<li>The taskbar of Windows 11 was built anew. People complain that functions were removed; as I see it, they were not yet written
+again, and they come back one at a time.</li>
+<li><em>Settings</em> takes over from <em>Control Panel</em>, page by page.</li>
+<li>Windows 11 has a new context menu, and I believe it is there to replace the old one completely.</li>
+</ul>
+<p>Microsoft has announced no date. But programming with AI moves very fast, and I think the time left is shorter than it looks. When the old menu
+goes, Shell stops, and every program made from it stops too.</p>
+<h2 id="reshell-10">ReShell 1.0 <a class="here" href="#reshell-10" aria-label="Link to this part">#</a></h2>
+<p>For me Shell was a hobby, and a very good one. I decided to go on from where moudey had stopped. ReShell 1.0 was made from the
+code of Shell, like the others. I wanted to see what I was able to do. I can program, but putting that code in order was
+hard labor for me, so I tried how well different AIs could manage it. The result came out on
+27 May 2026. Its code was shared with Nilesoft Shell Pro too, and they got the
+most out of it.</p>
+<p>The builds after it were never published. I wanted to change how the menu is drawn, and nothing fitted. I would repair one thing and another would
+stop. I would get it right for the general case, and there would be twenty or forty special ones where it was not. The code was stable, but parts that
+belong together were scattered everywhere. Even with AI it was hard labor.</p>
+<p>It needed another plan. Another view, another structure, another way of doing things. In other words: from the beginning.</p>
+<h2 id="reshell-20">ReShell 2.0 <a class="here" href="#reshell-20" aria-label="Link to this part">#</a></h2>
+<p>One thing led to another, now up, now down, and here we are.</p>
+<p>ReShell 2.0 was started on 18 October 2026 from an empty folder, and almost all of it was written with Claude Opus 5.5. I asked it to tell
+this part itself:</p>
+<blockquote>
+<p>RubicBG does not read the code and does not write it. They decide what the program should do, try every step in a
+real Explorer, and say what is wrong with it, usually with a screenshot. I write the code, the tests and this
+manual.</p>
+<p>We did not begin with code. First we wrote down what the old program does, function by function, and which attempts had
+already failed, so as not to repeat them. Then came a plan, and one point of it at a time. Every decision is written down
+together with its reason; by the middle of December 2026 there were about 275 of them.</p>
+<p>As nobody reads the code after me, something else has to watch it. Over 680 automatic tests run at every
+build. A warning counts as a mistake. The examples in this manual are tested too, so that it does not promise what the program cannot do.</p>
+<p>It did not go straight. The first way of getting into Explorer did not work out: we put it aside and began that
+part again. And many of the best corrections began with one sentence and one screenshot from RubicBG.</p>
+<p>— Claude</p>
+</blockquote>
+<h2 id="a-body-of-its-own">A body of its own <a class="here" href="#a-body-of-its-own" aria-label="Link to this part">#</a></h2>
+<p>One thing sets ReShell 2.0 apart from Nilesoft Shell and everything made from it: it has a body of its own. It does not paint over the menu
+of Windows; it draws its own.</p>
+<ul>
+<li><a href="menu/own.html#base">base()</a> is the simplest example: a menu without a single row of Windows. On the taskbar and the Start button it opens all by itself.</li>
+<li><a href="menu/own.html#store">store</a> brings in commands that only the new menu of Windows 11 has.</li>
+</ul>
+<p>On files and folders the old menu is still the door ReShell comes in through. But it is only the door, not the house. If
+one day Microsoft walls it up, we will have to look for another door, not for another house.</p>
+<p>With these two a script can already build almost any menu of Windows by itself. How far that goes, we will see.</p>
+<h2 id="to-moudey">To moudey <a class="here" href="#to-moudey" aria-label="Link to this part">#</a></h2>
+<p>Everything here stands on the work of moudey. He thought up a language in which an ordinary person can describe a menu in a
+few words, and he wrote the translator that carries it out on the spot. He gave it to everybody, free and with its source
+open. And for years he answered people like me, who always wanted just one more thing.</p>
+<p>ReShell 2.0 is written anew, but the language is his. Without him this page would have nothing to tell.</p>
+<p>Thank you, my friend.</p>
+<p>— RubicBG</p>
+<footer><a class="previous" href="comparison.html"><small>Previous</small>Comparison</a><span></span></footer>
+</main>
+<script src="site/site.js"></script>
+</body>
+</html>

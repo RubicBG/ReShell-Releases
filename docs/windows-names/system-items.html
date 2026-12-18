@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>System items — the names id., title., icon. — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details open><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html" aria-current="page">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="system-items--the-names-id-title-icon">System items — the names id.<em>, title.</em>, icon.*</h1>
+<p>Windows calls its row <em>Copy</em> in English, <em>Kopieren</em> in German and <em>Копиране</em> in Bulgarian. In a script it has one name in
+every language: <code>id.copy</code>. This page shows what you can do with such a name, and lists them all.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Section</th><th>What you find</th></tr></thead><tbody>
+<tr><td><a href="#how-a-row-gets-its-name">How a row gets its name</a></td><td>By the verb, else by the title</td></tr>
+<tr><td><a href="#to-find-a-row">To find a row</a></td><td><code>find=id.copy</code>, <code>this.id(…)</code>, <code>search.id(…)</code></td></tr>
+<tr><td><a href="#the-text-of-windows">The text of Windows</a></td><td><code>title.copy</code>, <code>id.copy.title</code>, <code>id.copy.name</code></td></tr>
+<tr><td><a href="#the-picture">The picture</a></td><td><code>icon.copy</code>, <code>id.copy.icon</code>, <code>@copy</code></td></tr>
+<tr><td><a href="#to-run-the-row">To run the row</a></td><td><code>id.copy.command</code>, <code>verb=</code>, <code>wnd.command</code></td></tr>
+<tr><td><a href="#all-the-names">All the names</a></td><td>In groups, by the place where you meet them</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="how-a-row-gets-its-name">How a row gets its name <a class="here" href="#how-a-row-gets-its-name" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The name is the English title with <code>_</code> in place of the spaces: <em>Give access to</em> is <code>id.give_access_to</code>. ReShell decides which row
+it is in two ways: by the <strong>verb</strong>, a short English word that some rows carry in every language; and for the rest by the title,
+which it reads from Windows itself, in your language.</p>
+<p><strong>Technical</strong></p>
+<ul>
+<li>The verb comes first. The title is used when the row has no verb that ReShell knows.</li>
+<li>The title is compared without <code>&amp;</code>, without the dots at the end and without the keys after it.</li>
+<li>A row of another program with exactly the same title gets the same name: a program's own <em>Settings</em> is <code>id.settings</code> too.</li>
+<li>Other rows of programs (7-Zip, WinRAR …) have no <code>id.…</code>: find them by title, <code>find='7-zip'</code>.</li>
+</ul>
+<p><strong>Groups.</strong> Four names stand for several rows:</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Finds</th></tr></thead><tbody>
+<tr><td><code>id.pin</code></td><td>Every <em>Pin to …</em>: quick access, Start, taskbar</td></tr>
+<tr><td><code>id.unpin</code></td><td>Every <em>Unpin from …</em></td></tr>
+<tr><td><code>id.undo</code></td><td><em>Undo</em>, <em>Undo Copy</em>, <em>Undo Delete</em> …; only one of them: <code>id.undo_copy</code></td></tr>
+<tr><td><code>id.redo</code></td><td>The same for <em>Redo</em></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="to-find-a-row">To find a row <a class="here" href="#to-find-a-row" aria-label="Link to this part">#</a></h2>
+<p><strong>Technical</strong></p>
+<pre><code>modify(find=id.copy …)                          the row
+remove(where=this.id(id.cut, id.copy))          any of several
+modify(where=this.id == id.copy …)              the same as find=id.copy
+item(… where=search.id(id.paste))               my row, only when Windows' row is in this menu
+modify(in=id.send_to.name find='mail' …)        in a submenu of Windows
+item(… parent=id.send_to.name)                  my row in a submenu of Windows</code></pre>
+<ul>
+<li><code>find=</code> is for one name. For several write <code>where=this.id(…)</code>.</li>
+<li>More: <a href="../menu/windows.html#find-where">find, where</a>, <a href="../functions/this.html#thisid-thisverb">this.id</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">find</i>=id.copy <i class="p">keys</i>=this.verb)
+<i class="k">modify</i>(<i class="p">where</i>=this.id(id.send_to, id.give_access_to) <i class="p">tip</i>=<i class="s">'Found by its title'</i>)
+<i class="k">remove</i>(<i class="p">find</i>=id.pin)</code></pre>
+<p><strong>You should see:</strong> on a file: <em>Copy</em> with <code>copy</code> on its right; a tip on <em>Send to</em> and <em>Give access to</em>; no <em>Pin to …</em> row.</p>
+<hr>
+<h2 id="the-text-of-windows">The text of Windows <a class="here" href="#the-text-of-windows" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The title of a row in the language of Windows. With it your own rows speak the language of the computer they are on.</p>
+<p><strong>Technical</strong></p>
+<pre><code>title.copy          the title as Windows writes it: &amp;Copy
+id.copy.title       the same
+id.copy.name        without &amp;, dots and keys: Copy — for parent=, in= and to show in a text
+title.cascade_windows('Cascade')     your text, when this Windows has none</code></pre>
+<ul>
+<li><code>&amp;</code> underlines the letter after it and makes it a key of the menu.</li>
+<li>Where Windows has no such text, some names give ReShell's own English one, and the log says so (<a href="../log.html">NSS3008</a>). Your own
+text in the brackets is used before it.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=title.copy + <i class="s">' +'</i> <i class="p">cmd</i>=clipboard.set(sel.path))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Windows says: '</i> + id.properties.name)
+<i class="k">item</i>(<i class="p">title</i>=title.cascade_windows(<i class="s">'Cascade'</i>) <i class="p">cmd</i>=command.cascade_windows)</code></pre>
+<p><strong>You should see:</strong> <em>Copy +</em> and <em>Windows says: Properties</em>, with the words of your Windows. The third is <em>Cascade</em> on
+Windows 11, which no longer has this text.</p>
+<hr>
+<h2 id="the-picture">The picture <a class="here" href="#the-picture" aria-label="Link to this part">#</a></h2>
+<p><strong>Technical</strong></p>
+<pre><code>icon.copy           the picture with this name
+id.copy.icon        the same
+@copy = '&lt;svg …&gt;'   gives it one</code></pre>
+<ul>
+<li>Windows gives no pictures for these names. Some have a ready one of ReShell; the list is in
+<a href="../functions/image.html#iconprint-and-your-own-names">icon.print and your own names</a>. The others are empty until your script or
+the theme has <code>@name = …</code>.</li>
+<li>With <code>settings.modify.auto = 1</code> every row of Windows takes the picture with its name by itself:
+<a href="../settings.html#modify">modify.auto</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code>@<i class="p">copy</i> = <i class="s">`&lt;svg viewBox=&quot;0 0 16 16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot; fill=&quot;@image.color2&quot;/&gt;&lt;/svg&gt;`</i>
+<i class="k">modify</i>(<i class="p">find</i>=id.copy <i class="p">image</i>=icon.copy)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Print'</i> <i class="p">image</i>=id.print.icon)</code></pre>
+<p><strong>You should see:</strong> a blue dot on <em>Copy</em>; a printer on <em>Print</em>.</p>
+<hr>
+<h2 id="to-run-the-row">To run the row <a class="here" href="#to-run-the-row" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Your own row that does what the row of Windows does, as if it were clicked.</p>
+<p><strong>Technical</strong></p>
+<pre><code>item(title='…' cmd=id.copy.command)</code></pre>
+<ul>
+<li>It works when the row is in this menu, also when your script has removed it or put it elsewhere. Without such a row nothing
+happens, and the log says so (<a href="../log.html">NSS3009</a>).</li>
+<li><code>id.copy.command</code> stands alone in <code>cmd=</code>, with nothing added to it.</li>
+</ul>
+<p><strong>When the row is not in the menu</strong> there are three other ways. Take the first one that has what you need:</p>
+<div class="wide"><table><thead><tr><th>Way</th><th>Example</th><th>What it needs</th></tr></thead><tbody>
+<tr><td>A command with a name</td><td><code>cmd=command.refresh</code></td><td>One of the <a href="../functions/command.html">command.*</a> functions; works in every Windows</td></tr>
+<tr><td>The <strong>verb</strong> of the row</td><td><code>cmd=sel.path verb='edit'</code></td><td>A file whose type has this verb; works in every Windows and every language</td></tr>
+<tr><td>The <strong>number</strong> of the command</td><td><code>cmd=wnd.command(28747)</code></td><td>That Windows still has this number: it <strong>may be another in another version</strong></td></tr>
+</tbody></table></div>
+<ul>
+<li><code>verb=</code> asks the file itself. The verbs are in the third column of the tables below; how to write it:
+<a href="../menu/click.html#admin-verb">admin, verb</a>. <code>edit</code>, <code>print</code>, <code>openas</code> and <code>runas</code> are the usual ones.</li>
+<li>The number goes to a window as if you had clicked the row in its own menu. More:
+<a href="../functions/wnd.html#wndsend-wndpost-wndcommand">wnd.command</a>.
+<ul>
+<li>Those of a <strong>folder</strong> go to the window you clicked in: <code>wnd.command(28747)</code>.</li>
+<li>Those of the <strong>taskbar</strong> need its name, and then they work from every menu, not only over the taskbar:
+<code>wnd.command(403, 'Shell_TrayWnd')</code>.</li>
+</ul></li>
+<li>Verb and number work only on <strong>the right object</strong>: see below.</li>
+<li>An example of a number that changed: <em>Select all</em> is <code>28705</code> in Windows 10 and <code>28707</code> in Windows 11, where <code>28705</code> does
+nothing. A wrong number gives no error, or does something else.</li>
+<li><em>Refresh</em> has two: <code>28931</code> for the files and the desktop, <code>41504</code> for the whole window. <code>command.refresh</code> chooses by itself.</li>
+</ul>
+<p><strong>The right object.</strong> A number carries no file and no folder: the window that gets it does the work with what is selected or
+open in it. So the same row may work in one place and do nothing in another:</p>
+<div class="wide"><table><thead><tr><th>Command</th><th>Works</th><th>Does nothing</th></tr></thead><tbody>
+<tr><td><em>Cut</em> <code>28696</code>, <em>Copy</em> <code>28697</code>, <em>Delete</em> <code>28689</code>, <em>Rename</em> <code>28690</code></td><td>On a selected file or folder</td><td>On the empty space</td></tr>
+<tr><td><em>Expand all groups</em> <code>28755</code>, <em>Collapse all groups</em> <code>28756</code></td><td>In a folder whose files are in groups</td><td>Where there are no groups</td></tr>
+<tr><td><em>Show desktop icons</em> <code>29698</code></td><td>On the desktop</td><td>In the window of a folder</td></tr>
+<tr><td><code>verb='edit'</code></td><td>On a file whose type has <em>Edit</em></td><td>On a folder, or a file without this verb</td></tr>
+</tbody></table></div>
+<p><em>Expand group</em> and <em>Collapse group</em>, for one group only, have no number that works: use the two for all groups.</p>
+<p>Give such a row a <a href="../menu/when.html#type">type=</a>, so that it is only in the menus where it works. The numbers of the taskbar with
+<code>'Shell_TrayWnd'</code> are the exception: they always go to the same window, wherever you click.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">remove</i>(<i class="p">where</i>=this.id(id.cut, id.copy))
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Cut or copy'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=title.cut <i class="p">cmd</i>=id.cut.command)
+    <i class="k">item</i>(<i class="p">title</i>=title.copy <i class="p">cmd</i>=id.copy.command)
+}</code></pre>
+<p><strong>You should see:</strong> <em>Cut</em> and <em>Copy</em> in a submenu of yours, in your language; a click works as before.</p>
+<p><strong>Try it</strong> — by the verb and by the number:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Edit'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">cmd</i>=sel.path <i class="p">verb</i>=<i class="s">'edit'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Details'</i> <i class="p">type</i>=<i class="s">'back.dir'</i> <i class="p">cmd</i>=wnd.command(<i class="n">28747</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Large icons'</i> <i class="p">type</i>=<i class="s">'back.dir'</i> <i class="p">cmd</i>=wnd.command(<i class="n">28751</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Cascade windows'</i> <i class="p">type</i>=<i class="s">'*'</i> <i class="p">cmd</i>=wnd.command(<i class="n">403</i>, <i class="s">'Shell_TrayWnd'</i>))</code></pre>
+<p><strong>You should see:</strong> on a <code>.txt</code> file, <em>Edit</em> opens it in Notepad. On the empty space of a folder the next two change how the
+files are shown. <em>Cascade windows</em> is in every menu and arranges all open windows one over another.</p>
+<p><strong>Try it</strong> — the same number in two places:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Desktop icons'</i> <i class="p">type</i>=<i class="s">'desktop'</i> <i class="p">cmd</i>=wnd.command(<i class="n">29698</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Desktop icons (not here)'</i> <i class="p">type</i>=<i class="s">'back.dir'</i> <i class="p">cmd</i>=wnd.command(<i class="n">29698</i>))</code></pre>
+<p><strong>You should see:</strong> on the empty space of the desktop, the first row hides the icons, and shows them again with a second click.
+On the empty space of a folder the second row does nothing: the window of a folder does not have this command.</p>
+<p><strong>Rows without a name.</strong> These have no <code>id.</code>, only a number (tried on Windows 11). They go to the folder you clicked in:</p>
+<div class="wide"><table><thead><tr><th>Row</th><th>Number</th><th></th></tr></thead><tbody>
+<tr><td><em>Sort by → Ascending</em>, <em>Descending</em></td><td><code>31488</code>, <code>31489</code></td><td></td></tr>
+<tr><td><em>Group by → (None)</em></td><td><code>30210</code></td><td></td></tr>
+<tr><td><em>Group by → Ascending</em>, <em>Descending</em></td><td><code>30208</code>, <code>30209</code></td><td>Only where the files are in groups; <em>Home</em> and the libraries keep their groups in place</td></tr>
+<tr><td><em>Sort by → More …</em></td><td><code>28723</code></td><td>The window <em>Choose Details</em>, with the columns</td></tr>
+<tr><td><em>View help</em></td><td><code>28817</code></td><td>Opens the browser with a search of Microsoft for help with File Explorer</td></tr>
+</tbody></table></div>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Order'</i> <i class="p">type</i>=<i class="s">'back.dir'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Ascending'</i> <i class="p">cmd</i>=wnd.command(<i class="n">31488</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Descending'</i> <i class="p">cmd</i>=wnd.command(<i class="n">31489</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'No groups'</i> <i class="p">cmd</i>=wnd.command(<i class="n">30210</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Choose the columns …'</i> <i class="p">cmd</i>=wnd.command(<i class="n">28723</i>))
+}</code></pre>
+<p><strong>You should see:</strong> on the empty space of a folder, a submenu that turns the order of the files round, takes the groups away and
+opens the window with the columns.</p>
+<hr>
+<h2 id="all-the-names">All the names <a class="here" href="#all-the-names" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Column</th><th>What it is</th></tr></thead><tbody>
+<tr><td>In the menu</td><td>The title in an English Windows 11; in the menu it is in your language</td></tr>
+<tr><td>Verb</td><td>What <a href="../functions/this.html#thisid-thisverb">this.verb</a> gives, for <a href="../menu/click.html#admin-verb">verb=</a> too. Without one, the row is known by its title</td></tr>
+<tr><td>Number</td><td>For <code>wnd.command(number)</code>; in the table of the taskbar <code>wnd.command(number, 'Shell_TrayWnd')</code>. Tried on Windows 11, or on Windows 10 where it says so. <code>*</code> — read in the menu of Windows: does nothing on Windows 11, not tried on Windows 10</td></tr>
+<tr><td>Picture</td><td><code>icon.</code> and the name, in a light and in a dark menu. They are from <code>images.nss</code>; with <code>ready</code> — in ReShell itself, without <code>images.nss</code></td></tr>
+</tbody></table></div>
+<p>Not every row is in every menu, and some are only in older versions of Windows.</p>
+<h3 id="files-and-folders">Files and folders <a class="here" href="#files-and-folders" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.open</code></td><td>Open</td><td><code>open</code></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.open_with</code></td><td>Open with</td><td><code>openas</code></td><td></td><td class="mid"><img src="../images/icons/open_with-light.png" width="24" alt="light"> <img src="../images/icons/open_with-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.open_in_new_tab</code></td><td>Open in new tab</td><td><code>opennewtab</code></td><td></td><td class="mid"><img src="../images/icons/open_in_new_tab-light.png" width="24" alt="light"> <img src="../images/icons/open_in_new_tab-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.open_in_new_window</code></td><td>Open in new window</td><td><code>opennewwindow</code></td><td></td><td class="mid"><img src="../images/icons/open_in_new_window-light.png" width="24" alt="light"> <img src="../images/icons/open_in_new_window-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.open_in_new_process</code></td><td>Open in new process</td><td><code>opennewprocess</code></td><td></td><td class="mid"><img src="../images/icons/open_in_new_process-light.png" width="24" alt="light"> <img src="../images/icons/open_in_new_process-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.explore</code></td><td>Explore</td><td><code>explore</code></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.edit</code></td><td>Edit</td><td><code>edit</code></td><td></td><td class="mid"><img src="../images/icons/edit-light.png" width="24" alt="light"> <img src="../images/icons/edit-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.print</code></td><td>Print</td><td><code>print</code></td><td></td><td class="mid"><img src="../images/icons/print-light.png" width="24" alt="light"> <img src="../images/icons/print-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.play</code></td><td>Play</td><td><code>play</code></td><td></td><td class="mid"><img src="../images/icons/play-light.png" width="24" alt="light"> <img src="../images/icons/play-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.preview</code></td><td>Preview</td><td></td><td></td><td class="mid"><img src="../images/icons/preview-light.png" width="24" alt="light"> <img src="../images/icons/preview-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.run_as_administrator</code></td><td>Run as administrator</td><td><code>runas</code></td><td></td><td class="mid"><img src="../images/icons/run_as_administrator-light.png" width="24" alt="light"> <img src="../images/icons/run_as_administrator-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.run_as_different_user</code></td><td>Run as different user</td><td><code>runasuser</code></td><td></td><td class="mid"><img src="../images/icons/run_as_different_user-light.png" width="24" alt="light"> <img src="../images/icons/run_as_different_user-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.run_as_another_user</code></td><td>Run as another user</td><td></td><td></td><td class="mid"><img src="../images/icons/run_as_another_user-light.png" width="24" alt="light"> <img src="../images/icons/run_as_another_user-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.run_with_powershell</code></td><td>Run with PowerShell</td><td></td><td></td><td class="mid"><img src="../images/icons/run_with_powershell-light.png" width="24" alt="light"> <img src="../images/icons/run_with_powershell-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.troubleshoot_compatibility</code></td><td>Troubleshoot compatibility</td><td></td><td></td><td class="mid"><img src="../images/icons/troubleshoot_compatibility-light.png" width="24" alt="light"> <img src="../images/icons/troubleshoot_compatibility-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.cut</code></td><td>Cut</td><td><code>cut</code></td><td><code>28696</code></td><td class="mid"><img src="../images/icons/cut-light.png" width="24" alt="light"> <img src="../images/icons/cut-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.copy</code></td><td>Copy</td><td><code>copy</code></td><td><code>28697</code></td><td class="mid"><img src="../images/icons/copy-light.png" width="24" alt="light"> <img src="../images/icons/copy-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.copy_as_path</code></td><td>Copy as path</td><td><code>copyaspath</code></td><td></td><td class="mid"><img src="../images/icons/copy_as_path-light.png" width="24" alt="light"> <img src="../images/icons/copy_as_path-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.copy_path</code></td><td>Copy path</td><td></td><td></td><td class="mid"><img src="../images/icons/copy_path-light.png" width="24" alt="light"> <img src="../images/icons/copy_path-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.copy_to</code></td><td>Copy to</td><td></td><td></td><td class="mid"><img src="../images/icons/copy_to-light.png" width="24" alt="light"> <img src="../images/icons/copy_to-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.copy_to_folder</code></td><td>Copy To folder...</td><td></td><td><code>28702</code></td><td class="mid"><img src="../images/icons/copy_to_folder-light.png" width="24" alt="light"> <img src="../images/icons/copy_to_folder-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.copy_to_clipboard</code></td><td>Copy to clipboard</td><td></td><td></td><td class="mid"><img src="../images/icons/copy_to_clipboard-light.png" width="24" alt="light"> <img src="../images/icons/copy_to_clipboard-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.move_to</code></td><td>Move to</td><td></td><td></td><td class="mid"><img src="../images/icons/move_to-light.png" width="24" alt="light"> <img src="../images/icons/move_to-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.move_to_folder</code></td><td>Move To folder...</td><td></td><td><code>28703</code></td><td class="mid"><img src="../images/icons/move_to_folder-light.png" width="24" alt="light"> <img src="../images/icons/move_to_folder-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.paste</code></td><td>Paste</td><td><code>paste</code></td><td><code>28698</code></td><td class="mid"><img src="../images/icons/paste-light.png" width="24" alt="light"> <img src="../images/icons/paste-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.paste_shortcut</code></td><td>Paste shortcut</td><td><code>pastelink</code></td><td><code>28700</code></td><td class="mid"><img src="../images/icons/paste_shortcut-light.png" width="24" alt="light"> <img src="../images/icons/paste_shortcut-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.create_shortcut</code></td><td>Create shortcut</td><td><code>link</code></td><td><code>28688</code></td><td class="mid"><img src="../images/icons/create_shortcut-light.png" width="24" alt="light"> <img src="../images/icons/create_shortcut-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.delete</code></td><td>Delete</td><td><code>delete</code></td><td><code>28689</code></td><td class="mid"><img src="../images/icons/delete-light.png" width="24" alt="light"> <img src="../images/icons/delete-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.permanently_delete</code></td><td>Permanently delete</td><td></td><td></td><td class="mid"><img src="../images/icons/permanently_delete-light.png" width="24" alt="light"> <img src="../images/icons/permanently_delete-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.rename</code></td><td>Rename</td><td><code>rename</code></td><td><code>28690</code></td><td class="mid"><img src="../images/icons/rename-light.png" width="24" alt="light"> <img src="../images/icons/rename-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.properties</code></td><td>Properties</td><td><code>properties</code></td><td><code>28691</code></td><td class="mid"><img src="../images/icons/properties-light.png" width="24" alt="light"> <img src="../images/icons/properties-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.remove_properties</code></td><td>Remove properties...</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.send_to</code></td><td>Send to</td><td></td><td></td><td class="mid"><img src="../images/icons/send_to-light.png" width="24" alt="light"> <img src="../images/icons/send_to-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.share</code></td><td>Share</td><td><code>Windows.ModernShare</code></td><td></td><td class="mid"><img src="../images/icons/share-light.png" width="24" alt="light"> <img src="../images/icons/share-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.share_with</code></td><td>Shared with</td><td></td><td></td><td class="mid"><img src="../images/icons/share_with-light.png" width="24" alt="light"> <img src="../images/icons/share_with-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.give_access_to</code></td><td>Give access to</td><td></td><td></td><td class="mid"><img src="../images/icons/give_access_to-light.png" width="24" alt="light"> <img src="../images/icons/give_access_to-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.restore_previous_versions</code></td><td>Restore previous versions</td><td><code>PreviousVersions</code></td><td></td><td class="mid"><img src="../images/icons/restore_previous_versions-light.png" width="24" alt="light"> <img src="../images/icons/restore_previous_versions-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.include_in_library</code></td><td>Include in library</td><td></td><td></td><td class="mid"><img src="../images/icons/include_in_library-light.png" width="24" alt="light"> <img src="../images/icons/include_in_library-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.cast_to_device</code></td><td>Cast to Device</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.add_to_playlist</code></td><td>Add to playlist</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.open_file_location</code></td><td>Open file location</td><td></td><td></td><td class="mid"><img src="../images/icons/open_file_location-light.png" width="24" alt="light"> <img src="../images/icons/open_file_location-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.open_folder_location</code></td><td>Open folder location</td><td></td><td></td><td class="mid"><img src="../images/icons/open_folder_location-light.png" width="24" alt="light"> <img src="../images/icons/open_folder_location-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.compressed</code></td><td>compressed</td><td></td><td></td><td class="mid"><img src="../images/icons/compressed-light.png" width="24" alt="light"> <img src="../images/icons/compressed-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.extract_all</code></td><td>Extract all</td><td></td><td></td><td class="mid"><img src="../images/icons/extract_all-light.png" width="24" alt="light"> <img src="../images/icons/extract_all-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.extract_to</code></td><td>Extract to</td><td></td><td></td><td class="mid"><img src="../images/icons/extract_to-light.png" width="24" alt="light"> <img src="../images/icons/extract_to-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.set_as_desktop_background</code></td><td>Set as desktop background</td><td><code>setdesktopwallpaper</code></td><td></td><td class="mid"><img src="../images/icons/set_as_desktop_background-light.png" width="24" alt="light"> <img src="../images/icons/set_as_desktop_background-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.rotate_left</code></td><td>Rotate left</td><td></td><td></td><td class="mid"><img src="../images/icons/rotate_left-light.png" width="24" alt="light"> <img src="../images/icons/rotate_left-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.rotate_right</code></td><td>Rotate right</td><td></td><td></td><td class="mid"><img src="../images/icons/rotate_right-light.png" width="24" alt="light"> <img src="../images/icons/rotate_right-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.merge</code></td><td>Merge</td><td></td><td></td><td class="mid"><img src="../images/icons/merge-light.png" width="24" alt="light"> <img src="../images/icons/merge-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.install</code></td><td>Install</td><td></td><td></td><td class="mid"><img src="../images/icons/install-light.png" width="24" alt="light"> <img src="../images/icons/install-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.configure</code></td><td>Configure</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.burn_disc_image</code></td><td>Burn disc image</td><td></td><td></td><td class="mid"><img src="../images/icons/burn_disc_image-light.png" width="24" alt="light"> <img src="../images/icons/burn_disc_image-dark.png" width="24" alt="dark"></td></tr>
+</tbody></table></div>
+<h3 id="pin-and-favorites">Pin and favorites <a class="here" href="#pin-and-favorites" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.pin_to_quick_access</code></td><td>Pin to Quick access</td><td><code>pintohome</code></td><td></td><td class="mid"><img src="../images/icons/pin_to_quick_access-light.png" width="24" alt="light"> <img src="../images/icons/pin_to_quick_access-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.pin_current_folder_to_quick_access</code></td><td>Pin current folder to Quick access</td><td></td><td></td><td class="mid"><img src="../images/icons/pin_current_folder_to_quick_access-light.png" width="24" alt="light"> <img src="../images/icons/pin_current_folder_to_quick_access-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.pin_to_start</code></td><td>Pin to Start</td><td><code>PinToStartScreen</code></td><td></td><td class="mid"><img src="../images/icons/pin_to_start-light.png" width="24" alt="light"> <img src="../images/icons/pin_to_start-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.pin_to_taskbar</code></td><td>Pin to taskbar</td><td><code>taskbarpin</code></td><td></td><td class="mid"><img src="../images/icons/pin_to_taskbar-light.png" width="24" alt="light"> <img src="../images/icons/pin_to_taskbar-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.unpin_from_quick_access</code></td><td>Unpin from Quick access</td><td><code>unpinfromhome</code></td><td></td><td class="mid"><img src="../images/icons/unpin_from_quick_access-light.png" width="24" alt="light"> <img src="../images/icons/unpin_from_quick_access-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.unpin_from_start</code></td><td>Unpin from Start</td><td><code>UnpinFromStartScreen</code></td><td></td><td class="mid"><img src="../images/icons/unpin_from_start-light.png" width="24" alt="light"> <img src="../images/icons/unpin_from_start-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.unpin_from_taskbar</code></td><td>Unpin from taskbar</td><td><code>taskbarunpin</code></td><td></td><td class="mid"><img src="../images/icons/unpin_from_taskbar-light.png" width="24" alt="light"> <img src="../images/icons/unpin_from_taskbar-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.add_to_favorites</code></td><td>Add to Favorites</td><td><code>pintohomefile</code></td><td></td><td class="mid"><img src="../images/icons/add_to_favorites-light.png" width="24" alt="light"> <img src="../images/icons/add_to_favorites-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.remove_from_favorites</code></td><td>Remove from Favorites</td><td></td><td></td><td class="mid"><img src="../images/icons/remove_from_favorites-light.png" width="24" alt="light"> <img src="../images/icons/remove_from_favorites-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.remove_from_quick_access</code></td><td>Remove from Quick access</td><td></td><td></td><td class="mid"><img src="../images/icons/remove_from_quick_access-light.png" width="24" alt="light"> <img src="../images/icons/remove_from_quick_access-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.remove_from_recent</code></td><td>Remove from Recent</td><td></td><td></td><td class="mid"><img src="../images/icons/remove_from_recent-light.png" width="24" alt="light"> <img src="../images/icons/remove_from_recent-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.remove_from_list</code></td><td>Remove from list</td><td></td><td></td><td class="mid"></td></tr>
+</tbody></table></div>
+<h3 id="the-empty-space-of-a-folder-and-the-desktop">The empty space of a folder and the desktop <a class="here" href="#the-empty-space-of-a-folder-and-the-desktop" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.view</code></td><td>View</td><td></td><td></td><td class="mid"><img src="../images/icons/view-light.png" width="24" alt="light"> <img src="../images/icons/view-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.sort_by</code></td><td>Sort by</td><td></td><td></td><td class="mid"><img src="../images/icons/sort_by-light.png" width="24" alt="light"> <img src="../images/icons/sort_by-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.group_by</code></td><td>Group by</td><td></td><td></td><td class="mid"><img src="../images/icons/group_by-light.png" width="24" alt="light"> <img src="../images/icons/group_by-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.arrange_by</code></td><td>Arrange by</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.refresh</code></td><td>Refresh</td><td></td><td><code>28931</code></td><td class="mid"><img src="../images/icons/refresh-light.png" width="24" alt="light"> <img src="../images/icons/refresh-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.customize_this_folder</code></td><td>Customize this folder...</td><td></td><td><code>28722</code></td><td class="mid"><img src="../images/icons/customize_this_folder-light.png" width="24" alt="light"> <img src="../images/icons/customize_this_folder-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.new</code></td><td>New</td><td></td><td></td><td class="mid"><img src="../images/icons/new-light.png" width="24" alt="light"> <img src="../images/icons/new-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.new_folder</code></td><td>New Folder</td><td><code>NewFolder</code></td><td></td><td class="mid"><img src="../images/icons/new_folder-light.png" width="24" alt="light"> <img src="../images/icons/new_folder-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.new_item</code></td><td>New item</td><td></td><td></td><td class="mid"><img src="../images/icons/new_item-light.png" width="24" alt="light"> <img src="../images/icons/new_item-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.undo</code></td><td>Undo</td><td><code>undo</code></td><td><code>28699</code></td><td class="mid"><img src="../images/icons/undo-light.png" width="24" alt="light"> <img src="../images/icons/undo-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.undo_copy</code></td><td>Undo Copy</td><td></td><td></td><td class="mid"><img src="../images/icons/undo_copy-light.png" width="24" alt="light"> <img src="../images/icons/undo_copy-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.undo_move</code></td><td>Undo Move</td><td></td><td></td><td class="mid"><img src="../images/icons/undo_move-light.png" width="24" alt="light"> <img src="../images/icons/undo_move-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.undo_delete</code></td><td>Undo Delete</td><td></td><td></td><td class="mid"><img src="../images/icons/undo_delete-light.png" width="24" alt="light"> <img src="../images/icons/undo_delete-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.undo_rename</code></td><td>Undo Rename</td><td></td><td></td><td class="mid"><img src="../images/icons/undo_rename-light.png" width="24" alt="light"> <img src="../images/icons/undo_rename-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.undo_new</code></td><td>Undo New</td><td></td><td></td><td class="mid"><img src="../images/icons/undo_new-light.png" width="24" alt="light"> <img src="../images/icons/undo_new-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.undo_apply_properties</code></td><td>Undo Apply Properties</td><td></td><td></td><td class="mid"><img src="../images/icons/undo_apply_properties-light.png" width="24" alt="light"> <img src="../images/icons/undo_apply_properties-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.redo</code></td><td>Redo</td><td><code>redo</code></td><td><code>28704</code></td><td class="mid"><img src="../images/icons/redo-light.png" width="24" alt="light"> <img src="../images/icons/redo-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.redo_copy</code></td><td>Redo Copy</td><td></td><td></td><td class="mid"><img src="../images/icons/redo_copy-light.png" width="24" alt="light"> <img src="../images/icons/redo_copy-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.redo_move</code></td><td>Redo Move</td><td></td><td></td><td class="mid"><img src="../images/icons/redo_move-light.png" width="24" alt="light"> <img src="../images/icons/redo_move-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.redo_delete</code></td><td>Redo Delete</td><td></td><td></td><td class="mid"><img src="../images/icons/redo_delete-light.png" width="24" alt="light"> <img src="../images/icons/redo_delete-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.redo_rename</code></td><td>Redo Rename</td><td></td><td></td><td class="mid"><img src="../images/icons/redo_rename-light.png" width="24" alt="light"> <img src="../images/icons/redo_rename-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.redo_new</code></td><td>Redo New</td><td></td><td></td><td class="mid"><img src="../images/icons/redo_new-light.png" width="24" alt="light"> <img src="../images/icons/redo_new-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.redo_apply_properties</code></td><td>Redo Apply Properties</td><td></td><td></td><td class="mid"><img src="../images/icons/redo_apply_properties-light.png" width="24" alt="light"> <img src="../images/icons/redo_apply_properties-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.select</code></td><td>Select</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.select_all</code></td><td>Select All</td><td></td><td><code>28707</code>; Windows 10: <code>28705</code> *</td><td class="mid"><img src="../images/icons/select_all-light.png" width="24" alt="light"> <img src="../images/icons/select_all-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.select_none</code></td><td>Select none</td><td></td><td></td><td class="mid"><img src="../images/icons/select_none-light.png" width="24" alt="light"> <img src="../images/icons/select_none-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.invert_selection</code></td><td>Invert Selection</td><td></td><td><code>28708</code>; Windows 10: <code>28706</code> *</td><td class="mid"><img src="../images/icons/invert_selection-light.png" width="24" alt="light"> <img src="../images/icons/invert_selection-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.display_settings</code></td><td>Display settings</td><td></td><td></td><td class="mid"><img src="../images/icons/display_settings-light.png" width="24" alt="light"> <img src="../images/icons/display_settings-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.personalize</code></td><td>Personalize</td><td></td><td></td><td class="mid"><img src="../images/icons/personalize-light.png" width="24" alt="light"> <img src="../images/icons/personalize-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.next_desktop_background</code></td><td>Next desktop background</td><td></td><td></td><td class="mid"><img src="../images/icons/next_desktop_background-light.png" width="24" alt="light"> <img src="../images/icons/next_desktop_background-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.terminal</code></td><td>Terminal</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.windows_terminal</code></td><td>Windows Terminal</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.windows_powershell</code></td><td>Windows PowerShell</td><td></td><td></td><td class="mid"><img src="../images/icons/windows_powershell-light.png" width="24" alt="light"> <img src="../images/icons/windows_powershell-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.open_powershell_window_here</code></td><td>Open PowerShell window here</td><td></td><td></td><td class="mid"><img src="../images/icons/open_powershell_window_here-light.png" width="24" alt="light"> <img src="../images/icons/open_powershell_window_here-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.open_windows_powershell</code></td><td>Open Windows PowerShell</td><td></td><td></td><td class="mid"><img src="../images/icons/open_windows_powershell-light.png" width="24" alt="light"> <img src="../images/icons/open_windows_powershell-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.open_command_window_here</code></td><td>Open command window here</td><td></td><td></td><td class="mid"><img src="../images/icons/open_command_window_here-light.png" width="24" alt="light"> <img src="../images/icons/open_command_window_here-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.open_command_prompt</code></td><td>Open command prompt</td><td></td><td></td><td class="mid"><img src="../images/icons/open_command_prompt-light.png" width="24" alt="light"> <img src="../images/icons/open_command_prompt-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.command_prompt</code></td><td>Command Prompt</td><td></td><td></td><td class="mid"><img src="../images/icons/command_prompt-light.png" width="24" alt="light"> <img src="../images/icons/command_prompt-dark.png" width="24" alt="dark"></td></tr>
+</tbody></table></div>
+<h3 id="in-view-and-in-the-groups-of-files">In View and in the groups of files <a class="here" href="#in-view-and-in-the-groups-of-files" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.extra_large_icons</code></td><td>Extra large icons</td><td></td><td><code>28749</code></td><td class="mid"><img src="../images/icons/extra_large_icons-light.png" width="24" alt="light"> <img src="../images/icons/extra_large_icons-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.large_icons</code></td><td>Large icons</td><td></td><td><code>28751</code></td><td class="mid"><img src="../images/icons/large_icons-light.png" width="24" alt="light"> <img src="../images/icons/large_icons-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.medium_icons</code></td><td>Medium icons</td><td></td><td><code>28750</code></td><td class="mid"><img src="../images/icons/medium_icons-light.png" width="24" alt="light"> <img src="../images/icons/medium_icons-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.small_icons</code></td><td>Small icons</td><td></td><td><code>28752</code></td><td class="mid"><img src="../images/icons/small_icons-light.png" width="24" alt="light"> <img src="../images/icons/small_icons-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.list</code></td><td>List</td><td></td><td><code>28753</code></td><td class="mid"><img src="../images/icons/list-light.png" width="24" alt="light"> <img src="../images/icons/list-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.details</code></td><td>Details</td><td></td><td><code>28747</code></td><td class="mid"><img src="../images/icons/details-light.png" width="24" alt="light"> <img src="../images/icons/details-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.tiles</code></td><td>Tiles</td><td></td><td><code>28748</code></td><td class="mid"><img src="../images/icons/tiles-light.png" width="24" alt="light"> <img src="../images/icons/tiles-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.content</code></td><td>Content</td><td></td><td><code>28754</code></td><td class="mid"><img src="../images/icons/content-light.png" width="24" alt="light"> <img src="../images/icons/content-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.auto_arrange_icons</code></td><td>Auto arrange icons</td><td></td><td><code>28785</code></td><td class="mid"><img src="../images/icons/auto_arrange_icons-light.png" width="24" alt="light"> <img src="../images/icons/auto_arrange_icons-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.align_icons_to_grid</code></td><td>Align icons to grid</td><td></td><td><code>28788</code></td><td class="mid"><img src="../images/icons/align_icons_to_grid-light.png" width="24" alt="light"> <img src="../images/icons/align_icons_to_grid-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.show_desktop_icons</code></td><td>Show desktop icons</td><td></td><td><code>29698</code></td><td class="mid"><img src="../images/icons/show_desktop_icons-light.png" width="24" alt="light"> <img src="../images/icons/show_desktop_icons-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.expand_group</code></td><td>Expand Group</td><td></td><td></td><td class="mid"><img src="../images/icons/expand_group-light.png" width="24" alt="light"> <img src="../images/icons/expand_group-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.collapse_group</code></td><td>Collapse Group</td><td></td><td></td><td class="mid"><img src="../images/icons/collapse_group-light.png" width="24" alt="light"> <img src="../images/icons/collapse_group-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.expand_all_groups</code></td><td>Expand all groups</td><td></td><td><code>28755</code></td><td class="mid"><img src="../images/icons/expand_all_groups-light.png" width="24" alt="light"> <img src="../images/icons/expand_all_groups-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.collapse_all_groups</code></td><td>Collapse all groups</td><td></td><td><code>28756</code></td><td class="mid"><img src="../images/icons/collapse_all_groups-light.png" width="24" alt="light"> <img src="../images/icons/collapse_all_groups-dark.png" width="24" alt="dark"></td></tr>
+</tbody></table></div>
+<h3 id="drives-the-network-the-recycle-bin">Drives, the network, the Recycle Bin <a class="here" href="#drives-the-network-the-recycle-bin" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.format</code></td><td>Format...</td><td><code>format</code></td><td></td><td class="mid"><img src="../images/icons/format-light.png" width="24" alt="light"> <img src="../images/icons/format-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.eject</code></td><td>Eject</td><td><code>eject</code></td><td></td><td class="mid"><img src="../images/icons/eject-light.png" width="24" alt="light"> <img src="../images/icons/eject-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.mount</code></td><td>Mount</td><td><code>mount</code></td><td></td><td class="mid"><img src="../images/icons/mount-light.png" width="24" alt="light"> <img src="../images/icons/mount-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.erase_this_disc</code></td><td>Erase this disc</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.cleanup</code></td><td>Cleanup</td><td></td><td></td><td class="mid"><img src="../images/icons/cleanup-light.png" width="24" alt="light"> <img src="../images/icons/cleanup-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.autoplay</code></td><td>AutoPlay</td><td></td><td></td><td class="mid"><img src="../images/icons/autoplay-light.png" width="24" alt="light"> <img src="../images/icons/autoplay-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.open_autoplay</code></td><td>Open AutoPlay...</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.open_as_portable</code></td><td>Open as Portable Device</td><td></td><td></td><td class="mid"><img src="../images/icons/open_as_portable-light.png" width="24" alt="light"> <img src="../images/icons/open_as_portable-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.import_pictures_and_videos</code></td><td>Import pictures and videos</td><td></td><td></td><td class="mid"><img src="../images/icons/import_pictures_and_videos-light.png" width="24" alt="light"> <img src="../images/icons/import_pictures_and_videos-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.turn_on_bitlocker</code></td><td>Turn on BitLocker</td><td></td><td></td><td class="mid"><img src="../images/icons/turn_on_bitlocker-light.png" width="24" alt="light"> <img src="../images/icons/turn_on_bitlocker-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.turn_off_bitlocker</code></td><td>Turn off BitLocker</td><td></td><td></td><td class="mid"><img src="../images/icons/turn_off_bitlocker-light.png" width="24" alt="light"> <img src="../images/icons/turn_off_bitlocker-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.manage</code></td><td>Manage</td><td></td><td></td><td class="mid"><img src="../images/icons/manage-light.png" width="24" alt="light"> <img src="../images/icons/manage-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.map_network_drive</code></td><td>Map network drive...</td><td></td><td></td><td class="mid"><img src="../images/icons/map_network_drive-light.png" width="24" alt="light"> <img src="../images/icons/map_network_drive-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.map_as_drive</code></td><td>Map as drive</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.disconnect_network_drive</code></td><td>Disconnect network drive...</td><td></td><td></td><td class="mid"><img src="../images/icons/disconnect_network_drive-light.png" width="24" alt="light"> <img src="../images/icons/disconnect_network_drive-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.disconnect</code></td><td>Disconnect</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.add_a_network_location</code></td><td>Add a network location</td><td></td><td></td><td class="mid"><img src="../images/icons/add_a_network_location-light.png" width="24" alt="light"> <img src="../images/icons/add_a_network_location-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.empty_recycle_bin</code></td><td>Empty Recycle Bin</td><td><code>empty</code></td><td></td><td class="mid"><img src="../images/icons/empty_recycle_bin-light.png" width="24" alt="light"> <img src="../images/icons/empty_recycle_bin-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.restore</code></td><td>Restore</td><td><code>undelete</code></td><td></td><td class="mid"><img src="../images/icons/restore-light.png" width="24" alt="light"> <img src="../images/icons/restore-dark.png" width="24" alt="dark"></td></tr>
+</tbody></table></div>
+<h3 id="the-tree-on-the-left">The tree on the left <a class="here" href="#the-tree-on-the-left" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.expand</code></td><td>Expand</td><td></td><td></td><td class="mid"><img src="../images/icons/expand-light.png" width="24" alt="light"> <img src="../images/icons/expand-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.collapse</code></td><td>Collapse</td><td></td><td></td><td class="mid"><img src="../images/icons/collapse-light.png" width="24" alt="light"> <img src="../images/icons/collapse-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.show_this_pc</code></td><td>Show This PC</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.show_network</code></td><td>Show Network</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.show_libraries</code></td><td>Show libraries</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.show_all_folders</code></td><td>Show all folders</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.expand_to_current_folder</code></td><td>Expand to current folder</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.restore_default_libraries</code></td><td>Restore default libraries</td><td></td><td></td><td class="mid"></td></tr>
+</tbody></table></div>
+<h3 id="dropping-files-with-the-right-button">Dropping files with the right button <a class="here" href="#dropping-files-with-the-right-button" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.copy_here</code></td><td>Copy here</td><td></td><td></td><td class="mid"><img src="../images/icons/copy_here-light.png" width="24" alt="light"> <img src="../images/icons/copy_here-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.move_here</code></td><td>Move here</td><td></td><td></td><td class="mid"><img src="../images/icons/move_here-light.png" width="24" alt="light"> <img src="../images/icons/move_here-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.create_shortcuts_here</code></td><td>Create shortcuts here</td><td></td><td></td><td class="mid"><img src="../images/icons/create_shortcuts_here-light.png" width="24" alt="light"> <img src="../images/icons/create_shortcuts_here-dark.png" width="24" alt="dark"></td></tr>
+</tbody></table></div>
+<h3 id="the-title-bar-of-a-window">The title bar of a window <a class="here" href="#the-title-bar-of-a-window" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.move</code></td><td>Move</td><td></td><td></td><td class="mid"><img src="../images/icons/move-light.png" width="24" alt="light"> <img src="../images/icons/move-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.size</code></td><td>Size</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.minimize</code></td><td>Minimize</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.maximize</code></td><td>Maximize</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.close</code></td><td>Close</td><td></td><td></td><td class="mid"><img src="../images/icons/close-light.png" width="24" alt="light"> <img src="../images/icons/close-dark.png" width="24" alt="dark"></td></tr>
+</tbody></table></div>
+<h3 id="a-box-of-text">A box of text <a class="here" href="#a-box-of-text" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.insert_unicode_control_character</code></td><td>Insert Unicode control character</td><td></td><td></td><td class="mid"><img src="../images/icons/insert_unicode_control_character-light.png" width="24" alt="light"> <img src="../images/icons/insert_unicode_control_character-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.reconversion</code></td><td>Reconversion</td><td></td><td></td><td class="mid"><img src="../images/icons/reconversion-light.png" width="24" alt="light"> <img src="../images/icons/reconversion-dark.png" width="24" alt="dark"> ready</td></tr>
+</tbody></table></div>
+<h3 id="the-taskbar">The taskbar <a class="here" href="#the-taskbar" aria-label="Link to this part">#</a></h3>
+<p>The titles are those of Windows 10. The menu of Windows 11's taskbar is made in another way, and ReShell does not see its rows: there these names are good for their texts.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.task_manager</code></td><td>Task Manager</td><td></td><td><code>420</code></td><td class="mid"><img src="../images/icons/task_manager-light.png" width="24" alt="light"> <img src="../images/icons/task_manager-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.taskbar_settings</code></td><td>Taskbar settings</td><td></td><td><code>413</code></td><td class="mid"><img src="../images/icons/taskbar_settings-light.png" width="24" alt="light"> <img src="../images/icons/taskbar_settings-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.show_the_desktop</code></td><td>Show the desktop</td><td></td><td><code>407</code></td><td class="mid"><img src="../images/icons/show_the_desktop-light.png" width="24" alt="light"> <img src="../images/icons/show_the_desktop-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.show_open_windows</code></td><td>Show open windows</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.cascade_windows</code></td><td>Cascade windows</td><td></td><td><code>403</code></td><td class="mid"></td></tr>
+<tr><td><code>id.show_windows_stacked</code></td><td>Show windows stacked</td><td></td><td><code>405</code></td><td class="mid"></td></tr>
+<tr><td><code>id.show_windows_side_by_side</code></td><td>Show windows side by side</td><td></td><td><code>404</code></td><td class="mid"></td></tr>
+<tr><td><code>id.minimize_all_windows</code></td><td>Minimize all windows</td><td></td><td>Windows 10: <code>65492</code> *</td><td class="mid"></td></tr>
+<tr><td><code>id.restore_all_windows</code></td><td>Restore all windows</td><td></td><td>Windows 10: <code>65493</code> *</td><td class="mid"></td></tr>
+<tr><td><code>id.close_all_windows</code></td><td>Close all windows</td><td></td><td>Windows 10: <code>65491</code> *</td><td class="mid"></td></tr>
+<tr><td><code>id.lock_the_taskbar</code></td><td>Lock the taskbar</td><td></td><td>Windows 10: <code>424</code></td><td class="mid"></td></tr>
+<tr><td><code>id.lock_all_taskbars</code></td><td>Lock all taskbars</td><td></td><td>Windows 10: <code>425</code></td><td class="mid"></td></tr>
+<tr><td><code>id.adjust_date_time</code></td><td>Adjust date/time</td><td></td><td><code>408</code></td><td class="mid"><img src="../images/icons/adjust_date_time-light.png" width="24" alt="light"> <img src="../images/icons/adjust_date_time-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.customize_notification_icons</code></td><td>Customize notification icons</td><td></td><td><code>421</code></td><td class="mid"><img src="../images/icons/customize_notification_icons-light.png" width="24" alt="light"> <img src="../images/icons/customize_notification_icons-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.cortana</code></td><td>Cortana</td><td></td><td></td><td class="mid"><img src="../images/icons/cortana-light.png" width="24" alt="light"> <img src="../images/icons/cortana-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.show_cortana_button</code></td><td>Show Cortana button</td><td></td><td></td><td class="mid"><img src="../images/icons/show_cortana_button-light.png" width="24" alt="light"> <img src="../images/icons/show_cortana_button-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.news_and_interests</code></td><td>News and interests</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.show_task_view_button</code></td><td>Show Task View button</td><td></td><td>Windows 10: <code>430</code> *</td><td class="mid"><img src="../images/icons/show_task_view_button-light.png" width="24" alt="light"> <img src="../images/icons/show_task_view_button-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.show_people_on_the_taskbar</code></td><td>Show People on the taskbar</td><td></td><td>Windows 10: <code>435</code> *</td><td class="mid"><img src="../images/icons/show_people_on_the_taskbar-light.png" width="24" alt="light"> <img src="../images/icons/show_people_on_the_taskbar-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.show_pen_button</code></td><td>Show Pen button</td><td></td><td>Windows 10: <code>437</code> *</td><td class="mid"></td></tr>
+<tr><td><code>id.show_touch_keyboard_button</code></td><td>Show touch keyboard button</td><td></td><td><code>436</code></td><td class="mid"><img src="../images/icons/show_touch_keyboard_button-light.png" width="24" alt="light"> <img src="../images/icons/show_touch_keyboard_button-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.show_touchpad_button</code></td><td>Show touchpad button</td><td></td><td><code>438</code></td><td class="mid"><img src="../images/icons/show_touchpad_button-light.png" width="24" alt="light"> <img src="../images/icons/show_touchpad_button-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.exit_explorer</code></td><td>Exit Explorer</td><td></td><td><code>518</code></td><td class="mid"><img src="../images/icons/exit_explorer-light.png" width="24" alt="light"> <img src="../images/icons/exit_explorer-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.taskbar</code></td><td>Taskbar</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.windows</code></td><td>Windows</td><td></td><td></td><td class="mid"></td></tr>
+</tbody></table></div>
+<h3 id="other-texts-of-windows">Other texts of Windows <a class="here" href="#other-texts-of-windows" aria-label="Link to this part">#</a></h3>
+<p>Names of places and words. They are mostly useful as texts in your language, <code>title.settings</code>.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>In the menu</th><th>Verb</th><th>Number</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>id.account</code></td><td>Account</td><td></td><td></td><td class="mid"><img src="../images/icons/account-light.png" width="24" alt="light"> <img src="../images/icons/account-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.all_control_panel_items</code></td><td>All Control Panel Items</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.control_panel</code></td><td>Control Panel</td><td></td><td></td><td class="mid"><img src="../images/icons/control_panel-light.png" width="24" alt="light"> <img src="../images/icons/control_panel-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.desktop</code></td><td>Desktop</td><td></td><td></td><td class="mid"><img src="../images/icons/desktop-light.png" width="24" alt="light"> <img src="../images/icons/desktop-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.device_manager</code></td><td>Device Manager</td><td></td><td></td><td class="mid"><img src="../images/icons/device_manager-light.png" width="24" alt="light"> <img src="../images/icons/device_manager-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.file_explorer</code></td><td>File Explorer</td><td></td><td></td><td class="mid"><img src="../images/icons/file_explorer-light.png" width="24" alt="light"> <img src="../images/icons/file_explorer-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.file_explorer_options</code></td><td>File Explorer Options</td><td></td><td></td><td class="mid"><img src="../images/icons/file_explorer_options-light.png" width="24" alt="light"> <img src="../images/icons/file_explorer_options-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.folder_options</code></td><td>Folder Options</td><td></td><td></td><td class="mid"><img src="../images/icons/folder_options-light.png" width="24" alt="light"> <img src="../images/icons/folder_options-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.go_to</code></td><td>Go To</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.more_options</code></td><td>More options</td><td></td><td></td><td class="mid"><img src="../images/icons/more_options-light.png" width="24" alt="light"> <img src="../images/icons/more_options-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.open_new_tab</code></td><td>Open new tab</td><td></td><td></td><td class="mid"><img src="../images/icons/open_new_tab-light.png" width="24" alt="light"> <img src="../images/icons/open_new_tab-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.open_new_window</code></td><td>Open new window</td><td></td><td></td><td class="mid"><img src="../images/icons/open_new_window-light.png" width="24" alt="light"> <img src="../images/icons/open_new_window-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.options</code></td><td>Options</td><td></td><td></td><td class="mid"><img src="../images/icons/options-light.png" width="24" alt="light"> <img src="../images/icons/options-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.power_options</code></td><td>Power Options</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.remove</code></td><td>Remove</td><td></td><td></td><td class="mid"><img src="../images/icons/remove-light.png" width="24" alt="light"> <img src="../images/icons/remove-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.run</code></td><td>Run</td><td></td><td></td><td class="mid"></td></tr>
+<tr><td><code>id.search</code></td><td>Search</td><td></td><td></td><td class="mid"><img src="../images/icons/search-light.png" width="24" alt="light"> <img src="../images/icons/search-dark.png" width="24" alt="dark"> ready</td></tr>
+<tr><td><code>id.settings</code></td><td>Settings</td><td></td><td></td><td class="mid"><img src="../images/icons/settings-light.png" width="24" alt="light"> <img src="../images/icons/settings-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>id.store</code></td><td>Store</td><td></td><td></td><td class="mid"><img src="../images/icons/store-light.png" width="24" alt="light"> <img src="../images/icons/store-dark.png" width="24" alt="dark"> ready</td></tr>
+</tbody></table></div>
+<p>These names are accepted, but Windows 11 has no text for them, so they find no row: <code>id.cancel</code>, <code>id.default</code>, <code>id.make_available_offline</code>, <code>id.make_available_online</code>, <code>id.pin_to_start_menu</code>, <code>id.set_as_desktop_wallpaper</code>, <code>id.shield</code>, <code>id.show_file_extensions</code>, <code>id.show_hidden_files</code>, <code>id.this_pc</code>, <code>id.unpin_from_start_menu</code>. Some of them still have a picture in <code>images.nss</code>:</p>
+<div class="wide"><table><thead><tr><th>Name</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>icon.cancel</code></td><td class="mid"><img src="../images/icons/cancel-light.png" width="24" alt="light"> <img src="../images/icons/cancel-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.make_available_offline</code></td><td class="mid"><img src="../images/icons/make_available_offline-light.png" width="24" alt="light"> <img src="../images/icons/make_available_offline-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.make_available_online</code></td><td class="mid"><img src="../images/icons/make_available_online-light.png" width="24" alt="light"> <img src="../images/icons/make_available_online-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.pin_to_start_menu</code></td><td class="mid"><img src="../images/icons/pin_to_start_menu-light.png" width="24" alt="light"> <img src="../images/icons/pin_to_start_menu-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.set_as_desktop_wallpaper</code></td><td class="mid"><img src="../images/icons/set_as_desktop_wallpaper-light.png" width="24" alt="light"> <img src="../images/icons/set_as_desktop_wallpaper-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.show_file_extensions</code></td><td class="mid"><img src="../images/icons/show_file_extensions-light.png" width="24" alt="light"> <img src="../images/icons/show_file_extensions-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.show_hidden_files</code></td><td class="mid"><img src="../images/icons/show_hidden_files-light.png" width="24" alt="light"> <img src="../images/icons/show_hidden_files-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.this_pc</code></td><td class="mid"><img src="../images/icons/this_pc-light.png" width="24" alt="light"> <img src="../images/icons/this_pc-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.unpin_from_start_menu</code></td><td class="mid"><img src="../images/icons/unpin_from_start_menu-light.png" width="24" alt="light"> <img src="../images/icons/unpin_from_start_menu-dark.png" width="24" alt="dark"></td></tr>
+</tbody></table></div>
+<p>These names are only pictures: they are in <code>images.nss</code>, and Windows has no row for them. Use them with <code>icon.</code>, not with <code>id.</code>:</p>
+<div class="wide"><table><thead><tr><th>Name</th><th class="mid">Picture</th></tr></thead><tbody>
+<tr><td><code>icon.code</code></td><td class="mid"><img src="../images/icons/code-light.png" width="24" alt="light"> <img src="../images/icons/code-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.collapse_all</code></td><td class="mid"><img src="../images/icons/collapse_all-light.png" width="24" alt="light"> <img src="../images/icons/collapse_all-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.command_prompt_admin</code></td><td class="mid"><img src="../images/icons/command_prompt_admin-light.png" width="24" alt="light"> <img src="../images/icons/command_prompt_admin-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.disk_management</code></td><td class="mid"><img src="../images/icons/disk_management-light.png" width="24" alt="light"> <img src="../images/icons/disk_management-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.expand_all</code></td><td class="mid"><img src="../images/icons/expand_all-light.png" width="24" alt="light"> <img src="../images/icons/expand_all-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.filter</code></td><td class="mid"><img src="../images/icons/filter-light.png" width="24" alt="light"> <img src="../images/icons/filter-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.new_file</code></td><td class="mid"><img src="../images/icons/new_file-light.png" width="24" alt="light"> <img src="../images/icons/new_file-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.nvidia</code></td><td class="mid"><img src="../images/icons/nvidia-light.png" width="24" alt="light"> <img src="../images/icons/nvidia-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.open_folder</code></td><td class="mid"><img src="../images/icons/open_folder-light.png" width="24" alt="light"> <img src="../images/icons/open_folder-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.open_spot_light</code></td><td class="mid"><img src="../images/icons/open_spot_light-light.png" width="24" alt="light"> <img src="../images/icons/open_spot_light-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.pc</code></td><td class="mid"><img src="../images/icons/pc-light.png" width="24" alt="light"> <img src="../images/icons/pc-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.reddit</code></td><td class="mid"><img src="../images/icons/reddit-light.png" width="24" alt="light"> <img src="../images/icons/reddit-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.show_desktop</code></td><td class="mid"><img src="../images/icons/show_desktop-light.png" width="24" alt="light"> <img src="../images/icons/show_desktop-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.view2</code></td><td class="mid"><img src="../images/icons/view2-light.png" width="24" alt="light"> <img src="../images/icons/view2-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.window</code></td><td class="mid"><img src="../images/icons/window-light.png" width="24" alt="light"> <img src="../images/icons/window-dark.png" width="24" alt="dark"></td></tr>
+<tr><td><code>icon.windows_powershell_admin</code></td><td class="mid"><img src="../images/icons/windows_powershell_admin-light.png" width="24" alt="light"> <img src="../images/icons/windows_powershell_admin-dark.png" width="24" alt="dark"></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell).</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>id.copy</code>, <code>title.copy</code>, <code>id.copy.title</code>, <code>.name</code>, <code>.icon</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td>A row is known by its verb, then by its title, also by the other texts Windows has for it</td><td class="mid"><strong>&gt;</strong></td><td>Only by one title; in some versions of Windows it is another text, and the row is not found</td></tr>
+<tr><td><code>id.pin</code>, <code>id.unpin</code>: every row of the group</td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>id.undo</code> finds <em>Undo Copy</em>, <em>Undo Delete</em> …; <code>id.undo_copy</code> only one kind</td><td class="mid"><strong>🆕</strong></td><td>Only a row that is just <em>Undo</em></td></tr>
+<tr><td><code>title.copy('…')</code>: your text when Windows has none</td><td class="mid"><strong>🆕</strong></td><td>Empty</td></tr>
+<tr><td><code>cmd=id.copy.command</code></td><td class="mid"><strong>🆕</strong></td><td>Does not exist</td></tr>
+<tr><td><code>verb='edit'</code>, <code>wnd.command(number, 'Shell_TrayWnd')</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../windows-names/windows-names.html"><small>Previous</small>Windows names</a><a class="next" href="../windows-names/properties.html"><small>Next</small>File properties</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

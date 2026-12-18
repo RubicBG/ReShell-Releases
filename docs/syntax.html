@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Syntax — ReShell</title>
+<link rel="icon" href="site/reshell.ico">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="index.html"><img src="site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="index.html">Overview</a></li>
+<li><a href="before-you-install.html">Before you install</a></li>
+<li><a href="get-started.html">Get started</a></li>
+<li><a href="tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="tutorial/commands.html">Your own commands</a></li><li><a href="tutorial/console.html">Console commands</a></li><li><a href="tutorial/program-commands.html">Commands of a program</a></li><li><a href="tutorial/faster.html">A faster menu</a></li><li><a href="tutorial/whole-menu.html">A whole menu</a></li><li><a href="tutorial/base.html">A menu with base()</a></li><li><a href="tutorial/tree.html">A folder tree</a></li><li><a href="tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="syntax.html" aria-current="page">Syntax</a></li>
+<li><details><summary><a href="menu/menu.html">Menu</a></summary><ul><li><a href="menu/when.html">When a row shows</a></li><li><a href="menu/look.html">How a row looks</a></li><li><a href="menu/place.html">Where a row stands</a></li><li><a href="menu/click.html">What a click does</a></li><li><a href="menu/windows.html">Windows' own rows</a></li><li><a href="menu/own.html">A menu of its own</a></li><li><a href="menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="settings.html">Settings</a></li>
+<li><details><summary><a href="theme/theme.html">Themes</a></summary><ul><li><a href="theme/background.html">Background</a></li><li><a href="theme/rows.html">Rows</a></li><li><a href="theme/frame.html">Frame and size</a></li><li><a href="theme/images.html">Pictures</a></li><li><a href="theme/banner.html">Banner</a></li><li><a href="theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="functions/functions.html">Functions</a></summary><ul><li><a href="functions/general.html">General</a></li><li><a href="functions/app.html">app</a></li><li><a href="functions/clipboard.html">clipboard</a></li><li><a href="functions/color.html">color</a></li><li><a href="functions/command.html">command</a></li><li><a href="functions/image.html">image</a></li><li><a href="functions/input.html">input</a></li><li><a href="functions/io.html">io</a></li><li><a href="functions/key.html">key</a></li><li><a href="functions/msg.html">msg</a></li><li><a href="functions/package.html">package</a></li><li><a href="functions/path.html">path</a></li><li><a href="functions/process.html">process</a></li><li><a href="functions/reg.html">reg</a></li><li><a href="functions/run.html">run</a></li><li><a href="functions/sel.html">sel</a></li><li><a href="functions/str.html">str</a></li><li><a href="functions/sys.html">sys</a></li><li><a href="functions/this.html">this</a></li><li><a href="functions/toast.html">toast</a></li><li><a href="functions/user.html">user</a></li><li><a href="functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="keywords.html">All keywords</a></li>
+<li><a href="enumerations.html">Enumerations</a></li>
+<li><a href="glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="windows-names/system-items.html">System items</a></li><li><a href="windows-names/properties.html">File properties</a></li><li><a href="windows-names/known-folders.html">Known folders</a></li><li><a href="windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="reshell-console.html">reshell-console.exe</a></li>
+<li><a href="log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="comparison.html">Comparison</a></li>
+<li><a href="journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="syntax">Syntax</h1>
+<p>How a <code>.nss</code> file is written: elements and their properties, comments, text, numbers, colors, lists, variables,
+operators, <code>if</code> and loops, and <code>import</code>. What each element and property does is in <a href="menu/menu.html">Menu</a>; every
+built-in function is in <a href="functions/functions.html">Functions</a>.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Section</th><th>What it is</th></tr></thead><tbody>
+<tr><td><a href="#elements-and-properties">Elements and properties</a></td><td><code>item(title='…' cmd='…')</code>, <code>{ }</code>, flags</td></tr>
+<tr><td><a href="#comments">Comments</a></td><td><code>//</code> and <code>/* */</code></td></tr>
+<tr><td><a href="#text">Text</a></td><td><code>'…'</code>, <code>`…`</code>, <code>&quot;…&quot;</code>; <code>@</code> inside a text; <code>%VARIABLE%</code></td></tr>
+<tr><td><a href="#numbers-yes-and-no">Numbers, yes and no</a></td><td><code>10</code>, <code>3.14</code>, <code>0x2B</code>, <code>true</code>, <code>null</code></td></tr>
+<tr><td><a href="#colors">Colors</a></td><td><code>#f00</code>, <code>#ff000080</code>, <code>color.red</code></td></tr>
+<tr><td><a href="#lists">Lists</a></td><td><code>[1, 2, 'x']</code>, <code>[…][0]</code></td></tr>
+<tr><td><a href="#variables">Variables</a></td><td><code>$name = …</code>, and where a name is seen</td></tr>
+<tr><td><a href="#operators">Operators</a></td><td><code>+ - * /</code>, <code>==</code>, <code>and</code>, <code>? :</code> … and what they do with text</td></tr>
+<tr><td><a href="#if-and-loops">if and loops</a></td><td><code>if</code>, <code>for</code>, <code>foreach</code>, <code>break</code>, <code>continue</code></td></tr>
+<tr><td><a href="#big-and-small-letters">Big and small letters</a></td><td><code>SEL.NAME</code> is <code>sel.name</code></td></tr>
+<tr><td><a href="#import">import</a></td><td>One script in several files</td></tr>
+<tr><td><a href="#import-lang-loc">import lang, loc</a></td><td>One menu in several languages</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="elements-and-properties">Elements and properties <a class="here" href="#elements-and-properties" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A script is a list of elements — <code>item</code>, <code>menu</code>, <code>sep</code>, <code>modify</code> … Each one is a word and its properties in
+brackets; a <code>menu</code> has its rows in <code>{ }</code> after them.</p>
+<p><strong>Technical</strong></p>
+<pre><code>item(title='Notepad' cmd='notepad.exe')         properties with a space between them
+item(title='Notepad', cmd='notepad.exe')        or a comma
+item(title:'Notepad')                           : is the same as =
+item(title='Notepad' sep)                       a property without a value is true: sep is sep=true
+menu(title='Tools') { item(…) item(…) }         the rows of a submenu</code></pre>
+<ul>
+<li>An element may go over several lines; spaces and line ends between properties do not matter.</li>
+<li>A property written twice: the second one counts.</li>
+<li>Which properties each element takes: <a href="menu/menu.html#which-property-goes-where">Menu → Which property goes where</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'One'</i>, <i class="p">tip</i>=<i class="s">'a comma between the properties'</i>)
+<i class="k">item</i>(title:<i class="s">'Two'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Three'</i>
+     <i class="p">tip</i>=<i class="s">'on two lines'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'first'</i> <i class="p">title</i>=<i class="s">'Four'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>One</em>, <em>Two</em>, <em>Three</em> and <em>Four</em>, each with its tip where it has one.</p>
+<hr>
+<h2 id="comments">Comments <a class="here" href="#comments" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A comment is text for people; ReShell does not read it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>// to the end of the line
+/* from here
+   to here */</code></pre>
+<ul>
+<li><code>/* */</code> may stand anywhere, also in the middle of a line or inside a text: <code>'a /* x */ b'</code> is <code>a  b</code>.</li>
+<li><code>//</code> inside a text is part of the text: <code>'https://example.com'</code> stays whole.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="c">// my tools</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i> <i class="c">/* the editor */</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Site: https://example.com'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Notepad</em> and *Site: <a href="https://example.com*">https://example.com*</a>.</p>
+<hr>
+<h2 id="text">Text <a class="here" href="#text" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A text is written in quotes. There are three kinds of quotes; the difference is what <code>@</code> and <code>\</code> mean inside.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Quotes</th><th><code>@…</code> inside</th><th><code>\</code> inside</th></tr></thead><tbody>
+<tr><td><code>'…'</code></td><td>Its value is put in: <code>'Name: @sel.name'</code></td><td>An ordinary sign: <code>'C:\Windows'</code></td></tr>
+<tr><td><code>`…`</code></td><td>The same as <code>'…'</code></td><td>The same as <code>'…'</code>. For a text with <code>'</code> in it: <code>`it's @sel.name`</code></td></tr>
+<tr><td><code>&quot;…&quot;</code></td><td>An ordinary sign</td><td>Starts a special sign: <code>&quot;\u0041&quot;</code> is <code>A</code></td></tr>
+</tbody></table></div>
+<p><code>@</code> in <code>'…'</code> and <code>`…`</code>:</p>
+<pre><code>@sel.name           the value of a name: a function, a variable
+@(1 + 2)            the value of anything, in brackets
+@&quot;\t&quot;               a text in &quot;…&quot; put in: a tab, a quote …
+@@                  the sign @ itself
+%SYSTEMROOT%        a variable of Windows: C:\Windows</code></pre>
+<p>The special signs in <code>&quot;…&quot;</code>:</p>
+<pre><code>\&quot;  &quot;      \'  '      \\  \      \a  '      \q  &quot;
+\t  tab    \n  new line          \0  \r  \v  \f  \b
+\uE16E     a sign by its number (4 digits) — the pictures of icon fonts
+\x41       the same with 1 to 4 digits;   \U0001F600   with 8 digits</code></pre>
+<ul>
+<li>A text may go over several lines.</li>
+<li><code>@[</code> is not a value: it stays text, as in regular expressions.</li>
+<li>In <code>title=</code> a tab starts the keys of the row: <code>'Copy@&quot;\t&quot;Ctrl+C'</code> shows <em>Ctrl+C</em> on the right
+(<a href="menu/look.html#keys">keys</a>).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Name: @sel.name, 1 + 2 = @(1 + 2), mail@@home'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">`It's @sel.name`</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">&quot;A quote: \&quot; and a letter: \u0041&quot;</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Windows is in %SYSTEMROOT%'</i>)</code></pre>
+<p><strong>You should see:</strong> on <code>a.txt</code>: <em>Name: a.txt, 1 + 2 = 3, mail@home</em> · <em>It's a.txt</em> ·
+<em>A quote: &quot; and a letter: A</em> · <em>Windows is in C:\Windows</em>.</p>
+<hr>
+<h2 id="numbers-yes-and-no">Numbers, yes and no <a class="here" href="#numbers-yes-and-no" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Numbers are written as usual. <em>Yes</em> and <em>no</em> are the numbers 1 and 0.</p>
+<p><strong>Technical</strong></p>
+<pre><code>10   -4   3.14   .5          numbers
+0x2B                         hexadecimal: 43
+true  yes                    1
+false no                     0
+null                         nothing: an empty text</code></pre>
+<ul>
+<li>A whole number is shown without a fraction; another with up to 6 digits: <code>1/3</code> is <code>0.333333</code>, <code>7/2</code> is <code>3.5</code>.</li>
+<li>Division by 0 gives <code>inf</code>; <code>%</code> by 0 is an error: the row is left out, and <code>reshell.log</code> says why.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">''</i> + <i class="n">0x2B</i> + <i class="s">' '</i> + <i class="n">1</i>/<i class="n">3</i> + <i class="s">' '</i> + <i class="n">7</i>/<i class="n">2</i> + <i class="s">' '</i> + <i class="n">10</i> % <i class="n">3</i> + <i class="s">' '</i> + <i class="k">true</i> + no)</code></pre>
+<p><strong>You should see:</strong> <em>43 0.333333 3.5 1 10</em>.</p>
+<hr>
+<h2 id="colors">Colors <a class="here" href="#colors" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A color is <code>#</code> and its hex digits, or a name.</p>
+<p><strong>Technical</strong></p>
+<pre><code>#f00         #RGB            #ff0000      #RRGGBB
+#f008        #RGBA           #ff000080    #RRGGBBAA: the last two are how opaque it is
+color.red    a name: all of them in Enumerations</code></pre>
+<ul>
+<li>A color shown as text is <code>#RRGGBB</code>, or <code>#AARRGGBB</code> when it is not fully opaque.</li>
+<li>Colors can be compared: <code>#ff0000 == color.red</code> is 1.</li>
+<li>The names: <a href="enumerations.html#color--named-colors">Enumerations → color</a>; what can be done with a color:
+<a href="functions/color.html">color functions</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">''</i> + <i class="n">#f00</i> + <i class="s">' '</i> + <i class="n">#ff000080</i> + <i class="s">' '</i> + (<i class="n">#ff0000</i> == color.red))</code></pre>
+<p><strong>You should see:</strong> <em>#FF0000 #80FF0000 1</em>.</p>
+<hr>
+<h2 id="lists">Lists <a class="here" href="#lists" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A list holds several values in <code>[ ]</code>. <code>image=</code>, <code>keys=</code>, <code>tip=</code>, <code>find=</code> … take lists; a function can take
+one item of it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>[10, 20, 'x']               a list
+[10, 20, 'x'][2]            its item 2, counted from 0: x
+[[\uE170, #f00], [\uE16E]]  lists in a list
+str.split('a b', ' ')[0]    an item of what a function gives, without a variable: a
+len([1, 2, 3])              how many: 3</code></pre>
+<ul>
+<li><code>[n]</code> can follow a list, a variable and every function that gives a list: <code>regex.matches(…)[0]</code>, <code>path.files(…)[0]</code>.</li>
+<li>When there is no such item, the value is empty: no mistake and no line in the log.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">''</i> + [<i class="n">10</i>, <i class="n">20</i>, <i class="s">'x'</i>][<i class="n">2</i>] + <i class="s">' '</i> + len([<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>]))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'The first number: '</i> + regex.matches(<i class="s">'Order 12, page 345'</i>, <i class="s">'\d+'</i>)[<i class="n">0</i>])</code></pre>
+<p><strong>You should see:</strong> <em>x 3</em> and <em>The first number: 12</em>.</p>
+<hr>
+<h2 id="variables">Variables <a class="here" href="#variables" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A variable gives a name to a value, to write it once and use it in many places.</p>
+<p><strong>Technical</strong></p>
+<pre><code>$editor = 'notepad.exe'         made with $
+item(cmd=editor)                used without $ …
+item(cmd=$editor)               … or with it: the same</code></pre>
+<ul>
+<li>The value is worked out again every time the name is used, there where it is used: <code>$name = sel.name</code> is the
+name of the file of this menu, not of the first one.</li>
+<li>Names: letters, digits and <code>_</code>, starting with a letter.</li>
+<li>A variable made inside a <code>menu { }</code> is seen in that menu and its submenus; outside it, the one of the same name
+outside counts.</li>
+<li>The same name made twice in one place: the later one counts.</li>
+<li>A variable with the name of a built-in word (<code>$io</code>, <code>$sel</code>): alone, the name is the variable; <code>io.copy</code>,
+<code>sel.name</code> stay the built-in ones. <code>reshell.log</code> warns about it (NSS2104).</li>
+<li>A command can change a variable at a click: <code>cmd={ value = 1 }</code>. The new value stays until the script is read
+again (<a href="menu/look.html#checked">checked</a> has an example).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="v">$n</i> = <i class="n">5</i>
+<i class="v">$file</i> = sel.name
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Inside'</i>)
+{
+    <i class="v">$n</i> = <i class="n">6</i>
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'n is '</i> + n)
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'n is '</i> + <i class="v">$n</i> + <i class="s">', the file is '</i> + file)</code></pre>
+<p><strong>You should see:</strong> <em>Inside</em> with <em>n is 6</em> in it; <em>n is 5, the file is a.txt</em> on <code>a.txt</code>.</p>
+<hr>
+<h2 id="operators">Operators <a class="here" href="#operators" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Operators work out a value from others: sums, comparisons, <em>and</em> / <em>or</em>, joining texts.</p>
+<p><strong>Technical</strong></p>
+<pre><code>+  -  *  /  %                  arithmetic; + also joins texts: 'a' + 1 is a1
+==  !=  &lt;  &gt;  &lt;=  &gt;=           comparison: 1 or 0
+and  or  not   &amp;&amp;  ||  !       logic: the same in words or signs
+&amp;  |  ^  ~  &lt;&lt;  &gt;&gt;             bits: ^ is XOR (6 ^ 3 is 5), not a power
+cond ? a : b                   a if cond is true, else b
+=  +=  -=                      give a variable a value (in a command)</code></pre>
+<p>With texts:</p>
+<ul>
+<li><code>==</code> and <code>!=</code> do not look at big or small letters: <code>'A' == 'a'</code> is 1. A number and its text are equal:
+<code>'10' == 10</code> is 1.</li>
+<li><code>&lt;</code>, <code>&gt;</code> compare the <strong>lengths</strong> of two texts: <code>'abc' &lt; 'abcd'</code> is 1, <code>'b' &gt; 'a'</code> is 0. To compare in the order
+of the alphabet: <a href="functions/str.html">str functions</a>.</li>
+<li><code>+</code> joins as soon as one side is a text: <code>'' + 5 + 5</code> is <code>55</code>, <code>5 + 5</code> is <code>10</code>. Other operators on a text give
+nothing: <code>'5' * 2</code> is empty.</li>
+<li><code>&amp;</code> in a command runs both sides, one after the other: <code>cmd=clipboard.set(sel.path) &amp; msg('Copied')</code>.</li>
+</ul>
+<p>Which goes first, as in C: <code>( )</code> <code>[ ]</code> <code>.</code> → <code>! ~ -</code> → <code>* / %</code> → <code>+ -</code> → <code>&lt;&lt; &gt;&gt;</code> → <code>&lt; &gt; &lt;= &gt;=</code> → <code>== !=</code> → <code>&amp;</code>
+→ <code>^</code> → <code>|</code> → <code>and &amp;&amp;</code> → <code>or ||</code> → <code>? :</code> and <code>=</code>. <code>2 + 3 * 4</code> is 14.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">''</i> + (<i class="s">'A'</i> == <i class="s">'a'</i>) + (<i class="s">'abc'</i> &lt; <i class="s">'abcd'</i>) + <i class="s">' '</i> + (<i class="n">6</i> ^ <i class="n">3</i>) + <i class="s">' '</i> + (<i class="n">2</i> + <i class="n">3</i> * <i class="n">4</i>) + <i class="s">' '</i> + (<i class="s">''</i> + <i class="n">5</i> + <i class="n">5</i>))
+<i class="k">item</i>(<i class="p">title</i>=sel.count &gt; <i class="n">1</i> ? <i class="s">'Several'</i> : <i class="s">'One'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>11 5 14 55</em> and, on one file, <em>One</em>.</p>
+<hr>
+<h2 id="if-and-loops">if and loops <a class="here" href="#if-and-loops" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>if</code> picks a value by a condition. <code>for</code> and <code>foreach</code> do something several times — mostly in a command.</p>
+<p><strong>Technical</strong></p>
+<pre><code>if(cond, a, b)                  a if cond is true, else b
+if(cond, a)                     a, or nothing
+for(i = 0, i &lt; 3) { … }         i is 0, 1, 2: it grows by 1
+foreach(f, list, action)        the action once for every item of the list, f is that item
+break, continue                 leave the loop; go to the next turn</code></pre>
+<ul>
+<li>A loop runs at most 1000 times.</li>
+<li>More, with a loop that gives a text and <code>break</code>: <a href="functions/general.html#if">if</a>, <a href="functions/general.html#for-foreach-break-continue">for, foreach</a>.</li>
+<li><code>vis=if(key.shift(), 'normal', 'hidden')</code> is the usual way to show a row only with a key: <a href="menu/when.html#vis">vis</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="k">if</i>(sel.count &gt; <i class="n">1</i>, <i class="s">'Several files'</i>, <i class="s">'One file'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Count to 3'</i> <i class="p">cmd</i>=<i class="k">for</i>(<i class="p">i</i> = <i class="n">1</i>, i &lt;= <i class="n">3</i>) { msg(<i class="s">'Step '</i> + i) })
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Each name'</i> <i class="p">cmd</i>=foreach(n, [<i class="s">'a'</i>, <i class="s">'b'</i>], msg(<i class="s">'Name: '</i> + n)))</code></pre>
+<p><strong>You should see:</strong> <em>One file</em> on one file. <em>Count to 3</em> shows three messages, <em>Step 1</em> to <em>Step 3</em>; <em>Each name</em>
+two, <em>Name: a</em> and <em>Name: b</em>.</p>
+<hr>
+<h2 id="big-and-small-letters">Big and small letters <a class="here" href="#big-and-small-letters" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The names of ReShell do not care about big or small letters.</p>
+<p><strong>Technical</strong></p>
+<ul>
+<li><code>SEL.NAME</code>, <code>Sel.Name</code> and <code>sel.name</code> are the same; also <code>key.F1</code>, <code>color.DarkRed</code>, <code>this.CLSID</code>.</li>
+<li>The names of properties too: <code>Title=</code> is <code>title=</code>.</li>
+<li>Texts compared with <code>==</code> do not care either (see <a href="#operators">Operators</a>).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">Title</i>=<i class="s">''</i> + SEL.NAME + <i class="s">' '</i> + Str.Upper(<i class="s">'x'</i>))</code></pre>
+<p><strong>You should see:</strong> <em>a.txt X</em> on <code>a.txt</code>.</p>
+<hr>
+<h2 id="import">import <a class="here" href="#import" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A long script can be split into files: <code>import</code> puts another file in at that place.</p>
+<p><strong>Technical</strong></p>
+<pre><code>import 'tools.nss'                  the file, next to this one
+import 'imports\theme.nss'          in a folder next to this one
+menu(title='Tools') { import 'tools.nss' }      its rows inside the menu
+import lang 'lang\en.nss'           texts for loc.&lt;name&gt;: see import lang, loc
+import id 'tree'                    not a file: the element with id='tree' (Many rows from one)</code></pre>
+<ul>
+<li>A path is from the folder of the file that has the <code>import</code>; <code>/</code> or <code>\</code>, <code>.</code> and <code>..</code> work.</li>
+<li>What the file has works as if it were written there: rows, variables, <code>settings</code>, <code>theme</code>.</li>
+<li>A file that is not there, or that imports itself in a circle: <code>reshell.log</code> says so, and the rest of the script
+works.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>A file <code>tools.nss</code>, next to your script:</p>
+<pre class="nss"><code><i class="v">$editor</i> = <i class="s">'notepad.exe'</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i> <i class="p">cmd</i>=editor)</code></pre>
+<p>Your script:</p>
+<pre class="nss"><code><i class="k">import</i> <i class="s">'tools.nss'</i>
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Tools'</i>) { <i class="k">import</i> <i class="s">'tools.nss'</i> }
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Edit with '</i> + editor)</code></pre>
+<p><strong>You should see:</strong> <em>Notepad</em>, <em>Tools</em> with <em>Notepad</em> in it, and <em>Edit with notepad.exe</em>.</p>
+<hr>
+<h2 id="import-lang-loc">import lang, loc <a class="here" href="#import-lang-loc" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+One menu in several languages: the texts go into a language file, one per language, and the rows ask for them
+by name with <code>loc.</code>. Which file is read can depend on the language of Windows.</p>
+<p><strong>Technical</strong></p>
+<pre><code>import lang 'lang\en.nss'           a language file; also import loc '…'
+loc.open                            the text named open
+lang { open = 'Open folder' }       the same texts, written in the script itself; also loc { }</code></pre>
+<p>A language file has only names and texts, one per line, without <code>$</code>:</p>
+<pre><code>open = 'Open folder'
+name = 'File: @sel.name'</code></pre>
+<ul>
+<li>The texts are like any other text: <code>@sel.name</code> in them is worked out where <code>loc.name</code> is used.</li>
+<li>Several language files: a name in a later file counts; the names it does not have stay from the earlier one.
+So the English file can come first, with every name, and another language after it, with what it has.</li>
+<li>A name that no file has gives an empty text.</li>
+<li>The path of the file can be worked out: <code>import lang 'lang\@(sys.lang.name).nss'</code> reads <code>lang\bg.nss</code> on a
+Bulgarian Windows (<a href="functions/sys.html#syslang-sysloc">sys.lang</a>).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Two files in the folder <code>lang</code>, next to your script — <code>en.nss</code>:</p>
+<pre class="nss"><code><i class="p">open</i> = <i class="s">'Open folder'</i>
+<i class="p">name</i> = <i class="s">'File: @sel.name'</i></code></pre>
+<p>and <code>bg.nss</code>, with only one of the names:</p>
+<pre class="nss"><code><i class="p">open</i> = <i class="s">'Отвори папката'</i></code></pre>
+<p>Your script:</p>
+<pre class="nss"><code><i class="k">import</i> lang <i class="s">'lang\en.nss'</i>
+<i class="k">import</i> lang <i class="k">if</i>(sys.lang.name == <i class="s">'bg'</i>, <i class="s">'lang\bg.nss'</i>, <i class="s">'lang\en.nss'</i>)
+<i class="k">item</i>(<i class="p">title</i>=loc.open)
+<i class="k">item</i>(<i class="p">title</i>=loc.name)</code></pre>
+<p><strong>You should see:</strong> on <code>a.txt</code>, on an English Windows: <em>Open folder</em> and <em>File: a.txt</em>. On a Bulgarian one:
+<em>Отвори папката</em> and <em>File: a.txt</em> — the second name comes from <code>en.nss</code>.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell).
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>Elements, properties, <code>:</code> for <code>=</code>, flags without a value</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>A comma between properties</td><td class="mid"><code>🆕</code></td><td>Only a space</td></tr>
+<tr><td><code>//</code> and <code>/* */</code>; <code>/* */</code> inside a text</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>The three quotes; <code>@…</code>, <code>@(…)</code>, <code>@&quot;…&quot;</code>, <code>@@</code>, <code>%VARIABLE%</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>The special signs of <code>&quot;…&quot;</code>, <code>\a</code> is <code>'</code>, <code>\q</code> is <code>&quot;</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>\'</code> in <code>&quot;…&quot;</code></td><td class="mid"><code>🆕</code></td><td>—</td></tr>
+<tr><td>Numbers, <code>0x</code>, <code>true</code>/<code>yes</code>, colors with 3–8 digits</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>$</code> when a variable is used: may be written or left out</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>A variable with the name of a built-in word: a warning in the log</td><td class="mid"><code>🆕</code></td><td>Nothing is said</td></tr>
+<tr><td>Operators, their order; <code>==</code> without big or small letters; <code>&lt;</code> <code>&gt;</code> on the lengths</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>%</code> by 0: an error in the log, the row is left out</td><td class="mid"><strong>&gt;</strong></td><td>Nothing is said, the value is empty</td></tr>
+<tr><td><code>if</code>, <code>for</code>, <code>foreach(n, list, action)</code>, at most 1000 turns</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>import</code>; a missing file: an error in the log, the rest works</td><td class="mid"><code>=</code></td><td>The same; a missing file is only a warning</td></tr>
+<tr><td>A file that imports itself in a circle: an error in the log</td><td class="mid"><strong>&gt;</strong></td><td>Not noticed: read again and again until the memory for it ends</td></tr>
+<tr><td><code>import lang</code>, <code>loc.*</code>, <code>lang { }</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>The syntax before Shell 1.8.1 (<code>shell { static { } dynamic { } }</code>)</td><td class="mid"><code>=</code></td><td>Not read either</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="tutorial/svg.html"><small>Previous</small>Pictures (SVG)</a><a class="next" href="menu/menu.html"><small>Next</small>Menu</a></footer>
+</main>
+<script src="site/site.js"></script>
+</body>
+</html>

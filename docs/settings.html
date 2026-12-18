@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Settings — how ReShell behaves — ReShell</title>
+<link rel="icon" href="site/reshell.ico">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="index.html"><img src="site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="index.html">Overview</a></li>
+<li><a href="before-you-install.html">Before you install</a></li>
+<li><a href="get-started.html">Get started</a></li>
+<li><a href="tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="tutorial/commands.html">Your own commands</a></li><li><a href="tutorial/console.html">Console commands</a></li><li><a href="tutorial/program-commands.html">Commands of a program</a></li><li><a href="tutorial/faster.html">A faster menu</a></li><li><a href="tutorial/whole-menu.html">A whole menu</a></li><li><a href="tutorial/base.html">A menu with base()</a></li><li><a href="tutorial/tree.html">A folder tree</a></li><li><a href="tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="syntax.html">Syntax</a></li>
+<li><details><summary><a href="menu/menu.html">Menu</a></summary><ul><li><a href="menu/when.html">When a row shows</a></li><li><a href="menu/look.html">How a row looks</a></li><li><a href="menu/place.html">Where a row stands</a></li><li><a href="menu/click.html">What a click does</a></li><li><a href="menu/windows.html">Windows' own rows</a></li><li><a href="menu/own.html">A menu of its own</a></li><li><a href="menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="settings.html" aria-current="page">Settings</a></li>
+<li><details><summary><a href="theme/theme.html">Themes</a></summary><ul><li><a href="theme/background.html">Background</a></li><li><a href="theme/rows.html">Rows</a></li><li><a href="theme/frame.html">Frame and size</a></li><li><a href="theme/images.html">Pictures</a></li><li><a href="theme/banner.html">Banner</a></li><li><a href="theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="functions/functions.html">Functions</a></summary><ul><li><a href="functions/general.html">General</a></li><li><a href="functions/app.html">app</a></li><li><a href="functions/clipboard.html">clipboard</a></li><li><a href="functions/color.html">color</a></li><li><a href="functions/command.html">command</a></li><li><a href="functions/image.html">image</a></li><li><a href="functions/input.html">input</a></li><li><a href="functions/io.html">io</a></li><li><a href="functions/key.html">key</a></li><li><a href="functions/msg.html">msg</a></li><li><a href="functions/package.html">package</a></li><li><a href="functions/path.html">path</a></li><li><a href="functions/process.html">process</a></li><li><a href="functions/reg.html">reg</a></li><li><a href="functions/run.html">run</a></li><li><a href="functions/sel.html">sel</a></li><li><a href="functions/str.html">str</a></li><li><a href="functions/sys.html">sys</a></li><li><a href="functions/this.html">this</a></li><li><a href="functions/toast.html">toast</a></li><li><a href="functions/user.html">user</a></li><li><a href="functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="keywords.html">All keywords</a></li>
+<li><a href="enumerations.html">Enumerations</a></li>
+<li><a href="glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="windows-names/system-items.html">System items</a></li><li><a href="windows-names/properties.html">File properties</a></li><li><a href="windows-names/known-folders.html">Known folders</a></li><li><a href="windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="reshell-console.html">reshell-console.exe</a></li>
+<li><a href="log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="comparison.html">Comparison</a></li>
+<li><a href="journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="settings--how-reshell-behaves">Settings — how ReShell behaves</h1>
+<p><code>settings</code> say how ReShell works: where its menu is shown, how Windows' own rows are changed, how long it waits, what
+goes in its log. How the menu looks (colors, sizes, fonts) is the theme: <a href="theme/theme.html">Themes</a>.</p>
+<h2 id="all-settings">All settings <a class="here" href="#all-settings" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#how-settings-are-written">How settings are written</a></td><td><code>settings { … }</code> or <code>settings.name = value</code>; read them back in any expression</td></tr>
+<tr><td><a href="#showdelay">showdelay</a></td><td>How long the mouse waits before a submenu opens</td></tr>
+<tr><td><a href="#excludewhere-excludewindow-excludeprocess-menuwindows">exclude.where, exclude.window, exclude.process, menu.windows</a></td><td>Where Windows' menu is shown instead of ReShell's</td></tr>
+<tr><td><a href="#menuwin11-menuextended">menu.win11, menu.extended</a></td><td>Windows 11's new menu; Windows' hidden commands without Shift</td></tr>
+<tr><td><a href="#adoptwhere">adopt.where</a></td><td>Where the selected files are read in menus Explorer keeps to itself</td></tr>
+<tr><td><a href="#modify">modify.*</a></td><td>What <code>modify</code> may change in Windows' rows; pictures; duplicates, grey rows, lines</td></tr>
+<tr><td><a href="#newenabled-newimage">new.enabled, new.image</a></td><td>The rows of the script, and their pictures</td></tr>
+<tr><td><a href="#tip">tip.*</a></td><td>The small notes of <code>tip=</code></td></tr>
+<tr><td><a href="#screenshot">screenshot.*</a></td><td>A picture of the open menu with Print Screen</td></tr>
+<tr><td><a href="#reload">reload</a></td><td>The script is read again when you save it</td></tr>
+<tr><td><a href="#log-logenabled-logexclude-lognames">log, log.enabled, log.exclude, log.names</a></td><td>What goes in <code>reshell.log</code></td></tr>
+<tr><td><a href="#limitexpression-limitcmd-limitmenu">limit.expression.<em>, limit.cmd.</em>, limit.menu</a></td><td>How long ReShell lets a slow script work: while the menu is made, and after a click</td></tr>
+<tr><td><a href="#originext">origin.ext</a></td><td><code>this.origin</code> of the rows of the extensions</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="how-settings-are-written">How settings are written <a class="here" href="#how-settings-are-written" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Settings go in a <code>settings</code> block, or one per line with <code>settings.</code> in front. You can read any setting back, for
+example to show it in a title.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings { name = value  name2 = value2 }
+settings { modify { remove.duplicate = true } }     a block in a block is the same as modify.remove.duplicate
+settings.name = value                                one line
+settings.name                                        in an expression: the value ReShell uses now</code></pre>
+<ul>
+<li>A name ReShell does not know is written in <code>reshell.log</code> and left out.</li>
+<li>A value can be an expression: <code>settings.menu.win11 = keys.ctrl()</code>.</li>
+<li>Read back, a setting gives the value ReShell uses: what you wrote, else the default.</li>
+<li>The short forms of Shell work too: <code>settings.modify = false</code> is <code>settings.modify.enabled = false</code>; the same for
+<code>settings.new</code> (<code>new.enabled</code>), <code>settings.exclude</code> (<code>exclude.where</code>), <code>settings.tip</code> (<code>tip.enabled</code>) and
+<code>settings.screenshot</code> (<code>screenshot.enabled</code>).</li>
+<li><code>settings.theme.*</code> (<code>settings.theme.dark</code>, <code>settings.theme.border.size</code> …) are the old names to read the theme:
+the same as <code>theme.dark</code>, <code>theme.border.size</code> ….</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i>
+{
+    <i class="p">showdelay</i> = <i class="n">200</i>
+    <i class="k">modify</i> { <i class="k">remove</i><i class="p">.duplicate</i> = <i class="k">true</i> }
+}
+<i class="k">settings</i><i class="p">.tip.time</i> = <i class="n">0.5</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Delay '</i> + <i class="k">settings</i>.showdelay)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Duplicates removed: '</i> + <i class="k">settings</i>.<i class="k">modify</i>.<i class="k">remove</i>.duplicate)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notes: '</i> + <i class="k">settings</i>.tip.enabled <i class="p">tip</i>=<i class="s">'Hello'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Delay 200</em>, <em>Duplicates removed: 1</em> and <em>Notes: 1</em>. Stay on the last row: after half a second the
+note <em>Hello</em> shows above it.</p>
+<hr>
+<h2 id="showdelay">showdelay <a class="here" href="#showdelay" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+How long the mouse has to stay on a submenu before it opens. Smaller is faster.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.showdelay = milliseconds     0 to 4000; the default is the one of Windows (usually 400)</code></pre>
+<ul>
+<li>Only ReShell's menus change; the setting of Windows is not touched.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.showdelay</i> = <i class="n">50</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Delay: '</i> + <i class="k">settings</i>.showdelay)
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Opens at once'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Inside'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> <em>Delay: 50</em>. Point at <em>Opens at once</em>: the submenu opens almost at once.</p>
+<hr>
+<h2 id="excludewhere-excludewindow-excludeprocess-menuwindows">exclude.where, exclude.window, exclude.process, menu.windows <a class="here" href="#excludewhere-excludewindow-excludeprocess-menuwindows" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Where ReShell should leave the menu to Windows. <code>exclude</code> gives Windows' own menu, untouched. <code>menu.windows</code> gives
+Windows' menu with the script's changes in it, but without ReShell's look.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.exclude.where = condition       Windows' menu where the condition is true
+settings.exclude.window = 'class|class'  in these windows (the class name, as wnd.name gives it)
+settings.exclude.process = 'name|name'   in these programs (with or without .exe)
+settings.menu.windows = condition        Windows' menu with the script, where the condition is true</code></pre>
+<ul>
+<li>The condition is asked at every right-click. <code>wnd.*</code> and <code>keys.*</code> can be used; <code>sel.*</code> is not known yet.</li>
+<li>Names are separated by <code>|</code>; big and small letters are the same.</li>
+<li><code>exclude</code> is stronger than <code>menu.windows</code>.</li>
+<li>⚠️ <strong>Known limitation:</strong> a screen reader (Narrator, NVDA) cannot read the menu of ReShell, because ReShell draws it itself.
+With <code>settings.menu.windows = 1</code> it reads Windows' menu, with your rows in it. Reading ReShell's own menu will be made once
+at least two people who use a screen reader <a href="tutorial/feedback.html">ask for it</a> and are ready to test it.</li>
+<li>Ctrl+Win + right-click switches ReShell off in this Explorer until Ctrl + right-click; this needs no setting.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.exclude.where</i> = wnd.is_titlebar or wnd.is_scrollbar
+<i class="k">settings</i><i class="p">.menu.windows</i> = wnd.is_header
+<i class="k">settings</i><i class="p">.exclude.process</i> = <i class="s">'notepad'</i></code></pre>
+<p><strong>You should see:</strong> right-click the title bar or a scroll bar of an Explorer window: Windows' own menu. Right-click the
+header of the columns (Name, Date modified …): Windows' menu, with the rows of your script in it. In Notepad's Open dialog: Windows' menu.</p>
+<hr>
+<h2 id="menuwin11-menuextended">menu.win11, menu.extended <a class="here" href="#menuwin11-menuextended" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>menu.win11</code> shows Windows 11's new menu where you ask for it. <code>menu.extended</code> adds Windows' hidden commands, the ones
+you normally get only with Shift + right-click.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.menu.win11 = condition       Windows 11's new menu where the condition is true
+settings.menu.extended = condition    the hidden commands where the condition is true</code></pre>
+<ul>
+<li>Asked when Explorer starts to make the menu: <code>wnd.*</code> and <code>keys.*</code> can be used, <code>sel.*</code> cannot.</li>
+<li><code>menu.win11</code> works only when it is in the script before ReShell is registered (<code>reshell-console.exe /register</code>):
+write it first, then register.</li>
+<li>With <code>menu.extended</code>, <code>keys.shift()</code> in the script is still the real Shift key.</li>
+<li><code>menu.extended</code> is learned at the first menu after Explorer starts: the first right-click is without the hidden
+commands.</li>
+</ul>
+<p>⚠️ <strong>Not a mistake: the hidden commands can stay.</strong> After Windows 11's menu was shown, ReShell's menu in the same window
+keeps the hidden commands of Windows until the window is closed; on the desktop, until Explorer is restarted. Windows
+remembers them, not ReShell. If you switch between the two menus often and do not want the hidden commands to come and
+go, keep them always: <code>settings.menu.extended = 1</code>.</p>
+<ul>
+<li><code>settings.priority</code> of Shell is accepted and does nothing: Windows 11 stopped it. <code>menu.win11</code> does its work.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.menu.win11</i> = keys.ctrl() and keys.shift()
+<i class="k">settings</i><i class="p">.menu.extended</i> = <i class="n">1</i></code></pre>
+<p><strong>You should see:</strong> Ctrl + Shift + right-click: Windows 11's new menu. An ordinary right-click on a file: ReShell's
+menu with the hidden commands too, for example <em>Copy as path</em> without Shift. The hidden commands are there every time,
+also after Windows 11's menu.</p>
+<hr>
+<h2 id="adoptwhere">adopt.where <a class="here" href="#adoptwhere" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Some menus of Explorer are not given to ReShell with the selected files: the menu of a file inside a <code>.zip</code>, the title
+bar, the column headers, the scroll bars. ReShell takes them itself, and here you say where it should also read which
+files are selected.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.adopt.where = condition     read the selection where the condition is true</code></pre>
+<ul>
+<li>Not written: the selection is read on the desktop and among the files of an Explorer window, also inside a <code>.zip</code>.
+<code>= 1</code> everywhere, <code>= 0</code> nowhere.</li>
+<li>Asked when the menu is taken: <code>wnd.*</code> and <code>keys.*</code> can be used, <code>sel.*</code> is still empty.</li>
+<li>The title bar, text boxes and the tree on the left are not changed by it.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.adopt.where</i> = <i class="n">0</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Selected: '</i> + sel.count <i class="p">type</i>=<i class="s">'*'</i>)</code></pre>
+<p><strong>You should see:</strong> open a <code>.zip</code> file in Explorer and right-click a file in it: <em>Selected: 0</em>. Remove the first line and
+save: <em>Selected: 1</em>.</p>
+<hr>
+<h2 id="modify">modify.* <a class="here" href="#modify" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Switches for what <code>modify</code> may change in Windows' rows, for their automatic pictures, and for cleaning Windows' menu:
+rows that are there twice, grey rows and lines.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.modify.enabled = true       false: no modify works at all
+settings.modify.title = true         false: modify(title=…) is left out; the same for
+settings.modify.visibility = true      vis=
+settings.modify.parent = true          menu= / parent=
+settings.modify.position = true        pos=
+settings.modify.separator = true       sep=
+settings.modify.image = 1            0: modify gives no pictures at all
+settings.modify.auto = 3             automatic pictures of Windows' rows:
+                                       0 none, 1 the @pictures of the ids (@copy, @cut …),
+                                       2 the picture of the program (image.auto), 3 both
+settings.modify.remove.duplicate = false   true: a row that is there twice is shown once (the first stays)
+settings.modify.remove.disabled = false    true: grey rows of Windows are not shown
+settings.modify.remove.separator = false   true: Windows' lines are not shown</code></pre>
+<ul>
+<li><code>modify.auto = 1</code> gives pictures only when the script has them: <code>@copy</code>, <code>@cut</code> … are in <code>images.nss</code> of the
+themes. Without that <code>import</code>, the rows stay without pictures.</li>
+<li>The old <code>settings.modify.image = 2</code> still works: it is <code>modify.auto = 1</code>, and <code>reshell.log</code> says so.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.modify.remove.separator</i> = <i class="k">true</i>
+<i class="k">settings</i><i class="p">.modify.auto</i> = <i class="n">2</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Lines removed: '</i> + <i class="k">settings</i>.<i class="k">modify</i>.<i class="k">remove</i>.<i class="k">separator</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Lines removed: 1</em>, and Windows' lines between its rows are gone; the lines of the script stay.
+Rows of programs that have no picture of their own get the picture of their program.</p>
+<hr>
+<h2 id="newenabled-newimage">new.enabled, new.image <a class="here" href="#newenabled-newimage" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>new.enabled = false</code> hides every row of the script; only Windows' menu, with the changes of <code>modify</code>, stays.
+<code>new.image = false</code> shows the rows of the script without pictures.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.new.enabled = true     false: no item, menu or sep of the script
+settings.new.image = true       false: the script's rows without pictures (check marks stay)</code></pre>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.new.image</i> = <i class="k">false</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'No picture'</i> <i class="p">image</i>=icon.print)</code></pre>
+<p><strong>You should see:</strong> <em>No picture</em> without the printer.</p>
+<hr>
+<h2 id="tip">tip.* <a class="here" href="#tip" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A small note that shows above a row after a moment, when the row has <code>tip=</code>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.tip.enabled = true             (or settings.tip) false: no notes at all
+settings.tip.time = seconds             how long before the note shows: 0 to 10, default 1
+settings.tip.position = 0               0 above the row (below it when there is no room), 1 beside the menu
+settings.tip.width = 640                the widest note, 200 to 2000; longer text goes to the next line
+settings.tip.opacity = 100              0 to 100
+settings.tip.radius = number            the corners: 0 to 4 are steps from square to round, more is pixels
+settings.tip.padding = 10               one number, [x, y] or [left, top, right, bottom]
+settings.tip.border = color             a frame
+settings.tip.normal = [back, text]      the colors of one kind of note; also .primary .info .success .warning .danger
+settings.tip.normal.back = color        or one color at a time: .back, .text</code></pre>
+<ul>
+<li><code>theme.tip.*</code> is the same as <code>settings.tip.*</code>; the line written last counts.</li>
+<li><code>settings.tip.default</code> is the old name of <code>settings.tip.normal</code>.</li>
+<li><code>tip=</code> on a row: <code>tip='text'</code>, <code>tip=['text', tip.warning]</code> or <code>tip=['text', tip.warning, 0.5]</code> (the kind and the
+time for this row). The kinds and their colors are in <a href="enumerations.html">Enumerations</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.tip.time</i> = <i class="n">0.3</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Normal'</i> <i class="p">tip</i>=<i class="s">'A normal note'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Warning'</i> <i class="p">tip</i>=[<i class="s">'Be careful'</i>, tip.warning])
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Danger, at once'</i> <i class="p">tip</i>=[<i class="s">'This one waits less'</i>, tip.danger, <i class="n">0.1</i>])</code></pre>
+<p><strong>You should see:</strong> stay on each row: a note shows above it, in the menu's colors, yellow and red. The last one comes
+faster.</p>
+<hr>
+<h2 id="screenshot">screenshot.* <a class="here" href="#screenshot" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Print Screen while a menu is open saves a picture of the menu (with its submenus) in a file.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.screenshot = 1                 (or .enabled) 1: the menu saves a picture, Windows also does its own;
+                                          2: only the menu - Windows does not get the key while a menu is open
+settings.screenshot.directory = 'path'  the folder; default: Pictures\Screenshots (made when it is missing)
+settings.screenshot.deep = 2            only the last 2 menus, counted from the deepest</code></pre>
+<ul>
+<li>The file is <code>ReShell_YYYYMMDD_hhmmss.png</code>, cut close around the menus, on a clear background.</li>
+<li>On Windows 11, Print Screen can open the Snipping Tool, which closes the menu. Use <code>2</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.screenshot</i> = <i class="n">2</i>
+<i class="k">settings</i><i class="p">.screenshot.directory</i> = user.desktop + <i class="s">'\Menus'</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Pictures go to: '</i> + <i class="k">settings</i>.screenshot.directory)</code></pre>
+<p><strong>You should see:</strong> the folder in the title. Open the menu, press Print Screen: a file <code>ReShell_….png</code> in the folder
+<em>Menus</em> on the desktop.</p>
+<hr>
+<h2 id="reload">reload <a class="here" href="#reload" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+When you save your <code>.nss</code> file, the next right-click reads it again. No need to restart Explorer.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.reload = 1      the default: the next menu waits for the new script
+settings.reload = 2      the next menu shows at once with the old script; the new one counts from the click after
+settings.reload = 0      never; Ctrl + right-click still reads it again</code></pre>
+<ul>
+<li>The files are looked at, at most once every half second.</li>
+<li>Use <code>2</code> when a big script makes the first right-click after a change too slow: that click is fast, with the old
+script, while the new one is read in the background; from the next click on it is the new one.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.reload</i> = <i class="n">2</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Version 1'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Version 1</em>. Change it to <code>'Version 2'</code> and save: the next right-click still shows <em>Version 1</em>, the
+one after it <em>Version 2</em>.</p>
+<hr>
+<h2 id="log-logenabled-logexclude-lognames">log, log.enabled, log.exclude, log.names <a class="here" href="#log-logenabled-logexclude-lognames" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+How much ReShell writes in its log, <code>reshell.log</code>, next to <code>reshell.dll</code>. What its lines and codes mean: <a href="log.html">The log</a>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.log = 3                   0 only errors, 1 + warnings, 2 + old forms, 3 + information (default), 4 + debug
+settings.log.enabled = false       nothing at all, not even errors
+settings.log.exclude = 'EXP1006|NSS30*'   these codes are not written; * at the end: all that start so
+settings.log.names = 0             old forms that are still accepted: 0 not told (default), 1 old names, 2 + short ones</code></pre>
+<ul>
+<li>Errors are always written while the log is on, <code>log.exclude</code> or not.</li>
+<li>They count from the moment the script is read; the first lines when Explorer starts can be there already.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.log</i> = <i class="n">1</i>
+<i class="k">settings</i><i class="p">.log.exclude</i> = <i class="s">'NSS30*'</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Log level '</i> + <i class="k">settings</i>.log + <i class="s">', without '</i> + <i class="k">settings</i>.log.exclude)</code></pre>
+<p><strong>You should see:</strong> <em>Log level 1, without NSS30*</em>.</p>
+<hr>
+<h2 id="limitexpression-limitcmd-limitmenu">limit.expression.<em>, limit.cmd.</em>, limit.menu <a class="here" href="#limitexpression-limitcmd-limitmenu" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A script that thinks too long would make the menu slow. ReShell writes a warning when a part of the script takes long,
+and stops it when it takes much too long. What runs after a click (<code>cmd=</code>) has limits of its own: the menu is closed
+then, so it may take longer.</p>
+<p><strong>Technical</strong></p>
+<pre><code>While the menu is made (title=, where=, image=, vis= … - everything the menu waits for):
+settings.limit.expression.warn = 50     ms: above it, a warning in the log; the row stays
+settings.limit.expression.stop = 100    ms: above it, the part is stopped and its row left out
+settings.limit.menu = 300               ms: a menu that takes longer is written in the log
+settings.limit.repeat = 100             copies of one repeat= (Many rows from one)
+settings.limit.depth = 32               the deepest level of import id (Many rows from one)
+
+After a click (cmd=, args=, commands { }):
+settings.limit.cmd.warn = 10000         ms: above it, a warning in the log; the command goes on
+settings.limit.cmd.stop = 0             ms: above it, the command is stopped; 0 (the default) never</code></pre>
+<ul>
+<li><code>0</code> switches a limit off.</li>
+<li>While the menu is made, every wait counts: <code>command.sleep</code>, <code>msg</code>, <code>input</code> … in a title make the menu wait too.</li>
+<li>After a click, the time you read a <code>msg</code> or answer an <code>input</code>, and the time a program runs with <code>wait</code>, do not
+count. <code>command.sleep</code> counts.</li>
+<li><code>cmd.stop</code> is off, because a command stopped in the middle can leave its work half done (half of the files copied).</li>
+<li>Loops (<code>for</code>) stop after 1000 runs anyway.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.limit.expression.stop</i> = <i class="n">500</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Too slow '</i> + <i class="k">for</i>(<i class="p">i</i> = <i class="n">1</i>, i &lt;= <i class="n">10</i>, command.sleep(<i class="n">100</i>)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Stop after '</i> + <i class="k">settings</i>.limit.expression.stop + <i class="s">' ms'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Wait 2 seconds, then copy'</i> <i class="p">cmd</i>={ command.sleep(<i class="n">2000</i>) command.copy(<i class="s">'done'</i>) })</code></pre>
+<p><strong>You should see:</strong> only <em>Stop after 500 ms</em> and <em>Wait 2 seconds, then copy</em>; the row <em>Too slow</em> is not there. In
+<code>reshell.log</code>: <code>ERROR NSS3001 … the expression was stopped after 500 ms</code>, with the line of the script. The menu waited
+for it only half a second. Click the last row: after 2 seconds <em>done</em> is on the clipboard; nothing in the log. What the
+codes of the log mean: <a href="log.html">The log</a>.</p>
+<hr>
+<h2 id="originext">origin.ext <a class="here" href="#originext" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>this.origin</code> tells where a row of Windows comes from. For the rows of program extensions finding out costs time, so it
+is off unless you switch it on.</p>
+<p><strong>Technical</strong></p>
+<pre><code>settings.origin.ext = false     true: this.origin can be origin.ext for the rows of extensions</code></pre>
+<ul>
+<li>Measured: 40 to 120 ms more for the first menu; the answers are kept for later menus.</li>
+<li><code>origin.ext</code> is one of the <code>origin.*</code> names: all of them are in <a href="enumerations.html#origin--where-a-windows-item-comes-from">Enumerations</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.origin.ext</i> = <i class="k">true</i>
+<i class="k">modify</i>(<i class="p">where</i>=this.origin == origin.ext <i class="p">image</i>=<i class="n">#ff8000</i>)</code></pre>
+<p><strong>You should see:</strong> the rows added by programs (WinRAR, 7-Zip …) with an orange square.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>settings { … }</code>, <code>settings.name = value</code>, blocks in blocks</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>showdelay</code> changes only ReShell's menus</td><td class="mid"><strong>&gt;</strong></td><td>Changes the setting of Windows while Shell runs</td></tr>
+<tr><td><code>exclude.where</code>, <code>exclude.window</code>, <code>exclude.process</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>menu.windows</code>: Windows' menu with the script's changes</td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td><code>menu.win11</code>: Windows 11's menu by a condition</td><td class="mid"><strong>&gt;</strong></td><td><code>priority</code>: no longer works on Windows 11</td></tr>
+<tr><td><code>settings.theme.*</code>: the values of the theme, as <code>theme.*</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>menu.extended</code>: the hidden commands without Shift</td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td><code>adopt.where</code></td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td><code>modify.*</code>, <code>new.*</code> switches; the short forms <code>settings.modify = …</code>, <code>settings.new = …</code>, <code>settings.exclude = …</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>modify.auto</code> = 0 to 3: the pictures of the ids and of the programs</td><td class="mid"><strong>&gt;</strong></td><td><code>modify.auto</code> does not work; <code>modify.image = 2</code></td></tr>
+<tr><td><code>tip.*</code>, also as <code>theme.tip.*</code>; on unless switched off</td><td class="mid"><code>≠</code></td><td>The same names; off unless switched on</td></tr>
+<tr><td><code>tip.position</code>: above the row or beside the menu</td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td><code>screenshot</code>: cut close, <code>= 2</code> takes the key from Windows, <code>deep</code></td><td class="mid"><strong>&gt;</strong></td><td>50 px around the menu; the folder must exist</td></tr>
+<tr><td><code>reload</code> = 0, 1, 2: off, wait, or in the background</td><td class="mid"><strong>&gt;</strong></td><td>Always reads a changed script again; cannot be switched off</td></tr>
+<tr><td><code>log.*</code>, <code>limit.*</code>; <code>limit.cmd.*</code> for the command of a click</td><td class="mid"><code>🆕</code></td><td></td></tr>
+<tr><td><code>origin.ext</code></td><td class="mid"><code>🆕</code></td><td></td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="menu/repeat.html"><small>Previous</small>Many rows from one</a><a class="next" href="theme/theme.html"><small>Next</small>Themes</a></footer>
+</main>
+<script src="site/site.js"></script>
+</body>
+</html>

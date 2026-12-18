@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>From Nilesoft Shell to ReShell — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html" aria-current="page">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="from-nilesoft-shell-to-reshell">From Nilesoft Shell to ReShell</h1>
+<p>You have a <code>shell.nss</code> that works in Nilesoft Shell (or in ReShell 1.x, or in another fork of Shell) and want it in ReShell 2.0. Most of it works
+as it is: ReShell reads the language of Shell. What you win and what you lose: <a href="../comparison.html">Comparison</a>. This page lists the few things to do, step by step. No script yet? Then begin with <a href="../get-started.html">Get started</a>.</p>
+<h2 id="steps">Steps <a class="here" href="#steps" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Step</th><th>What to do</th></tr></thead><tbody>
+<tr><td><a href="#1-give-reshell-your-script">1. Give ReShell your script</a></td><td>Rename <code>shell.nss</code>, or tell ReShell where it is</td></tr>
+<tr><td><a href="#2-take-shell-away">2. Take Shell away</a></td><td><code>/clean</code>: Shell and ReShell must not both change the menu</td></tr>
+<tr><td><a href="#3-the-taskbar-windows-11">3. The taskbar (Windows 11)</a></td><td>One line with <code>base</code>, or the rows for the taskbar do not show</td></tr>
+<tr><td><a href="#4-the-empty-space-of-the-desktop">4. The empty space of the desktop</a></td><td><code>type='back.dir'</code> is not the desktop</td></tr>
+<tr><td><a href="#5-input">5. input()</a></td><td>The title and the question change places</td></tr>
+<tr><td><a href="#6-look-at-the-log">6. Look at the log</a></td><td><code>reshell.log</code> says what ReShell writes in another way</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="1-give-reshell-your-script">1. Give ReShell your script <a class="here" href="#1-give-reshell-your-script" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Shell reads <code>shell.nss</code>; ReShell reads <code>reshell.nss</code>. Rename your file, or tell ReShell its name and place when you
+register it.</p>
+<p><strong>Technical</strong></p>
+<p>ReShell takes the first of these that is there:</p>
+<ol>
+<li>the file given at registration: <code>reshell-console.exe /register /nss=&quot;D:\My scripts\shell.nss&quot;</code>;</li>
+<li><code>%APPDATA%\ReShell\reshell.nss</code>;</li>
+<li><code>reshell.nss</code> in the folder of ReShell (the portable version).</li>
+</ol>
+<ul>
+<li>Files your script imports (<code>import 'themes/dark.nss'</code>) are found from the folder of the main file, as in Shell.</li>
+<li><code>reshell-console.exe /status</code> says which file ReShell uses. All its commands: <a href="../reshell-console.html">reshell-console.exe</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="powershell"><code>reshell-console.exe /register /nss=&quot;D:\My scripts\shell.nss&quot; /restart</code></pre>
+<p><strong>You should see:</strong> after Explorer starts again, <code>reshell-console.exe /status</code> names <code>D:\My scripts\shell.nss</code> as the
+main script, and your menu is there.</p>
+<hr>
+<h2 id="2-take-shell-away">2. Take Shell away <a class="here" href="#2-take-shell-away" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+If you will not use Shell any more, take it away: Shell and ReShell both change the same menu, and together they get in
+each other's way.</p>
+<p><strong>Technical</strong></p>
+<pre><code>reshell-console.exe /clean               Nilesoft Shell and ReShell 1.x are taken away (their registration)
+reshell-console.exe /register /clean     the same, then ReShell 2.0 is registered</code></pre>
+<ul>
+<li>Before it takes anything away, <code>/clean</code> saves what it removes as a <code>.reg</code> file in the folder <code>backup</code>, next to the
+script: double-click it to have it back.</li>
+<li>It asks for the administrator once when Shell was registered for all users.</li>
+<li>The files of Shell stay where they are; delete its folder yourself when you no longer need your old <code>shell.nss</code>
+there.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="powershell"><code>reshell-console.exe /register /clean /restart</code></pre>
+<p><strong>You should see:</strong> <code>reshell-console.exe /status</code> shows ReShell 2.0 registered, and nothing left of Nilesoft Shell.</p>
+<hr>
+<h2 id="3-the-taskbar-windows-11">3. The taskbar (Windows 11) <a class="here" href="#3-the-taskbar-windows-11" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+On Windows 10 there is nothing to do: the menu of the taskbar is an ordinary one, and your rows with <code>type='taskbar'</code> show in
+it, among the rows of Windows.</p>
+<p>The taskbar of Windows 11 is made in another way: its menu is not one that rows can be added to. ReShell can only show its own
+menu in its place, and it does so when the script asks for it, with one line.</p>
+<p><strong>Technical</strong></p>
+<pre><code>base(type='taskbar') { }                     the menu of the taskbar is the script's
+base(type='taskbar' where=sys.is11) { }      the same, only on Windows 11: for a script you use on Windows 10 too</code></pre>
+<ul>
+<li>Without it, a right click on the taskbar of Windows 11 shows Windows' menu, whatever rows the script has for the taskbar.</li>
+<li>With it, the rows with <code>type='taskbar'</code> (and <code>type='*'</code>) show there. The rows of Windows do not: that is why on Windows 10
+the line is better left out, or written with <code>where=sys.is11</code>.</li>
+<li><code>base</code> can also hold rows of its own: <code>base(type='taskbar') { item(title='Task Manager' cmd='taskmgr.exe') }</code>.</li>
+<li>The same for the other places ReShell takes only when asked: the tray, the Start button, the address bar.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'taskbar'</i> <i class="p">where</i>=sys.is11) { }
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Task Manager'</i> <i class="p">type</i>=<i class="s">'taskbar'</i> <i class="p">cmd</i>=<i class="s">'taskmgr.exe'</i>)</code></pre>
+<p><strong>You should see:</strong> on Windows 11, right-click the empty part of the taskbar: ReShell's menu with <em>Task Manager</em>. Without the
+first line: Windows' menu.</p>
+<hr>
+<h2 id="4-the-empty-space-of-the-desktop">4. The empty space of the desktop <a class="here" href="#4-the-empty-space-of-the-desktop" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The empty space of the desktop is the desktop, not a folder. A row meant for the empty space of folders and of the
+desktop must say both.</p>
+<p><strong>Technical</strong></p>
+<pre><code>type='back'                  the empty space of any folder, drive and the desktop
+type='desktop'               only the desktop (its empty space, and Desktop in the tree on the left)
+type='back.dir'              the empty space of a folder - not the desktop
+type='back.dir|desktop'      a folder and the desktop</code></pre>
+<ul>
+<li><code>sel.type</code> on the empty space of the desktop is <code>type.desktop</code> (21), not <code>type.back.dir</code>.</li>
+<li>A window of Explorer opened in the folder Desktop is a folder: <code>back.dir</code> there.</li>
+<li>All the names are in <a href="../enumerations.html#type--what-was-clicked">Enumerations → type</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Folders only'</i> <i class="p">type</i>=<i class="s">'back.dir'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Folders and desktop'</i> <i class="p">type</i>=<i class="s">'back.dir|desktop'</i>)</code></pre>
+<p><strong>You should see:</strong> in the empty space of a folder both rows; on the empty space of the desktop only
+<em>Folders and desktop</em>.</p>
+<hr>
+<h2 id="5-input">5. input() <a class="here" href="#5-input" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>input()</code> asks for a text. In ReShell the question comes first and the title second, as in <code>msg()</code>; in Shell it was
+the other way round.</p>
+<p><strong>Technical</strong></p>
+<pre><code>Shell:     input('Title', 'Question')
+ReShell:   input('Question', 'Title')</code></pre>
+<ul>
+<li>With one text, Shell takes it as the title; ReShell takes it as the question (the title is <em>ReShell</em>).</li>
+<li>Everything else about <code>input</code> is on its page: <a href="../functions/input.html">input</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Rename'</i> <i class="p">cmd</i>=<i class="k">if</i>(input(<i class="s">'New name?'</i>, <i class="s">'Rename'</i>), msg(<i class="s">'You wrote '</i> + input.result)))</code></pre>
+<p><strong>You should see:</strong> a box with the title <em>Rename</em> and the question <em>New name?</em>. Write a name and press OK: a message
+says <em>You wrote</em> and the name.</p>
+<hr>
+<h2 id="6-look-at-the-log">6. Look at the log <a class="here" href="#6-look-at-the-log" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Where ReShell reads something of Shell that it writes another way, it still does it, and writes in <code>reshell.log</code> how
+it is written now. Open the log once after the move and change what it lists.</p>
+<p><strong>Technical</strong></p>
+<ul>
+<li><code>reshell.log</code> is in the folder of ReShell, next to <code>reshell.dll</code>. The lines with <code>DEPR</code> are the old forms, with the new one beside them.</li>
+<li>What each code means: <a href="../log.html">The log</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click a file, then open <code>reshell.log</code> in the folder of ReShell.</p>
+<p><strong>You should see:</strong> the lines of this start of ReShell; with an old script, maybe some <code>DEPR</code> lines that say what to
+write instead.</p>
+<footer><a class="previous" href="../get-started.html"><small>Previous</small>Get started</a><a class="next" href="../tutorial/feedback.html"><small>Next</small>When something is wrong</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

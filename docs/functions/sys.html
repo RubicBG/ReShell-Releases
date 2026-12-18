@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>sys — Windows and the computer — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html" aria-current="page">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="sys--windows-and-the-computer">sys — Windows and the computer</h1>
+<p><code>sys</code> tells about the computer ReShell runs on: where the folders of Windows are, which version it is, the date and
+the time, the battery, the screen, the network.</p>
+<p><code>system</code> is the same as <code>sys</code>: <code>system.prog</code> is <code>sys.prog</code>.</p>
+<blockquote>
+<p><strong>Brackets are optional</strong> where nothing is given: <code>sys.name</code> and <code>sys.name()</code> are the same.</p>
+</blockquote>
+<blockquote>
+<p>The folders of the <strong>user</strong> — <em>Desktop</em>, <em>Documents</em>, <em>Downloads</em> — are in <a href="user.html">user</a>.</p>
+</blockquote>
+<h2 id="all-sys-functions">All sys functions <a class="here" href="#all-sys-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it gives</th></tr></thead><tbody>
+<tr><td><a href="#sys-sysroot-sysbin-sysprog">sys, sys.root, sys.bin, sys.prog …</a></td><td>The folders of Windows</td></tr>
+<tr><td><a href="#sysexpand-sysvar">sys.expand, sys.var</a></td><td><code>%PATH%</code> and the other variables of Windows</td></tr>
+<tr><td><a href="#sysdatetime">sys.datetime</a></td><td>The date and the time now</td></tr>
+<tr><td><a href="#sysis11-sysis10-sysisorgreater-sysisorearlier">sys.is11, sys.is10 …, sys.isorgreater</a></td><td>Is it this Windows</td></tr>
+<tr><td><a href="#sysver-sysversion">sys.ver, sys.version</a></td><td>The exact version of Windows</td></tr>
+<tr><td><a href="#sysname-systype-sysis64-syscpu">sys.name, sys.type, sys.is64, sys.cpu</a></td><td>The computer</td></tr>
+<tr><td><a href="#syslang-sysloc">sys.lang, sys.loc</a></td><td>The language and the country</td></tr>
+<tr><td><a href="#sysdark">sys.dark</a></td><td>Is Windows in dark mode</td></tr>
+<tr><td><a href="#sysscreen-sysis_primary_monitor">sys.screen, sys.is_primary_monitor</a></td><td>The screen</td></tr>
+<tr><td><a href="#sysmemory">sys.memory</a></td><td>How much memory is free</td></tr>
+<tr><td><a href="#syspower">sys.power</a></td><td>Battery or mains</td></tr>
+<tr><td><a href="#sysnetwork">sys.network</a></td><td>Wi-Fi or cable, and its name</td></tr>
+<tr><td><a href="#sysextended">sys.extended</a></td><td>Was <em>Shift</em> held down</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="sys-sysroot-sysbin-sysprog">sys, sys.root, sys.bin, sys.prog <a class="here" href="#sys-sysroot-sysbin-sysprog" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The folders of Windows. Write <code>sys.bin</code> and not <code>C:\Windows\System32</code>: on another computer Windows may be on another
+drive, and your menu will still work.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>The folder</th><th>Usually</th></tr></thead><tbody>
+<tr><td><code>sys</code>, <code>sys.path</code>, <code>sys.dir</code>, <code>sys.directory</code></td><td>of Windows</td><td><code>C:\Windows</code></td></tr>
+<tr><td><code>sys.root</code></td><td>the drive of Windows, two characters</td><td><code>C:</code></td></tr>
+<tr><td><code>sys.bin</code>, <code>sys.bin64</code></td><td>the programs of Windows</td><td><code>C:\Windows\System32</code></td></tr>
+<tr><td><code>sys.bin32</code>, <code>sys.wow</code></td><td>the 32-bit programs of Windows</td><td><code>C:\Windows\SysWOW64</code></td></tr>
+<tr><td><code>sys.prog</code></td><td>installed programs</td><td><code>C:\Program Files</code></td></tr>
+<tr><td><code>sys.prog32</code></td><td>installed 32-bit programs</td><td><code>C:\Program Files (x86)</code></td></tr>
+<tr><td><code>sys.programdata</code></td><td>the data of the programs, for all users</td><td><code>C:\ProgramData</code></td></tr>
+<tr><td><code>sys.users</code></td><td>the folders of all users</td><td><code>C:\Users</code></td></tr>
+<tr><td><code>sys.templates</code></td><td>the templates for all users</td><td><code>C:\ProgramData\Microsoft\Windows\Templates</code></td></tr>
+<tr><td><code>sys.appdata</code></td><td>the same as <a href="user.html#userhome-userdesktop-userdocuments"><code>user.appdata</code></a></td><td><code>C:\Users\&lt;you&gt;\AppData\Roaming</code></td></tr>
+<tr><td><code>sys.temp</code></td><td>temporary files; the same as <code>user.temp</code></td><td><code>C:\Users\&lt;you&gt;\AppData\Local\Temp</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>None of them has a <code>\</code> at the end.</li>
+<li>Others, such as <em>Fonts</em> and the <em>Start menu</em> for all users: <a href="../windows-names/known-folders.html">Known folders</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Windows is in '</i> + sys)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open the hosts file'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@sys.bin\drivers\etc\hosts&quot;'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Installed programs'</i> <i class="p">cmd</i>=sys.prog)</code></pre>
+<p><strong>You should see:</strong> <code>Windows is in C:\Windows</code>. The second row opens the file <code>hosts</code> in Notepad, the third opens the
+folder <code>C:\Program Files</code>.</p>
+<hr>
+<h2 id="sysexpand-sysvar">sys.expand, sys.var <a class="here" href="#sysexpand-sysvar" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Windows keeps some values under a name: <code>%USERNAME%</code>, <code>%PATH%</code>, <code>%TEMP%</code>. These two give you the value.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sys.var(name) → string          one variable, its name without %
+sys.expand(text) → string       a text in which every %NAME% is replaced</code></pre>
+<ul>
+<li><code>sys.var</code> of a name that does not exist is empty; <code>sys.expand</code> leaves such a <code>%NAME%</code> as it is.</li>
+<li><code>user.expand</code> is the same as <code>sys.expand</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'You are '</i> + sys.var(<i class="s">'USERNAME'</i>))
+<i class="k">item</i>(<i class="p">title</i>=sys.expand(<i class="s">'Windows: %SystemRoot%, processors: %NUMBER_OF_PROCESSORS%'</i>))</code></pre>
+<p><strong>You should see:</strong> <code>You are</code> and your user name; <code>Windows: C:\Windows, processors: 8</code> — with your own number.</p>
+<hr>
+<h2 id="sysdatetime">sys.datetime <a class="here" href="#sysdatetime" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The date and the time now — for the name of a new folder, of a copy, or just to see them in the menu.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sys.datetime(format?) → string
+sys.datetime.year … → number</code></pre>
+<p>Without a format: <code>y.m.d-H:M:S</code>, e.g. <code>2026.12.31-18:05:09</code>. The letters of the format:</p>
+<div class="wide"><table><thead><tr><th class="mid">Letter</th><th>Gives</th><th>Example</th></tr></thead><tbody>
+<tr><td class="mid"><code>y</code> / <code>Y</code></td><td>the year, four / two digits</td><td><code>2026</code> / <code>26</code></td></tr>
+<tr><td class="mid"><code>m</code></td><td>the month</td><td><code>12</code></td></tr>
+<tr><td class="mid"><code>d</code></td><td>the day</td><td><code>31</code></td></tr>
+<tr><td class="mid"><code>w</code></td><td>the day of the week, 1 = Sunday</td><td><code>5</code></td></tr>
+<tr><td class="mid"><code>H</code> / <code>h</code></td><td>the hour, 24 / 12 hours</td><td><code>18</code> / <code>06</code></td></tr>
+<tr><td class="mid"><code>M</code></td><td>the minutes</td><td><code>05</code></td></tr>
+<tr><td class="mid"><code>S</code></td><td>the seconds</td><td><code>09</code></td></tr>
+<tr><td class="mid"><code>s</code></td><td>the thousandths of a second</td><td><code>007</code></td></tr>
+<tr><td class="mid"><code>p</code></td><td>AM or PM</td><td><code>PM</code></td></tr>
+<tr><td class="mid"><code>D</code></td><td><code>d/m/y</code></td><td><code>31/12/2026</code></td></tr>
+<tr><td class="mid"><code>T</code> / <code>t</code></td><td>the time, 24 / 12 hours</td><td><code>18:05:09</code> / <code>6:05:09 PM</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>Every other character stays as it is.</li>
+<li>A file name cannot have <code>:</code> in it: use <code>H.M</code> or <code>H-M</code>.</li>
+</ul>
+<p>One part alone:</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Gives</th></tr></thead><tbody>
+<tr><td><code>.year</code> <code>.y</code> · <code>.yy</code></td><td>The year: 2026 · 26</td></tr>
+<tr><td><code>.month</code> <code>.m</code> · <code>.day</code> <code>.d</code></td><td>The month · the day</td></tr>
+<tr><td><code>.dayofweek</code> <code>.dw</code></td><td>The day of the week: 1 = Sunday … 7 = Saturday</td></tr>
+<tr><td><code>.hour</code> <code>.h</code> · <code>.minute</code> <code>.min</code> · <code>.second</code> <code>.s</code></td><td>The time</td></tr>
+<tr><td><code>.milliseconds</code> <code>.ms</code></td><td>The thousandths of a second</td></tr>
+<tr><td><code>.pm</code></td><td><code>AM</code> or <code>PM</code></td></tr>
+<tr><td><code>.date</code> · <code>.time</code> · <code>.short</code></td><td><code>2026.12.31</code> · <code>18:05:09</code> · both, as <code>sys.datetime</code></td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Today: '</i> + sys.datetime(<i class="s">'d.m.y'</i>) + <i class="s">', '</i> + sys.datetime(<i class="s">'H:M'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the date'</i> <i class="p">cmd</i>=clipboard.set(sys.datetime(<i class="s">'y-m-d'</i>)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'New folder with the date'</i> <i class="p">type</i>=<i class="s">'back.dir'</i> <i class="p">cmd</i>=io.dir.new(sys.datetime(<i class="s">'y-m-d'</i>)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="k">if</i>(sys.datetime.hour&lt;<i class="n">12</i>, <i class="s">'Good morning'</i>, <i class="s">'Good day'</i>))</code></pre>
+<p><strong>You should see:</strong> the date and the time. After <code>Copy the date</code> press <em>Ctrl+V</em> in Notepad: <code>2026-12-31</code>. The third
+row — in the empty space of a folder — makes a folder named <code>2026-12-31</code>.</p>
+<hr>
+<h2 id="sysis11-sysis10-sysisorgreater-sysisorearlier">sys.is11, sys.is10, sys.isorgreater, sys.isorearlier <a class="here" href="#sysis11-sysis10-sysisorgreater-sysisorearlier" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Is it Windows 11, or Windows 10? A row for something that only Windows 11 has can be hidden on the older ones.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Exactly this one</th><th>This one or a newer one</th><th>This one or an older one</th></tr></thead><tbody>
+<tr><td><code>sys.is11</code></td><td><code>sys.is11orgreater</code></td><td><code>sys.is11orearlier</code></td></tr>
+<tr><td><code>sys.is10</code></td><td><code>sys.is10orgreater</code></td><td><code>sys.is10orearlier</code></td></tr>
+<tr><td><code>sys.is81</code></td><td><code>sys.is81orgreater</code></td><td><code>sys.is81orearlier</code></td></tr>
+<tr><td><code>sys.is8</code></td><td><code>sys.is8orgreater</code></td><td><code>sys.is8orearlier</code></td></tr>
+<tr><td><code>sys.is7</code></td><td><code>sys.is7orgreater</code></td><td><code>sys.is7orearlier</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><code>sys.s11orgreater</code> is the name Nilesoft Shell had for <code>sys.is11orgreater</code>; it works too.</li>
+<li><code>sys.isorgreater(major, minor)</code> and <code>sys.isorearlier(major, minor)</code> compare with the number of the version: Windows 7
+is 6.1, Windows 8 — 6.2, Windows 8.1 — 6.3, Windows 10 <strong>and</strong> 11 — 10.0.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'This is Windows 11'</i> <i class="p">where</i>=sys.is11)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'This is Windows 10'</i> <i class="p">where</i>=sys.is10)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Windows 10 or newer'</i> <i class="p">where</i>=sys.is10orgreater)</code></pre>
+<p><strong>You should see:</strong> on Windows 11 — the first and the third row; on Windows 10 — the second and the third.</p>
+<hr>
+<h2 id="sysver-sysversion">sys.ver, sys.version <a class="here" href="#sysver-sysversion" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The exact version of Windows, as <code>winver</code> shows it.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Gives</th></tr></thead><tbody>
+<tr><td><code>sys.ver</code></td><td><code>26200.6901</code> — the build</td></tr>
+<tr><td><code>sys.version</code></td><td><code>10.0.26200.6901</code> — all of it</td></tr>
+<tr><td><code>sys.ver.major</code> · <code>.minor</code> · <code>.build</code></td><td>The numbers: 10 · 0 · 26200</td></tr>
+<tr><td><code>sys.ver.name</code></td><td><code>Windows 11 Pro 64-bit</code></td></tr>
+<tr><td><code>sys.ver.type</code></td><td>true: 64-bit</td></tr>
+</tbody></table></div>
+<ul>
+<li>After <code>sys.version.</code> the same parts: <code>sys.version.build</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=sys.ver.name + <i class="s">', '</i> + sys.ver)</code></pre>
+<p><strong>You should see:</strong> e.g. <code>Windows 11 Pro 64-bit, 26200.6901</code>.</p>
+<hr>
+<h2 id="sysname-systype-sysis64-syscpu">sys.name, sys.type, sys.is64, sys.cpu <a class="here" href="#sysname-systype-sysis64-syscpu" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The name of the computer, is Windows 64-bit, how many processors there are.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Gives</th></tr></thead><tbody>
+<tr><td><code>sys.name</code></td><td>The name of the computer</td></tr>
+<tr><td><code>sys.type</code></td><td>64 or 32</td></tr>
+<tr><td><code>sys.is64</code></td><td>true / false</td></tr>
+<tr><td><code>sys.cpu</code>, <code>sys.cpu.count</code></td><td>The number of (logical) processors, as in <em>Task Manager</em></td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=sys.name + <i class="s">': '</i> + sys.type + <i class="s">'-bit, '</i> + sys.cpu + <i class="s">' processors'</i>)</code></pre>
+<p><strong>You should see:</strong> e.g. <code>OFFICE-PC: 64-bit, 16 processors</code>.</p>
+<hr>
+<h2 id="syslang-sysloc">sys.lang, sys.loc <a class="here" href="#syslang-sysloc" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The language of Windows. With it one menu can speak two languages.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Gives</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>sys.lang</code></td><td>The language and the country of the <strong>formats</strong> — how you see dates and numbers</td><td><code>de-AT</code></td></tr>
+<tr><td><code>sys.lang.name</code></td><td>The language of the <strong>windows and menus</strong></td><td><code>de</code></td></tr>
+<tr><td><code>sys.lang.country</code></td><td>Its country</td><td><code>DE</code></td></tr>
+<tr><td><code>sys.lang.full</code></td><td>Its name, in the language of Windows</td><td><code>Deutsch (Deutschland)</code></td></tr>
+<tr><td><code>sys.lang.id</code>, <code>sys.langid</code></td><td>Its number</td><td><code>1031</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><code>sys.loc</code> is the same as <code>sys.lang</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="k">if</i>(sys.lang.name==<i class="s">'de'</i>, <i class="s">'Ordner öffnen'</i>, <i class="s">'Open folder'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'The language of Windows: '</i> + sys.lang.full)</code></pre>
+<p><strong>You should see:</strong> <code>Ordner öffnen</code> on a German Windows, <code>Open folder</code> on every other.</p>
+<hr>
+<h2 id="sysdark">sys.dark <a class="here" href="#sysdark" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Is Windows in dark mode — to choose a color that can be read.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sys.dark → true / false</code></pre>
+<ul>
+<li>It is <em>Settings → Personalization → Colors → Choose your mode</em>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="k">if</i>(sys.dark, <i class="s">'Dark'</i>, <i class="s">'Light'</i>) + <i class="s">' mode'</i>)</code></pre>
+<p><strong>You should see:</strong> <code>Dark mode</code> or <code>Light mode</code>.</p>
+<hr>
+<h2 id="sysscreen-sysis_primary_monitor">sys.screen, sys.is_primary_monitor <a class="here" href="#sysscreen-sysis_primary_monitor" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+How many screens there are, how big the main one is, and did you click on the main one.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Gives</th></tr></thead><tbody>
+<tr><td><code>sys.screen</code></td><td>The size of the main screen: <code>1920x1080</code></td></tr>
+<tr><td><code>sys.screen.width</code>, <code>sys.screen.height</code></td><td>The same as numbers</td></tr>
+<tr><td><code>sys.screen.count</code></td><td>How many screens there are</td></tr>
+<tr><td><code>sys.is_primary_monitor</code>, <code>sys.screen.primary</code></td><td>true when you right-clicked on the main screen</td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Screens: '</i> + sys.screen.count + <i class="s">', the main one is '</i> + sys.screen)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'This is another screen'</i> <i class="p">where</i>=!sys.is_primary_monitor)</code></pre>
+<p><strong>You should see:</strong> e.g. <code>Screens: 1, the main one is 1920x1080</code>. The second row only when you right-click on a second
+screen.</p>
+<hr>
+<h2 id="sysmemory">sys.memory <a class="here" href="#sysmemory" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+How much memory the computer has and how much of it is free.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Gives</th></tr></thead><tbody>
+<tr><td><code>sys.memory</code>, <code>sys.memory.used</code></td><td>How much is used, in <strong>percent</strong></td></tr>
+<tr><td><code>sys.memory.total</code>, <code>sys.memory.free</code></td><td>All of it; what is free — in <strong>megabytes</strong></td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Memory: '</i> + sys.memory + <i class="s">'% used, '</i> + sys.memory.free + <i class="s">' MB free'</i>)</code></pre>
+<p><strong>You should see:</strong> e.g. <code>Memory: 41% used, 18933 MB free</code>.</p>
+<hr>
+<h2 id="syspower">sys.power <a class="here" href="#syspower" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+For a laptop: does it run on the battery, and how full is it.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Gives</th></tr></thead><tbody>
+<tr><td><code>sys.power</code></td><td><code>ac</code> — plugged in; <code>battery</code> — on the battery</td></tr>
+<tr><td><code>sys.power.is_ac</code></td><td>true when plugged in</td></tr>
+<tr><td><code>sys.power.battery</code></td><td>The battery in percent; -1 when there is none</td></tr>
+<tr><td><code>sys.power.is_charging</code></td><td>true while the battery is being charged</td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Battery: '</i> + sys.power.battery + <i class="s">'%'</i> <i class="p">where</i>=sys.power.battery&gt;=<i class="n">0</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Plugged in'</i> <i class="p">where</i>=sys.power.is_ac)</code></pre>
+<p><strong>You should see:</strong> on a laptop the first row with its charge, and <code>Plugged in</code> while the charger is in. On a desktop
+computer only <code>Plugged in</code>.</p>
+<hr>
+<h2 id="sysnetwork">sys.network <a class="here" href="#sysnetwork" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Is the computer on Wi-Fi or on a cable, and the name of the Wi-Fi — for a row that has a meaning only at home or only
+at work.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Gives</th></tr></thead><tbody>
+<tr><td><code>sys.network</code>, <code>sys.network.type</code></td><td><code>wifi</code>, <code>ethernet</code> or <code>none</code></td></tr>
+<tr><td><code>sys.network.name</code></td><td>The name of the Wi-Fi; empty when there is none</td></tr>
+</tbody></table></div>
+<ul>
+<li>With both a cable and Wi-Fi it is the one Windows lists first. A virtual network (of a VPN, of Hyper-V) may count as
+<code>ethernet</code>.</li>
+<li>⚠️ <strong>Known limitation:</strong> Windows 11 (24H2 and later) gives the name of the Wi-Fi only when <em>Settings → Privacy &amp;
+security → Location</em> is on for desktop apps; otherwise <code>sys.network.name</code> is empty.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Network: '</i> + sys.network + <i class="s">' '</i> + sys.network.name)</code></pre>
+<p><strong>You should see:</strong> <code>Network: wifi</code> and the name of your Wi-Fi, or <code>Network: ethernet</code>.</p>
+<hr>
+<h2 id="sysextended">sys.extended <a class="here" href="#sysextended" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Was <em>Shift</em> held down: Windows shows its longer, <em>extended</em> menu then.</p>
+<p><strong>Technical</strong></p>
+<pre><code>sys.extended → true / false</code></pre>
+<ul>
+<li>The same as <a href="key.html#keyshift-keyctrl-keyalt-keywin"><code>key.shift()</code></a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Extended menu'</i> <i class="p">where</i>=sys.extended)</code></pre>
+<p><strong>You should see:</strong> the row only after <em>Shift</em> + right-click.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>The folders, <code>sys.name</code>, <code>sys.type</code>, <code>sys.is64</code>, <code>sys.expand</code>, <code>sys.var</code>, <code>sys.dark</code>, <code>sys.is_primary_monitor</code>, <code>sys.ver</code>, <code>sys.version</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>sys.datetime</code> with the same letters, <code>sys.datetime.year</code> …</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>sys.is7orgreater</code>, <code>sys.is8orgreater</code>, <code>sys.is81orgreater</code> are true on Windows 10 and 11</td><td class="mid"><strong>&gt;</strong></td><td>False</td></tr>
+<tr><td><code>sys.is11orearlier</code> is true on Windows 11</td><td class="mid"><strong>&gt;</strong></td><td>False on every Windows 11 after the first one</td></tr>
+<tr><td><code>sys.isorgreater(6, 3)</code> is true on Windows 10 and 11</td><td class="mid"><strong>&gt;</strong></td><td>False: the two numbers are compared apart</td></tr>
+<tr><td><code>sys.is11orgreater</code></td><td class="mid"><strong>🆕</strong></td><td>Only <code>sys.s11orgreater</code></td></tr>
+<tr><td><code>sys.extended</code>: was <em>Shift</em> held down when you right-clicked</td><td class="mid"><strong>&gt;</strong></td><td>Is it held down when the script runs</td></tr>
+<tr><td><code>sys.lang</code>, <code>sys.loc</code>, <code>.id</code>, <code>.name</code>, <code>.country</code></td><td class="mid"><strong>=</strong></td><td>The same <em>(unofficial 1.9.19)</em>; not in 1.9.18</td></tr>
+<tr><td><code>sys.langid</code></td><td class="mid"><strong>=</strong></td><td>The same in 1.9.18; in 1.9.19 it is <code>sys.lang.id</code></td></tr>
+<tr><td><code>sys.lang.full</code></td><td class="mid"><strong>🆕</strong></td><td>Does not exist</td></tr>
+<tr><td><code>sys.cpu</code>, <code>sys.memory</code>, <code>sys.power</code>, <code>sys.screen</code>, <code>sys.network</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/str.html"><small>Previous</small>str</a><a class="next" href="../functions/this.html"><small>Next</small>this</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

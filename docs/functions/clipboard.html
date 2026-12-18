@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>clipboard — what you copied — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html" aria-current="page">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="clipboard--what-you-copied">clipboard — what you copied</h1>
+<p>The clipboard is where Windows keeps what you copied with <em>Copy</em> or Ctrl+C: a text, files, a picture.</p>
+<p><code>clipboard</code> reads the text and the files in it, and puts a text there.</p>
+<h2 id="all-clipboard-functions">All clipboard functions <a class="here" href="#all-clipboard-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#clipboard-clipboardget-clipboardlen">clipboard, clipboard.get, clipboard.len</a></td><td>The copied text; how long it is</td></tr>
+<tr><td><a href="#clipboardset-clipboardempty">clipboard.set, clipboard.empty</a></td><td>Copies a text; empties the clipboard</td></tr>
+<tr><td><a href="#clipboardis_empty-is_files-is_bitmap">clipboard.is_empty, .is_files, .is_bitmap</a></td><td>What is in the clipboard</td></tr>
+<tr><td><a href="#clipboardfiles">clipboard.files</a></td><td>The copied files</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="clipboard-clipboardget-clipboardlen">clipboard, clipboard.get, clipboard.len <a class="here" href="#clipboard-clipboardget-clipboardlen" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The text you copied last. Good for a row that does something with it: opens the copied link, writes the text in a file.</p>
+<p><strong>Technical</strong></p>
+<pre><code>clipboard → the text; nothing when no text is copied
+clipboard.get → the same
+clipboard.len → the number of characters; 0 when no text is copied</code></pre>
+<ul>
+<li><code>clipboard.length</code> is the same as <code>clipboard.len</code>.</li>
+<li>When files or a picture are copied there is no text: use <a href="#clipboardfiles">clipboard.files</a> or
+<a href="#clipboardis_empty-is_files-is_bitmap">clipboard.is_bitmap</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open the copied link'</i> <i class="p">where</i>=str.start(clipboard, <i class="s">'http'</i>) <i class="p">tip</i>=clipboard <i class="p">cmd</i>=clipboard)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copied text to a file'</i> <i class="p">type</i>=<i class="s">'back'</i> <i class="p">where</i>=clipboard.len&gt;<i class="n">0</i>
+    <i class="p">cmd</i>=io.file.create(<i class="s">'Copied text.txt'</i>, clipboard, <i class="k">true</i>, <i class="n">2</i>))</code></pre>
+<p><strong>You should see:</strong> copy an address from the browser — <code>Open the copied link</code> opens it. With any text copied, right-click
+the empty place of a folder: <code>Copied text to a file</code> makes a file with this text, its name ready to be typed.</p>
+<hr>
+<h2 id="clipboardset-clipboardempty">clipboard.set, clipboard.empty <a class="here" href="#clipboardset-clipboardempty" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>clipboard.set</code> copies a text, so you can paste it with Ctrl+V. <code>clipboard.empty</code> throws away what is copied.</p>
+<p><strong>Technical</strong></p>
+<pre><code>clipboard.set(text) → true / false
+clipboard(text) → the same
+clipboard.empty → true / false</code></pre>
+<ul>
+<li>Write them in <code>cmd=</code>. Anywhere else (<code>title=</code>, <code>where=</code> …) they work at every right-click and you lose what you copied.</li>
+<li><code>command.copy(text)</code> is the same as <code>clipboard.set(text)</code>.</li>
+<li>To ask whether the clipboard is empty use <a href="#clipboardis_empty-is_files-is_bitmap">clipboard.is_empty</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Copy'</i> <i class="p">mode</i>=<i class="s">'multiple'</i> <i class="p">where</i>=sel.count&gt;<i class="n">0</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Names'</i> <i class="p">cmd</i>=clipboard.set(str.join(sel.names, <i class="s">&quot;\n&quot;</i>)))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Paths'</i> <i class="p">cmd</i>=clipboard.set(str.join(sel.paths, <i class="s">&quot;\n&quot;</i>)))
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Empty the clipboard'</i> <i class="p">where</i>=!clipboard.is_empty <i class="p">cmd</i>=clipboard.empty)</code></pre>
+<p><strong>You should see:</strong> mark two files, click <code>Names</code> and paste in Notepad — the two names, one on a line. After
+<code>Empty the clipboard</code> there is nothing to paste and the row is gone.</p>
+<hr>
+<h2 id="clipboardis_empty-is_files-is_bitmap">clipboard.is_empty, .is_files, .is_bitmap <a class="here" href="#clipboardis_empty-is_files-is_bitmap" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+What is copied now: nothing, files or a picture. Good for showing a row only when it can do something.</p>
+<p><strong>Technical</strong></p>
+<pre><code>clipboard.is_empty → true when nothing at all is copied
+clipboard.is_files → true when files or folders are copied
+clipboard.is_bitmap → true when a picture is copied (a screenshot, a picture from the browser)</code></pre>
+<ul>
+<li>A picture <strong>file</strong> copied in Explorer is a file: <code>is_files</code>, not <code>is_bitmap</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'In the clipboard: '</i> + <i class="k">if</i>(clipboard.is_empty, <i class="s">'nothing'</i>, <i class="k">if</i>(clipboard.is_files, <i class="s">'files'</i>, <i class="k">if</i>(clipboard.is_bitmap, <i class="s">'a picture'</i>, <i class="s">'text'</i>))))</code></pre>
+<p><strong>You should see:</strong> copy a word — <code>In the clipboard: text</code>; copy a file — <code>files</code>; press Win+Shift+S and mark a part of the
+screen — <code>a picture</code>.</p>
+<hr>
+<h2 id="clipboardfiles">clipboard.files <a class="here" href="#clipboardfiles" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The files and folders you copied with <em>Copy</em> or <em>Cut</em>: their paths, names, how many they are.</p>
+<p><strong>Technical</strong></p>
+<pre><code>clipboard.files.count → how many
+
+clipboard.files(between?) → the paths as one text
+clipboard.files.name(between?) → the names: photo.jpg
+clipboard.files.title(between?) → the names without the extension: photo
+clipboard.files.ext(between?) → the extensions: .jpg
+clipboard.files.quote(between?, quote?) → the paths, each in &quot;…&quot;
+
+clipboard.files[0] → the path of the first one; [1] — of the second
+clipboard.files[0].name    .title    .ext    .quote(quote?)</code></pre>
+<ul>
+<li><code>between</code> — what stands between them; a new line when not given.</li>
+<li><code>quote</code> — another sign in place of <code>&quot;</code>.</li>
+<li>A number after the last file gives nothing.</li>
+<li><code>clipboard.files.len</code> is the length of the whole text, not the number of files.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Copied files: '</i> + clipboard.files.count <i class="p">where</i>=clipboard.is_files)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'First: '</i> + clipboard.files[<i class="n">0</i>].name)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'All: '</i> + clipboard.files.name(<i class="s">', '</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Paths as text'</i> <i class="p">cmd</i>=clipboard.set(clipboard.files.quote))
+}</code></pre>
+<p><strong>You should see:</strong> copy two files with Ctrl+C: the menu <code>Copied files: 2</code> with their names. After <code>Paths as text</code> Ctrl+V
+in Notepad writes the two paths in quotes.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>clipboard</code>, <code>.get</code>, <code>.set</code>, <code>.len</code>, <code>.length</code>, <code>.empty</code>, <code>.is_bitmap</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>clipboard.is_empty</code>: is anything at all copied</td><td class="mid"><strong>&gt;</strong></td><td>Looks only for a text, and says false also when there is none</td></tr>
+<tr><td><code>clipboard.files</code> and everything after it, <code>clipboard.is_files</code></td><td class="mid"><strong>🆕</strong></td><td>—</td></tr>
+<tr><td><code>clipboard.set</code>, <code>clipboard.empty</code> say whether it worked</td><td class="mid"><strong>&gt;</strong></td><td>Give nothing</td></tr>
+<tr><td>The clipboard is held by another program: tries again for a moment</td><td class="mid"><strong>&gt;</strong></td><td>Gives up at once</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/app.html"><small>Previous</small>app</a><a class="next" href="../functions/color.html"><small>Next</small>color</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

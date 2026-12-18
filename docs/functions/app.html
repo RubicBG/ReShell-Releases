@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>app — ReShell itself — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html" aria-current="page">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="app--reshell-itself">app — ReShell itself</h1>
+<p><code>app</code> tells where ReShell and your script are and which version it is, keeps small values between two right-clicks, and
+can read the script again or turn ReShell off.</p>
+<blockquote>
+<p><strong>Brackets are optional</strong> where nothing is given: <code>app.dir</code> and <code>app.dir()</code> are the same.</p>
+</blockquote>
+<h2 id="all-app-functions">All app functions <a class="here" href="#all-app-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#appcfg-appdir-appexe-appdll">app.cfg, app.dir, app.exe, app.dll</a></td><td>The files of ReShell</td></tr>
+<tr><td><a href="#appname-appver-appversion-appis64">app.name, app.ver, app.version, app.is64</a></td><td>Its name and version</td></tr>
+<tr><td><a href="#appset-appget-appexists-appdelete">app.set, app.get, app.exists, app.delete</a></td><td>Keep a value, read it later</td></tr>
+<tr><td><a href="#appreload">app.reload</a></td><td>Read the script again</td></tr>
+<tr><td><a href="#appunload">app.unload</a></td><td>Turn ReShell off until you want it back</td></tr>
+<tr><td><a href="#appabout">app.about</a></td><td>A small window: the version and the script</td></tr>
+<tr><td><a href="#appused-appprocess">app.used, app.process</a></td><td>The programs ReShell is loaded in</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="appcfg-appdir-appexe-appdll">app.cfg, app.dir, app.exe, app.dll <a class="here" href="#appcfg-appdir-appexe-appdll" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Where things are: your script, the folder of ReShell, its program. Handy for a row that opens the script for editing, and
+for your own icons and tools kept beside the script.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Gives</th></tr></thead><tbody>
+<tr><td><code>app.cfg</code></td><td>The path of the main script, usually <code>…\reshell.nss</code></td></tr>
+<tr><td><code>app.dir</code>, <code>app.directory</code></td><td>The folder of ReShell: where you put <code>reshell.dll</code> when you installed it</td></tr>
+<tr><td><code>app.exe</code></td><td>The path of <code>reshell-console.exe</code>; <code>image=app.exe</code> shows the icon of ReShell</td></tr>
+<tr><td><code>app.dll</code></td><td>The path of the <code>reshell.dll</code> that is loaded now</td></tr>
+</tbody></table></div>
+<ul>
+<li>Files kept beside <strong>the script</strong> — icons, tools: <code>path.parent(app.cfg)</code>. It is right also when the script is not in the
+folder of ReShell.</li>
+<li><code>app.dll</code> and <code>app.exe</code> are in a folder of their own in <code>%LOCALAPPDATA%\ReShell</code>: Explorer holds its files, and so the
+ones in <code>app.dir</code> can be replaced by a new version.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Edit my script'</i> <i class="p">image</i>=app.exe <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@app.cfg&quot;'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Folder of the script'</i> <i class="p">cmd</i>=path.parent(app.cfg))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Folder of ReShell'</i> <i class="p">cmd</i>=app.dir)</code></pre>
+<p><strong>You should see:</strong> the first row, with the icon of ReShell, opens your script in Notepad; the other two open the
+folders.</p>
+<hr>
+<h2 id="appname-appver-appversion-appis64">app.name, app.ver, app.version, app.is64 <a class="here" href="#appname-appver-appversion-appis64" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The name and the version of ReShell.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Gives</th></tr></thead><tbody>
+<tr><td><code>app.name</code></td><td><code>ReShell</code></td></tr>
+<tr><td><code>app.ver</code>, <code>app.version</code></td><td>The version, e.g. <code>2.0.0</code></td></tr>
+<tr><td><code>app.ver.major</code> · <code>.minor</code> · <code>.build</code></td><td>Its numbers: 2 · 0 · 0</td></tr>
+<tr><td><code>app.is64</code></td><td>true: the 64-bit ReShell</td></tr>
+</tbody></table></div>
+<ul>
+<li>After <code>app.version.</code> the same parts: <code>app.version.major</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=app.name + <i class="s">' '</i> + app.ver)</code></pre>
+<p><strong>You should see:</strong> e.g. <code>ReShell 2.0.0</code>.</p>
+<hr>
+<h2 id="appset-appget-appexists-appdelete">app.set, app.get, app.exists, app.delete <a class="here" href="#appset-appget-appexists-appdelete" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A variable set by a click is kept only until the script is read again (when you save it, or Explorer starts again).
+<code>app.set</code> keeps a value under a name; the next right-click — even after a restart — <code>app.get</code> gives it back. With it you
+can make a switch of your own in the menu.</p>
+<p><strong>Technical</strong></p>
+<pre><code>app.set(name, value) → true / false     keep it; true when it was kept
+app.get(name) → string                  read it; empty when there is none
+app.exists(name) → true / false         is there such a value
+app.delete(name) → true / false         take it away; app.remove is the same</code></pre>
+<ul>
+<li>A value is kept as text: after <code>app.set('n', 5)</code>, <code>app.get('n')</code> gives <code>'5'</code>.</li>
+<li>The values are for this user, in the registry: <code>HKEY_CURRENT_USER\Software\ReShell\Variables</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>A switch: the row <em>Tools</em> is there only while it is on.</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Show my tools'</i> <i class="p">checked</i>=app.exists(<i class="s">'tools'</i>)
+    <i class="p">cmd</i>=<i class="k">if</i>(app.exists(<i class="s">'tools'</i>), app.delete(<i class="s">'tools'</i>), app.set(<i class="s">'tools'</i>, <i class="n">1</i>)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Tools'</i> <i class="p">where</i>=app.exists(<i class="s">'tools'</i>) <i class="p">cmd</i>=<i class="s">'notepad.exe'</i>)</code></pre>
+<p>Keep the last file:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Remember this file'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">cmd</i>=app.set(<i class="s">'last'</i>, sel.path))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Last: '</i> + app.get(<i class="s">'last'</i>) <i class="p">where</i>=app.exists(<i class="s">'last'</i>) <i class="p">cmd</i>=app.get(<i class="s">'last'</i>))</code></pre>
+<p><strong>You should see:</strong> a click on <code>Show my tools</code> puts a check mark on it, and <code>Tools</code> is there at the next right-click;
+another click takes both away. After <code>Remember this file</code> the row <code>Last: …</code> opens that file, also tomorrow.</p>
+<hr>
+<h2 id="appreload">app.reload <a class="here" href="#appreload" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Reads your script again. ReShell does it by itself when a file of the script was changed and saved; use this one when you
+turned that off with <code>settings.reload</code>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>app.reload → true / false</code></pre>
+<ul>
+<li>The script is read at the next right-click. <em>Ctrl + right-click</em> does the same with no row in the menu.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Read the script again'</i> <i class="p">cmd</i>=app.reload)</code></pre>
+<p><strong>You should see:</strong> nothing at once; the next menu comes from the script as it is now. <code>reshell.log</code> says <em>app.reload</em>.</p>
+<hr>
+<h2 id="appunload">app.unload <a class="here" href="#appunload" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Turns ReShell off: you get the menus of Windows, until you turn it on again with <strong>Ctrl + right-click</strong>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>app.unload → true / false</code></pre>
+<ul>
+<li><em>Ctrl + Win + right-click</em> does the same with no row in the menu.</li>
+<li>A restart of Explorer turns ReShell on again too.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'ReShell off (Ctrl + right-click: on)'</i> <i class="p">cmd</i>=app.unload)</code></pre>
+<p><strong>You should see:</strong> after the click the next right-click shows the menu of Windows. <em>Ctrl + right-click</em> brings yours
+back.</p>
+<hr>
+<h2 id="appabout">app.about <a class="here" href="#appabout" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A small window with the version of ReShell and the path of the script — the two things to send when you ask for help.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'About ReShell'</i> <i class="p">cmd</i>=app.about)</code></pre>
+<p><strong>You should see:</strong> a window <em>About</em>: <code>ReShell</code>, <code>version 2.0.0</code> and the path of your script.</p>
+<hr>
+<h2 id="appused-appprocess">app.used, app.process <a class="here" href="#appused-appprocess" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Which programs have ReShell loaded now. Such a program must be closed before <code>reshell.dll</code> can be replaced.</p>
+<p><strong>Technical</strong></p>
+<pre><code>app.used → string</code></pre>
+<ul>
+<li>One line for each program: its number in <em>Task Manager</em> (PID) and its path. <code>app.process</code> and <code>process.used</code> are the
+same.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Who uses ReShell'</i> <i class="p">cmd</i>=msg(app.used))</code></pre>
+<p><strong>You should see:</strong> a message with at least <code>C:\Windows\explorer.exe</code>.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>app.cfg</code>, <code>app.dir</code>, <code>app.ver</code> and its parts, <code>app.is64</code>, <code>app.used</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>app.reload</code>, <code>app.unload</code>, <code>app.about</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>app.dll</code>, <code>app.exe</code> are a copy in <code>%LOCALAPPDATA%\ReShell</code>: the files in <code>app.dir</code> can be replaced while Explorer runs</td><td class="mid"><strong>≠</strong></td><td>In <code>app.dir</code></td></tr>
+<tr><td><code>app.name</code> is <code>ReShell</code></td><td class="mid"><strong>≠</strong></td><td>The name of Nilesoft Shell</td></tr>
+<tr><td><code>app.set</code>, <code>app.get</code>, <code>app.exists</code>, <code>app.delete</code>, <code>app.remove</code></td><td class="mid"><strong>=</strong></td><td>The same <em>(unofficial 1.9.19)</em>; not in 1.9.18. The values kept by Shell are not read</td></tr>
+<tr><td><code>app.var</code> is accepted and gives nothing</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/general.html"><small>Previous</small>General</a><a class="next" href="../functions/clipboard.html"><small>Next</small>clipboard</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

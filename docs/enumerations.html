@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Enumerations — ReShell</title>
+<link rel="icon" href="site/reshell.ico">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="index.html"><img src="site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="index.html">Overview</a></li>
+<li><a href="before-you-install.html">Before you install</a></li>
+<li><a href="get-started.html">Get started</a></li>
+<li><a href="tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="tutorial/commands.html">Your own commands</a></li><li><a href="tutorial/console.html">Console commands</a></li><li><a href="tutorial/program-commands.html">Commands of a program</a></li><li><a href="tutorial/faster.html">A faster menu</a></li><li><a href="tutorial/whole-menu.html">A whole menu</a></li><li><a href="tutorial/base.html">A menu with base()</a></li><li><a href="tutorial/tree.html">A folder tree</a></li><li><a href="tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="syntax.html">Syntax</a></li>
+<li><details><summary><a href="menu/menu.html">Menu</a></summary><ul><li><a href="menu/when.html">When a row shows</a></li><li><a href="menu/look.html">How a row looks</a></li><li><a href="menu/place.html">Where a row stands</a></li><li><a href="menu/click.html">What a click does</a></li><li><a href="menu/windows.html">Windows' own rows</a></li><li><a href="menu/own.html">A menu of its own</a></li><li><a href="menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="settings.html">Settings</a></li>
+<li><details><summary><a href="theme/theme.html">Themes</a></summary><ul><li><a href="theme/background.html">Background</a></li><li><a href="theme/rows.html">Rows</a></li><li><a href="theme/frame.html">Frame and size</a></li><li><a href="theme/images.html">Pictures</a></li><li><a href="theme/banner.html">Banner</a></li><li><a href="theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="functions/functions.html">Functions</a></summary><ul><li><a href="functions/general.html">General</a></li><li><a href="functions/app.html">app</a></li><li><a href="functions/clipboard.html">clipboard</a></li><li><a href="functions/color.html">color</a></li><li><a href="functions/command.html">command</a></li><li><a href="functions/image.html">image</a></li><li><a href="functions/input.html">input</a></li><li><a href="functions/io.html">io</a></li><li><a href="functions/key.html">key</a></li><li><a href="functions/msg.html">msg</a></li><li><a href="functions/package.html">package</a></li><li><a href="functions/path.html">path</a></li><li><a href="functions/process.html">process</a></li><li><a href="functions/reg.html">reg</a></li><li><a href="functions/run.html">run</a></li><li><a href="functions/sel.html">sel</a></li><li><a href="functions/str.html">str</a></li><li><a href="functions/sys.html">sys</a></li><li><a href="functions/this.html">this</a></li><li><a href="functions/toast.html">toast</a></li><li><a href="functions/user.html">user</a></li><li><a href="functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="keywords.html">All keywords</a></li>
+<li><a href="enumerations.html" aria-current="page">Enumerations</a></li>
+<li><a href="glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="windows-names/system-items.html">System items</a></li><li><a href="windows-names/properties.html">File properties</a></li><li><a href="windows-names/known-folders.html">Known folders</a></li><li><a href="windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="reshell-console.html">reshell-console.exe</a></li>
+<li><a href="log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="comparison.html">Comparison</a></li>
+<li><a href="journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="enumerations">Enumerations</h1>
+<p><strong>In plain words</strong><br>
+Some properties accept only a few fixed choices — where an item stands, whether it is hidden, how
+many files must be selected. Behind every choice there is a number, but you never need to remember it:
+each choice has a <strong>name</strong>. <code>mode.multiple</code> is easier to read than <code>4</code>, and it keeps working even if
+the number changes one day.</p>
+<p>A name has two parts: the group and the choice — <code>type.file</code>, <code>vis.hidden</code>, <code>pos.top</code>.
+The names of Windows' own menu items (<code>id.copy</code>, <code>id.paste</code> …) are many more; they have their own page, <a href="windows-names/system-items.html">System items</a>.</p>
+<h2 id="how-to-use-them">How to use them <a class="here" href="#how-to-use-them" aria-label="Link to this part">#</a></h2>
+<p><strong>In a property</strong> you can write the whole name, or only the choice:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Hello'</i> <i class="p">mode</i>=mode.multiple)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Hello'</i> <i class="p">mode</i>=multiple)        <i class="c">// the same</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Hello'</i> <i class="p">mode</i>=<i class="s">'multiple'</i>)      <i class="c">// the same</i></code></pre>
+<p><strong>In a condition</strong> you compare with <code>==</code>:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Only for files'</i> <i class="p">type</i>=<i class="s">'*'</i> <i class="p">vis</i>=sel.type == type.file)</code></pre>
+<h3 id="groups-inside-groups-typedrive-and-typeback">Groups inside groups: <code>type.drive</code> and <code>type.back</code> <a class="here" href="#groups-inside-groups-typedrive-and-typeback" aria-label="Link to this part">#</a></h3>
+<p><code>sel.type</code> gives the <strong>exact</strong> kind of what you clicked. A hard disk is <code>type.fixed</code>, a USB stick is
+<code>type.usb</code>. <code>type.drive</code> is not one kind — it is the name of the <strong>whole group</strong> of drives. So:</p>
+<div class="wide"><table><thead><tr><th>You clicked <code>C:\</code></th><th>Answer</th></tr></thead><tbody>
+<tr><td><code>sel.type == type.fixed</code></td><td><code>1</code> — exactly this kind</td></tr>
+<tr><td><code>sel.type == type.drive</code></td><td><code>0</code> — <code>==</code> compares exact kinds, and <code>fixed</code> is not <code>drive</code></td></tr>
+<tr><td><code>sel.type(type.drive)</code></td><td><code>1</code> — <strong>is it one of the drives?</strong></td></tr>
+</tbody></table></div>
+<p>Use <code>sel.type(type.drive)</code> for a group and <code>==</code> for an exact kind. The same goes for <code>type.back</code> (the
+empty space of any folder or drive). <code>sel.type(…)</code> also works when several files are selected: it
+answers whether <strong>any</strong> of them is of that kind.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'type: '</i> + sel.type <i class="p">type</i>=<i class="s">'*'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'a drive'</i> <i class="p">type</i>=<i class="s">'*'</i> <i class="p">vis</i>=sel.type(type.drive))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'several selected'</i> <i class="p">type</i>=<i class="s">'*'</i> <i class="p">mode</i>=multiple <i class="p">vis</i>=sel.mode == mode.multiple)</code></pre>
+<p><strong>You should see:</strong> right-click a file → <code>type: 1</code>. Right-click <code>C:\</code> → <code>type: 5</code> and <code>a drive</code>.
+Select two files of different kinds and right-click → <code>several selected</code> (and <code>type: 1</code>).</p>
+<hr>
+<h2 id="type--what-was-clicked">type — what was clicked <a class="here" href="#type--what-was-clicked" aria-label="Link to this part">#</a></h2>
+<p>Used with <code>sel.type</code>, and in the <code>type=</code> property of an item (where it is shown).</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>type.unknown</code></td><td>-1</td><td>Nothing that ReShell knows</td></tr>
+<tr><td><code>type.file</code></td><td>1</td><td>A file</td></tr>
+<tr><td><code>type.dir</code>, <code>type.directory</code></td><td>2</td><td>A folder</td></tr>
+<tr><td><code>type.namespace</code></td><td>3</td><td>A virtual folder: Control Panel, This PC's special places …</td></tr>
+<tr><td><code>type.drive</code></td><td>4</td><td><strong>Group:</strong> any drive below. Check it with <code>sel.type(type.drive)</code></td></tr>
+<tr><td><code>type.fixed</code></td><td>5</td><td>A hard disk</td></tr>
+<tr><td><code>type.removable</code></td><td>6</td><td>A removable disk (card reader …)</td></tr>
+<tr><td><code>type.usb</code></td><td>7</td><td>A USB drive</td></tr>
+<tr><td><code>type.dvd</code>, <code>type.cd</code></td><td>8</td><td>A CD/DVD drive</td></tr>
+<tr><td><code>type.vhd</code></td><td>9</td><td>A virtual disk (<code>.vhd</code>, <code>.vhdx</code>)</td></tr>
+<tr><td><code>type.remote</code></td><td>10</td><td>A network drive</td></tr>
+<tr><td><code>type.desktop</code></td><td>21</td><td>The empty space of the desktop, and <em>Desktop</em> in the tree on the left</td></tr>
+<tr><td><code>type.computer</code></td><td>22</td><td>This PC</td></tr>
+<tr><td><code>type.recyclebin</code></td><td>23</td><td>The Recycle Bin</td></tr>
+<tr><td><code>type.taskbar</code></td><td>24</td><td>The taskbar</td></tr>
+<tr><td><code>type.back</code></td><td>100</td><td><strong>Group:</strong> the empty space of any folder or drive. Check it with <code>sel.type(type.back)</code></td></tr>
+<tr><td><code>type.back.dir</code> … <code>type.back.remote</code></td><td>102 … 110</td><td>The empty space of that kind (<code>type.back.dir</code> = inside a folder, but not the desktop: write <code>type='back'</code> for both)</td></tr>
+</tbody></table></div>
+<h2 id="mode--how-many-are-selected">mode — how many are selected <a class="here" href="#mode--how-many-are-selected" aria-label="Link to this part">#</a></h2>
+<p>Used in the <code>mode=</code> property of an item and with <code>sel.mode</code>. Without <code>mode=</code>, an item is shown only
+when <strong>one</strong> object is selected.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th><code>sel.mode</code> is it when</th><th>With <code>mode=</code>, the row shows for</th></tr></thead><tbody>
+<tr><td><code>mode.none</code></td><td>0</td><td>Nothing is selected</td><td>Anything, as <code>multiple</code></td></tr>
+<tr><td><code>mode.single</code></td><td>1</td><td>One object, or the empty space of a folder</td><td>One object</td></tr>
+<tr><td><code>mode.multi_unique</code>, <code>mode.unique</code></td><td>2</td><td>Several of one kind: files with one extension, or only folders</td><td>One, or several of one kind</td></tr>
+<tr><td><code>mode.multi_single</code></td><td>3</td><td>Several files with different extensions (or drives of different kinds)</td><td>All but files and folders mixed</td></tr>
+<tr><td><code>mode.multiple</code>, <code>mode.multi</code></td><td>4</td><td>Files and folders mixed</td><td>Anything</td></tr>
+</tbody></table></div>
+<p>More, with examples: <a href="menu/when.html#mode">When a row shows → mode</a>.</p>
+<h2 id="vis--how-an-item-looks">vis — how an item looks <a class="here" href="#vis--how-an-item-looks" aria-label="Link to this part">#</a></h2>
+<p>Used in the <code>vis=</code> property. <code>vis.</code> can also be written <code>visibility.</code>.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>The item is</th></tr></thead><tbody>
+<tr><td><code>vis.hidden</code>, <code>vis.remove</code></td><td>0</td><td>Not shown</td></tr>
+<tr><td><code>vis.normal</code>, <code>vis.enable</code>, <code>vis.enabled</code>, <code>vis.visible</code></td><td>1</td><td>Shown and clickable</td></tr>
+<tr><td><code>vis.disable</code>, <code>vis.disabled</code></td><td>2</td><td>Shown in grey, not clickable</td></tr>
+<tr><td><code>vis.static</code></td><td>3</td><td>Shown as a label (plain text, not clickable), with its picture</td></tr>
+<tr><td><code>vis.label</code></td><td>4</td><td>Shown as a label, without a picture</td></tr>
+</tbody></table></div>
+<p>A condition works too: <code>vis=sel.count &gt; 1</code> — <code>1</code> (shown) or <code>0</code> (hidden).
+<code>vis.static</code> and <code>vis.label</code> are meant for your own items (<code>item</code>, <code>menu</code>).</p>
+<h2 id="sep--a-line-next-to-an-item">sep — a line next to an item <a class="here" href="#sep--a-line-next-to-an-item" aria-label="Link to this part">#</a></h2>
+<p>Used in the <code>sep=</code> property. <code>sep.</code> can also be written <code>separator.</code>.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>Line</th></tr></thead><tbody>
+<tr><td><code>sep.none</code></td><td>0</td><td>No line</td></tr>
+<tr><td><code>sep.top</code>, <code>sep.before</code></td><td>1</td><td>Above the item</td></tr>
+<tr><td><code>sep.bottom</code>, <code>sep.after</code></td><td>2</td><td>Below the item</td></tr>
+<tr><td><code>sep.both</code></td><td>3</td><td>Above and below</td></tr>
+</tbody></table></div>
+<h2 id="pos--where-an-item-stands">pos — where an item stands <a class="here" href="#pos--where-an-item-stands" aria-label="Link to this part">#</a></h2>
+<p>Used in the <code>pos=</code> property. A number counts from the top: <code>pos=0</code> is the first place.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>Place</th></tr></thead><tbody>
+<tr><td><code>pos.auto</code></td><td>-4</td><td>Where ReShell decides (by default)</td></tr>
+<tr><td><code>pos.middle</code></td><td>-3</td><td>In the middle of the menu</td></tr>
+<tr><td><code>pos.top</code></td><td>-2</td><td>At the top</td></tr>
+<tr><td><code>pos.bottom</code></td><td>-1</td><td>At the bottom</td></tr>
+<tr><td><code>pos.near</code></td><td>-5</td><td>Next to the mouse: first in the menu, or last when the menu opens upwards (quick commands like Cut, Copy, Paste)</td></tr>
+</tbody></table></div>
+<h2 id="cmd--how-a-programs-window-opens">cmd — how a program's window opens <a class="here" href="#cmd--how-a-programs-window-opens" aria-label="Link to this part">#</a></h2>
+<p>Used in the <code>window=</code> property of an item with <code>cmd=</code>. <code>cmd.</code> can also be written <code>launch.</code>, <code>run.</code>,
+<code>exec.</code> or <code>shell.</code>.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>Window</th></tr></thead><tbody>
+<tr><td><code>cmd.hidden</code></td><td>0</td><td>Not shown at all</td></tr>
+<tr><td><code>cmd.normal</code>, <code>cmd.show</code>, <code>cmd.visible</code></td><td>1</td><td>Normal</td></tr>
+<tr><td><code>cmd.minimized</code></td><td>2</td><td>Minimized</td></tr>
+<tr><td><code>cmd.maximized</code></td><td>3</td><td>Maximized</td></tr>
+</tbody></table></div>
+<h2 id="tip--the-color-of-a-tooltip">tip — the color of a tooltip <a class="here" href="#tip--the-color-of-a-tooltip" aria-label="Link to this part">#</a></h2>
+<p>Used in the <code>tip=</code> property: <code>tip=['Deletes the file', tip.danger]</code>. The style sets the <strong>background</strong>
+of the tooltip; its text is black on a light menu and white on a dark one. The menu follows Windows'
+light or dark mode. Each color can be changed in the theme (<code>theme.tip.danger = #ff0000</code>).</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>Light menu</th><th>Dark menu</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>tip.default</code></td><td>0</td><td><img src="images/tip/default-light.svg" alt="default"></td><td><img src="images/tip/default-dark.svg" alt="default"></td><td>Normal: the colors of the menu</td></tr>
+<tr><td><code>tip.primary</code></td><td>1</td><td><img src="images/tip/primary-light.svg" alt="primary"></td><td><img src="images/tip/primary-dark.svg" alt="primary"></td><td>Main</td></tr>
+<tr><td><code>tip.info</code></td><td>2</td><td><img src="images/tip/info-light.svg" alt="info"></td><td><img src="images/tip/info-dark.svg" alt="info"></td><td>Information</td></tr>
+<tr><td><code>tip.success</code></td><td>3</td><td><img src="images/tip/success-light.svg" alt="success"></td><td><img src="images/tip/success-dark.svg" alt="success"></td><td>Success</td></tr>
+<tr><td><code>tip.warning</code></td><td>4</td><td><img src="images/tip/warning-light.svg" alt="warning"></td><td><img src="images/tip/warning-dark.svg" alt="warning"></td><td>Warning</td></tr>
+<tr><td><code>tip.danger</code></td><td>5</td><td><img src="images/tip/danger-light.svg" alt="danger"></td><td><img src="images/tip/danger-dark.svg" alt="danger"></td><td>Danger</td></tr>
+</tbody></table></div>
+<h2 id="keys--the-color-of-a-keyboard-shortcut">keys — the color of a keyboard shortcut <a class="here" href="#keys--the-color-of-a-keyboard-shortcut" aria-label="Link to this part">#</a></h2>
+<p>Used in the <code>keys=</code> property: <code>keys=['Ctrl+X', keys.danger]</code>. The style sets the color of the <strong>text</strong>
+of the shortcut, on the menu's background. These are the colors of Windows 11, drawn a little
+see-through (about 65 %), so the shortcut stays quieter than the title. A color of your own is drawn
+as written: <code>keys=['Ctrl+X', #ff0000]</code>. Each part can have its own color or style:
+<code>keys=[['Ctrl', #ff0000], ['+X', keys.success]]</code> — more on the <code>keys</code> property in <a href="menu/look.html#keys">How a row looks</a>.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>Light menu</th><th>Dark menu</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>keys.default</code></td><td>0</td><td><img src="images/keys/default-light.svg" alt="default"></td><td><img src="images/keys/default-dark.svg" alt="default"></td><td>Normal: the colors of the menu</td></tr>
+<tr><td><code>keys.primary</code></td><td>1</td><td><img src="images/keys/primary-light.svg" alt="primary"></td><td><img src="images/keys/primary-dark.svg" alt="primary"></td><td>Main</td></tr>
+<tr><td><code>keys.info</code></td><td>2</td><td><img src="images/keys/info-light.svg" alt="info"></td><td><img src="images/keys/info-dark.svg" alt="info"></td><td>Information</td></tr>
+<tr><td><code>keys.success</code></td><td>3</td><td><img src="images/keys/success-light.svg" alt="success"></td><td><img src="images/keys/success-dark.svg" alt="success"></td><td>Success</td></tr>
+<tr><td><code>keys.warning</code></td><td>4</td><td><img src="images/keys/warning-light.svg" alt="warning"></td><td><img src="images/keys/warning-dark.svg" alt="warning"></td><td>Warning</td></tr>
+<tr><td><code>keys.danger</code></td><td>5</td><td><img src="images/keys/danger-light.svg" alt="danger"></td><td><img src="images/keys/danger-dark.svg" alt="danger"></td><td>Danger</td></tr>
+</tbody></table></div>
+<h2 id="style--the-look-of-a-row">style — the look of a row <a class="here" href="#style--the-look-of-a-row" aria-label="Link to this part">#</a></h2>
+<p>Used in the <code>style=</code> property: <code>style=style.danger</code>, <code>style=[style.bold, #C42B1C]</code> — see
+<a href="menu/look.html#style">How a row looks</a>. The colors are those of <code>keys.*</code> above, in full strength. A name of your own:
+<a href="theme/rows.html#style">theme.style</a>.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>Light menu</th><th>Dark menu</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>style.default</code></td><td>0</td><td><img src="images/style/default-light.svg" alt="default"></td><td><img src="images/style/default-dark.svg" alt="default"></td><td>As the theme</td></tr>
+<tr><td><code>style.primary</code></td><td>1</td><td><img src="images/style/primary-light.svg" alt="primary"></td><td><img src="images/style/primary-dark.svg" alt="primary"></td><td>Main</td></tr>
+<tr><td><code>style.info</code></td><td>2</td><td><img src="images/style/info-light.svg" alt="info"></td><td><img src="images/style/info-dark.svg" alt="info"></td><td>Information</td></tr>
+<tr><td><code>style.success</code></td><td>3</td><td><img src="images/style/success-light.svg" alt="success"></td><td><img src="images/style/success-dark.svg" alt="success"></td><td>Success</td></tr>
+<tr><td><code>style.warning</code></td><td>4</td><td><img src="images/style/warning-light.svg" alt="warning"></td><td><img src="images/style/warning-dark.svg" alt="warning"></td><td>Warning</td></tr>
+<tr><td><code>style.danger</code></td><td>5</td><td><img src="images/style/danger-light.svg" alt="danger"></td><td><img src="images/style/danger-dark.svg" alt="danger"></td><td>Danger</td></tr>
+<tr><td><code>style.bold</code></td><td>6</td><td><img src="images/style/bold-light.svg" alt="bold"></td><td><img src="images/style/bold-dark.svg" alt="bold"></td><td>The title in bold</td></tr>
+<tr><td><code>style.italic</code></td><td>7</td><td><img src="images/style/italic-light.svg" alt="italic"></td><td><img src="images/style/italic-dark.svg" alt="italic"></td><td>The title in italic</td></tr>
+<tr><td><code>style.inherit</code></td><td>8</td><td></td><td></td><td>As the menu the row is in; the same as <code>inherit</code></td></tr>
+</tbody></table></div>
+<h2 id="view--the-size-of-the-menu">view — the size of the menu <a class="here" href="#view--the-size-of-the-menu" aria-label="Link to this part">#</a></h2>
+<p>Used in <code>theme.view</code>.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th></tr></thead><tbody>
+<tr><td><code>view.auto</code></td><td>-1</td></tr>
+<tr><td><code>view.compact</code></td><td>0</td></tr>
+<tr><td><code>view.small</code></td><td>2</td></tr>
+<tr><td><code>view.medium</code></td><td>4</td></tr>
+<tr><td><code>view.midsize</code></td><td>6</td></tr>
+<tr><td><code>view.large</code></td><td>8</td></tr>
+<tr><td><code>view.wide</code></td><td>10</td></tr>
+</tbody></table></div>
+<h2 id="effect--the-background-of-the-menu">effect — the background of the menu <a class="here" href="#effect--the-background-of-the-menu" aria-label="Link to this part">#</a></h2>
+<p>Used in <code>theme.background.effect</code>. On battery saver, without transparency effects, or without a
+graphics card Windows shows only the theme color for all of them.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>Background</th></tr></thead><tbody>
+<tr><td><code>effect.none</code></td><td>0</td><td>The theme color</td></tr>
+<tr><td><code>effect.transparent</code></td><td>1</td><td>See-through</td></tr>
+<tr><td><code>effect.blur</code></td><td>2</td><td>Blurred</td></tr>
+<tr><td><code>effect.acrylic</code></td><td>3</td><td>Acrylic</td></tr>
+<tr><td><code>effect.mica</code></td><td>4</td><td>Mica (Windows 11)</td></tr>
+<tr><td><code>effect.tabbed</code></td><td>5</td><td>Mica Alt (Windows 11)</td></tr>
+<tr><td><code>effect.acrylic11</code></td><td>6</td><td>Acrylic of Windows 11</td></tr>
+</tbody></table></div>
+<h2 id="animation--how-the-menu-appears">animation — how the menu appears <a class="here" href="#animation--how-the-menu-appears" aria-label="Link to this part">#</a></h2>
+<p>Used in <code>theme.animation.type</code>.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th></tr></thead><tbody>
+<tr><td><code>animation.none</code></td><td>0</td></tr>
+<tr><td><code>animation.fade</code></td><td>1</td></tr>
+<tr><td><code>animation.slide</code></td><td>2</td></tr>
+<tr><td><code>animation.zoom</code></td><td>3</td></tr>
+<tr><td><code>animation.pop</code></td><td>4</td></tr>
+<tr><td><code>animation.fold</code></td><td>5</td></tr>
+<tr><td><code>animation.wipe</code></td><td>6</td></tr>
+</tbody></table></div>
+<h2 id="align--buttons-on-a-row">align — buttons on a row <a class="here" href="#align--buttons-on-a-row" aria-label="Link to this part">#</a></h2>
+<p>Used in <code>expanded=[kind, align, onrow]</code>.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th></tr></thead><tbody>
+<tr><td><code>align.left</code></td><td>0</td></tr>
+<tr><td><code>align.right</code></td><td>1</td></tr>
+<tr><td><code>align.center</code></td><td>2</td></tr>
+<tr><td><code>align.stretch</code></td><td>3</td></tr>
+</tbody></table></div>
+<h2 id="origin--where-a-windows-item-comes-from">origin — where a Windows item comes from <a class="here" href="#origin--where-a-windows-item-comes-from" aria-label="Link to this part">#</a></h2>
+<p>Used with <code>this.origin</code>. In the order they stand in the menu.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>The item comes from</th></tr></thead><tbody>
+<tr><td><code>origin.script</code></td><td>0</td><td>Your <code>.nss</code> script</td></tr>
+<tr><td><code>origin.top</code></td><td>1</td><td>Windows' commands at the top: View, Sort by, Group by, Refresh …</td></tr>
+<tr><td><code>origin.reg</code></td><td>2</td><td>A command written in the registry (<code>shell</code> keys)</td></tr>
+<tr><td><code>origin.store</code></td><td>3</td><td>A Store app</td></tr>
+<tr><td><code>origin.system</code></td><td>4</td><td>Windows itself</td></tr>
+<tr><td><code>origin.ext</code></td><td>5</td><td>A shell extension of a program</td></tr>
+<tr><td><code>origin.other</code></td><td>6</td><td>Unknown</td></tr>
+<tr><td><code>origin.core</code></td><td>7</td><td>Windows' basic commands: Cut, Copy, Delete, Rename, Properties …</td></tr>
+</tbody></table></div>
+<h2 id="key--keys-on-the-keyboard">key — keys on the keyboard <a class="here" href="#key--keys-on-the-keyboard" aria-label="Link to this part">#</a></h2>
+<p>Used with <code>key()</code> / <code>keys.*</code> — is a key pressed now? <code>key.ctrl</code> and <code>key.control</code> mean either Ctrl key;
+<code>lctrl</code> / <code>rctrl</code> only the left or the right one. The same for <code>alt</code> and <code>shift</code>.</p>
+<div class="wide"><table><thead><tr><th>Names</th></tr></thead><tbody>
+<tr><td><code>none</code>, <code>ctrl</code> <code>control</code> <code>lctrl</code> <code>lcontrol</code> <code>rctrl</code> <code>rcontrol</code>, <code>alt</code> <code>lalt</code> <code>ralt</code>, <code>shift</code> <code>lshift</code> <code>rshift</code>, <code>win</code> <code>lwin</code> <code>rwin</code></td></tr>
+<tr><td><code>lbutton</code> <code>rbutton</code> <code>mbutton</code> — the mouse buttons</td></tr>
+<tr><td><code>enter</code> <code>return</code>, <code>escape</code>, <code>space</code>, <code>tab</code>, <code>back</code>, <code>delete</code>, <code>insert</code>, <code>home</code>, <code>end</code>, <code>pageup</code> <code>prior</code>, <code>pagedown</code> <code>next</code></td></tr>
+<tr><td><code>up</code> <code>down</code> <code>left</code> <code>right</code>, <code>f1</code> … <code>f12</code></td></tr>
+<tr><td><code>apps</code>, <code>capslock</code> <code>capital</code>, <code>numlock</code>, <code>scrolllock</code>, <code>pause</code>, <code>print</code>, <code>printscreen</code> <code>snapshot</code>, <code>help</code>, <code>cancel</code>, <code>execute</code>, <code>play</code></td></tr>
+</tbody></table></div>
+<h2 id="msg--buttons-and-icons-of-a-message">msg — buttons and icons of a message <a class="here" href="#msg--buttons-and-icons-of-a-message" aria-label="Link to this part">#</a></h2>
+<p>Used with <a href="functions/msg.html#msg">msg</a><code>(text, title, how)</code>. Join several with <code>|</code>: <code>msg.yesno | msg.question</code>.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>msg.ok</code>, <code>msg.okcancel</code>, <code>msg.yesno</code>, <code>msg.yesnocancel</code></td><td>Which buttons</td></tr>
+<tr><td><code>msg.error</code>, <code>msg.warning</code>, <code>msg.question</code>, <code>msg.info</code></td><td>Which icon</td></tr>
+<tr><td><code>msg.defbutton1</code>, <code>msg.defbutton2</code>, <code>msg.defbutton3</code></td><td>Which button is chosen with Enter</td></tr>
+<tr><td><code>msg.topmost</code>, <code>msg.setforeground</code>, <code>msg.right</code>, <code>msg.rtlreading</code>, <code>msg.applmodal</code>, <code>msg.taskmodal</code></td><td>Where and how the message is shown</td></tr>
+<tr><td><code>msg.idok</code>, <code>msg.idcancel</code>, <code>msg.idyes</code>, <code>msg.idno</code></td><td>What <code>msg()</code> answers — which button was pressed</td></tr>
+</tbody></table></div>
+<h2 id="ioattribute--the-marks-of-a-file">io.attribute — the marks of a file <a class="here" href="#ioattribute--the-marks-of-a-file" aria-label="Link to this part">#</a></h2>
+<p>Hidden, read-only, system … Used with <a href="functions/io.html#ioattributes-ioattribute">io.attributes</a>. Join several
+with <code>|</code>: <code>io.attribute.hidden | io.attribute.readonly</code> is <code>3</code>. <code>io.attrib.*</code> is the same.</p>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>Name</th><th>Number</th></tr></thead><tbody>
+<tr><td><code>readonly</code></td><td>1</td><td><code>normal</code></td><td>128</td></tr>
+<tr><td><code>hidden</code></td><td>2</td><td><code>temporary</code></td><td>256</td></tr>
+<tr><td><code>system</code></td><td>4</td><td><code>sparsefile</code></td><td>512</td></tr>
+<tr><td><code>directory</code></td><td>16</td><td><code>compressed</code></td><td>2048</td></tr>
+<tr><td><code>archive</code></td><td>32</td><td><code>offline</code></td><td>4096</td></tr>
+<tr><td><code>device</code></td><td>64</td><td><code>encrypted</code></td><td>16384</td></tr>
+<tr><td><code>virtual</code></td><td>65536</td><td><code>invalid</code></td><td>-1</td></tr>
+</tbody></table></div>
+<p>With a path the same name is a question: <code>io.attribute.hidden(sel.path)</code> — is this file hidden?</p>
+<h2 id="color--named-colors">color — named colors <a class="here" href="#color--named-colors" aria-label="Link to this part">#</a></h2>
+<p>Used wherever a color is expected: <code>image.color = color.red</code>. Below, each name is written without
+<code>color.</code> — <code>red</code> means <code>color.red</code>. The number after it is the same color written as <code>#RRGGBB</code>, which
+you can use instead: <code>color.red</code> is <code>#FF0000</code>.</p>
+<p>The accent color of Windows is not in the table, because it is the one the user chose in Windows:
+<code>color.accent</code>, <code>color.accent_light1</code> … <code>accent_light3</code>, <code>color.accent_dark1</code> … <code>accent_dark3</code>.
+More in <a href="functions/color.html">color</a>.</p>
+<div class="wide"><table><tbody>
+<tr><td><img src="images/colors/black.svg" alt="black"> <code>black</code> #000000</td><td><img src="images/colors/white.svg" alt="white"> <code>white</code> #FFFFFF</td><td><img src="images/colors/aliceblue.svg" alt="aliceblue"> <code>aliceblue</code> #F0F8FF</td><td><img src="images/colors/antiquewhite.svg" alt="antiquewhite"> <code>antiquewhite</code> #FAEBD7</td></tr>
+<tr><td><img src="images/colors/aqua.svg" alt="aqua"> <code>aqua</code> #00FFFF</td><td><img src="images/colors/aquamarine.svg" alt="aquamarine"> <code>aquamarine</code> #7FFFD4</td><td><img src="images/colors/azure.svg" alt="azure"> <code>azure</code> #F0FFFF</td><td><img src="images/colors/beige.svg" alt="beige"> <code>beige</code> #F5F5DC</td></tr>
+<tr><td><img src="images/colors/bisque.svg" alt="bisque"> <code>bisque</code> #FFE4C4</td><td><img src="images/colors/blanchedalmond.svg" alt="blanchedalmond"> <code>blanchedalmond</code> #FFEBCD</td><td><img src="images/colors/blue.svg" alt="blue"> <code>blue</code> #0000FF</td><td><img src="images/colors/blueviolet.svg" alt="blueviolet"> <code>blueviolet</code> #8A2BE2</td></tr>
+<tr><td><img src="images/colors/brown.svg" alt="brown"> <code>brown</code> #A52A2A</td><td><img src="images/colors/burlywood.svg" alt="burlywood"> <code>burlywood</code> #DEB887</td><td><img src="images/colors/cadetblue.svg" alt="cadetblue"> <code>cadetblue</code> #5F9EA0</td><td><img src="images/colors/chartreuse.svg" alt="chartreuse"> <code>chartreuse</code> #7FFF00</td></tr>
+<tr><td><img src="images/colors/chocolate.svg" alt="chocolate"> <code>chocolate</code> #D2691E</td><td><img src="images/colors/coral.svg" alt="coral"> <code>coral</code> #FF7F50</td><td><img src="images/colors/cornflowerblue.svg" alt="cornflowerblue"> <code>cornflowerblue</code> #6495ED</td><td><img src="images/colors/cornsilk.svg" alt="cornsilk"> <code>cornsilk</code> #FFF8DC</td></tr>
+<tr><td><img src="images/colors/crimson.svg" alt="crimson"> <code>crimson</code> #DC143C</td><td><img src="images/colors/cyan.svg" alt="cyan"> <code>cyan</code> #00FFFF</td><td><img src="images/colors/darkblue.svg" alt="darkblue"> <code>darkblue</code> #00008B</td><td><img src="images/colors/darkcyan.svg" alt="darkcyan"> <code>darkcyan</code> #008B8B</td></tr>
+<tr><td><img src="images/colors/darkgoldenrod.svg" alt="darkgoldenrod"> <code>darkgoldenrod</code> #B8860B</td><td><img src="images/colors/darkgray.svg" alt="darkgray"> <code>darkgray</code> #A9A9A9</td><td><img src="images/colors/darkgreen.svg" alt="darkgreen"> <code>darkgreen</code> #006400</td><td><img src="images/colors/darkkhaki.svg" alt="darkkhaki"> <code>darkkhaki</code> #BDB76B</td></tr>
+<tr><td><img src="images/colors/darkmagenta.svg" alt="darkmagenta"> <code>darkmagenta</code> #8B008B</td><td><img src="images/colors/darkolivegreen.svg" alt="darkolivegreen"> <code>darkolivegreen</code> #556B2F</td><td><img src="images/colors/darkorange.svg" alt="darkorange"> <code>darkorange</code> #FF8C00</td><td><img src="images/colors/darkorchid.svg" alt="darkorchid"> <code>darkorchid</code> #9932CC</td></tr>
+<tr><td><img src="images/colors/darkred.svg" alt="darkred"> <code>darkred</code> #8B0000</td><td><img src="images/colors/darksalmon.svg" alt="darksalmon"> <code>darksalmon</code> #E9967A</td><td><img src="images/colors/darkseagreen.svg" alt="darkseagreen"> <code>darkseagreen</code> #8FBC8F</td><td><img src="images/colors/darkslateblue.svg" alt="darkslateblue"> <code>darkslateblue</code> #483D8B</td></tr>
+<tr><td><img src="images/colors/darkslategray.svg" alt="darkslategray"> <code>darkslategray</code> #2F4F4F</td><td><img src="images/colors/darkturquoise.svg" alt="darkturquoise"> <code>darkturquoise</code> #00CED1</td><td><img src="images/colors/darkviolet.svg" alt="darkviolet"> <code>darkviolet</code> #9400D3</td><td><img src="images/colors/deeppink.svg" alt="deeppink"> <code>deeppink</code> #FF1493</td></tr>
+<tr><td><img src="images/colors/deepskyblue.svg" alt="deepskyblue"> <code>deepskyblue</code> #00BFFF</td><td><img src="images/colors/dimgray.svg" alt="dimgray"> <code>dimgray</code> #696969</td><td><img src="images/colors/dodgerblue.svg" alt="dodgerblue"> <code>dodgerblue</code> #1E90FF</td><td><img src="images/colors/firebrick.svg" alt="firebrick"> <code>firebrick</code> #B22222</td></tr>
+<tr><td><img src="images/colors/floralwhite.svg" alt="floralwhite"> <code>floralwhite</code> #FFFAF0</td><td><img src="images/colors/forestgreen.svg" alt="forestgreen"> <code>forestgreen</code> #228B22</td><td><img src="images/colors/fuchsia.svg" alt="fuchsia"> <code>fuchsia</code> #FF00FF</td><td><img src="images/colors/gainsboro.svg" alt="gainsboro"> <code>gainsboro</code> #DCDCDC</td></tr>
+<tr><td><img src="images/colors/ghostwhite.svg" alt="ghostwhite"> <code>ghostwhite</code> #F8F8FF</td><td><img src="images/colors/gold.svg" alt="gold"> <code>gold</code> #FFD700</td><td><img src="images/colors/goldenrod.svg" alt="goldenrod"> <code>goldenrod</code> #DAA520</td><td><img src="images/colors/gray.svg" alt="gray"> <code>gray</code> #808080</td></tr>
+<tr><td><img src="images/colors/green.svg" alt="green"> <code>green</code> #008000</td><td><img src="images/colors/greenyellow.svg" alt="greenyellow"> <code>greenyellow</code> #ADFF2F</td><td><img src="images/colors/honeydew.svg" alt="honeydew"> <code>honeydew</code> #F0FFF0</td><td><img src="images/colors/hotpink.svg" alt="hotpink"> <code>hotpink</code> #FF69B4</td></tr>
+<tr><td><img src="images/colors/indianred.svg" alt="indianred"> <code>indianred</code> #CD5C5C</td><td><img src="images/colors/indigo.svg" alt="indigo"> <code>indigo</code> #4B0082</td><td><img src="images/colors/ivory.svg" alt="ivory"> <code>ivory</code> #FFFFF0</td><td><img src="images/colors/khaki.svg" alt="khaki"> <code>khaki</code> #F0E68C</td></tr>
+<tr><td><img src="images/colors/lavender.svg" alt="lavender"> <code>lavender</code> #E6E6FA</td><td><img src="images/colors/lavenderblush.svg" alt="lavenderblush"> <code>lavenderblush</code> #FFF0F5</td><td><img src="images/colors/lawngreen.svg" alt="lawngreen"> <code>lawngreen</code> #7CFC00</td><td><img src="images/colors/lemonchiffon.svg" alt="lemonchiffon"> <code>lemonchiffon</code> #FFFACD</td></tr>
+<tr><td><img src="images/colors/lightblue.svg" alt="lightblue"> <code>lightblue</code> #ADD8E6</td><td><img src="images/colors/lightcoral.svg" alt="lightcoral"> <code>lightcoral</code> #F08080</td><td><img src="images/colors/lightcyan.svg" alt="lightcyan"> <code>lightcyan</code> #E0FFFF</td><td><img src="images/colors/lightgoldenrodyellow.svg" alt="lightgoldenrodyellow"> <code>lightgoldenrodyellow</code> #FAFAD2</td></tr>
+<tr><td><img src="images/colors/lightgray.svg" alt="lightgray"> <code>lightgray</code> #D3D3D3</td><td><img src="images/colors/lightgreen.svg" alt="lightgreen"> <code>lightgreen</code> #90EE90</td><td><img src="images/colors/lightpink.svg" alt="lightpink"> <code>lightpink</code> #FFB6C1</td><td><img src="images/colors/lightsalmon.svg" alt="lightsalmon"> <code>lightsalmon</code> #FFA07A</td></tr>
+<tr><td><img src="images/colors/lightseagreen.svg" alt="lightseagreen"> <code>lightseagreen</code> #20B2AA</td><td><img src="images/colors/lightskyblue.svg" alt="lightskyblue"> <code>lightskyblue</code> #87CEFA</td><td><img src="images/colors/lightslategray.svg" alt="lightslategray"> <code>lightslategray</code> #778899</td><td><img src="images/colors/lightsteelblue.svg" alt="lightsteelblue"> <code>lightsteelblue</code> #B0C4DE</td></tr>
+<tr><td><img src="images/colors/lightyellow.svg" alt="lightyellow"> <code>lightyellow</code> #FFFFE0</td><td><img src="images/colors/lime.svg" alt="lime"> <code>lime</code> #00FF00</td><td><img src="images/colors/limegreen.svg" alt="limegreen"> <code>limegreen</code> #32CD32</td><td><img src="images/colors/linen.svg" alt="linen"> <code>linen</code> #FAF0E6</td></tr>
+<tr><td><img src="images/colors/magenta.svg" alt="magenta"> <code>magenta</code> #FF00FF</td><td><img src="images/colors/maroon.svg" alt="maroon"> <code>maroon</code> #800000</td><td><img src="images/colors/mediumaquamarine.svg" alt="mediumaquamarine"> <code>mediumaquamarine</code> #66CDAA</td><td><img src="images/colors/mediumblue.svg" alt="mediumblue"> <code>mediumblue</code> #0000CD</td></tr>
+<tr><td><img src="images/colors/mediumorchid.svg" alt="mediumorchid"> <code>mediumorchid</code> #BA55D3</td><td><img src="images/colors/mediumpurple.svg" alt="mediumpurple"> <code>mediumpurple</code> #9370DB</td><td><img src="images/colors/mediumseagreen.svg" alt="mediumseagreen"> <code>mediumseagreen</code> #3CB371</td><td><img src="images/colors/mediumslateblue.svg" alt="mediumslateblue"> <code>mediumslateblue</code> #7B68EE</td></tr>
+<tr><td><img src="images/colors/mediumspringgreen.svg" alt="mediumspringgreen"> <code>mediumspringgreen</code> #00FA9A</td><td><img src="images/colors/mediumturquoise.svg" alt="mediumturquoise"> <code>mediumturquoise</code> #48D1CC</td><td><img src="images/colors/mediumvioletred.svg" alt="mediumvioletred"> <code>mediumvioletred</code> #C71585</td><td><img src="images/colors/midnightblue.svg" alt="midnightblue"> <code>midnightblue</code> #191970</td></tr>
+<tr><td><img src="images/colors/mintcream.svg" alt="mintcream"> <code>mintcream</code> #F5FFFA</td><td><img src="images/colors/mistyrose.svg" alt="mistyrose"> <code>mistyrose</code> #FFE4E1</td><td><img src="images/colors/moccasin.svg" alt="moccasin"> <code>moccasin</code> #FFE4B5</td><td><img src="images/colors/navajowhite.svg" alt="navajowhite"> <code>navajowhite</code> #FFDEAD</td></tr>
+<tr><td><img src="images/colors/navy.svg" alt="navy"> <code>navy</code> #000080</td><td><img src="images/colors/oldlace.svg" alt="oldlace"> <code>oldlace</code> #FDF5E6</td><td><img src="images/colors/olive.svg" alt="olive"> <code>olive</code> #808000</td><td><img src="images/colors/olivedrab.svg" alt="olivedrab"> <code>olivedrab</code> #6B8E23</td></tr>
+<tr><td><img src="images/colors/orange.svg" alt="orange"> <code>orange</code> #FFA500</td><td><img src="images/colors/orangered.svg" alt="orangered"> <code>orangered</code> #FF4500</td><td><img src="images/colors/orchid.svg" alt="orchid"> <code>orchid</code> #DA70D6</td><td><img src="images/colors/palegoldenrod.svg" alt="palegoldenrod"> <code>palegoldenrod</code> #EEE8AA</td></tr>
+<tr><td><img src="images/colors/palegreen.svg" alt="palegreen"> <code>palegreen</code> #98FB98</td><td><img src="images/colors/paleturquoise.svg" alt="paleturquoise"> <code>paleturquoise</code> #AFEEEE</td><td><img src="images/colors/palevioletred.svg" alt="palevioletred"> <code>palevioletred</code> #DB7093</td><td><img src="images/colors/papayawhip.svg" alt="papayawhip"> <code>papayawhip</code> #FFEFD5</td></tr>
+<tr><td><img src="images/colors/peachpuff.svg" alt="peachpuff"> <code>peachpuff</code> #FFDAB9</td><td><img src="images/colors/peru.svg" alt="peru"> <code>peru</code> #CD853F</td><td><img src="images/colors/pink.svg" alt="pink"> <code>pink</code> #FFC0CB</td><td><img src="images/colors/plum.svg" alt="plum"> <code>plum</code> #DDA0DD</td></tr>
+<tr><td><img src="images/colors/powderblue.svg" alt="powderblue"> <code>powderblue</code> #B0E0E6</td><td><img src="images/colors/purple.svg" alt="purple"> <code>purple</code> #800080</td><td><img src="images/colors/red.svg" alt="red"> <code>red</code> #FF0000</td><td><img src="images/colors/rosybrown.svg" alt="rosybrown"> <code>rosybrown</code> #BC8F8F</td></tr>
+<tr><td><img src="images/colors/royalblue.svg" alt="royalblue"> <code>royalblue</code> #4169E1</td><td><img src="images/colors/saddlebrown.svg" alt="saddlebrown"> <code>saddlebrown</code> #8B4513</td><td><img src="images/colors/salmon.svg" alt="salmon"> <code>salmon</code> #FA8072</td><td><img src="images/colors/sandybrown.svg" alt="sandybrown"> <code>sandybrown</code> #F4A460</td></tr>
+<tr><td><img src="images/colors/seagreen.svg" alt="seagreen"> <code>seagreen</code> #2E8B57</td><td><img src="images/colors/seashell.svg" alt="seashell"> <code>seashell</code> #FFF5EE</td><td><img src="images/colors/sienna.svg" alt="sienna"> <code>sienna</code> #A0522D</td><td><img src="images/colors/silver.svg" alt="silver"> <code>silver</code> #C0C0C0</td></tr>
+<tr><td><img src="images/colors/skyblue.svg" alt="skyblue"> <code>skyblue</code> #87CEEB</td><td><img src="images/colors/slateblue.svg" alt="slateblue"> <code>slateblue</code> #6A5ACD</td><td><img src="images/colors/slategray.svg" alt="slategray"> <code>slategray</code> #708090</td><td><img src="images/colors/snow.svg" alt="snow"> <code>snow</code> #FFFAFA</td></tr>
+<tr><td><img src="images/colors/springgreen.svg" alt="springgreen"> <code>springgreen</code> #00FF7F</td><td><img src="images/colors/steelblue.svg" alt="steelblue"> <code>steelblue</code> #4682B4</td><td><img src="images/colors/tan.svg" alt="tan"> <code>tan</code> #D2B48C</td><td><img src="images/colors/teal.svg" alt="teal"> <code>teal</code> #008080</td></tr>
+<tr><td><img src="images/colors/thistle.svg" alt="thistle"> <code>thistle</code> #D8BFD8</td><td><img src="images/colors/tomato.svg" alt="tomato"> <code>tomato</code> #FF6347</td><td><img src="images/colors/transparent.svg" alt="transparent"> <code>transparent</code> see-through</td><td><img src="images/colors/turquoise.svg" alt="turquoise"> <code>turquoise</code> #40E0D0</td></tr>
+<tr><td><img src="images/colors/violet.svg" alt="violet"> <code>violet</code> #EE82EE</td><td><img src="images/colors/wheat.svg" alt="wheat"> <code>wheat</code> #F5DEB3</td><td><img src="images/colors/whitesmoke.svg" alt="whitesmoke"> <code>whitesmoke</code> #F5F5F5</td><td><img src="images/colors/yellow.svg" alt="yellow"> <code>yellow</code> #FFFF00</td></tr>
+<tr><td><img src="images/colors/yellowgreen.svg" alt="yellowgreen"> <code>yellowgreen</code> #9ACD32</td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>sel.type(type.drive)</code>, <code>sel.type(type.back)</code>: is it one of the group?</td><td class="mid"><strong>&gt;</strong></td><td>Checks with <code>type.*</code> do not work reliably</td></tr>
+<tr><td><code>type.removable</code>, <code>type.cd</code>, <code>type.computer</code>, <code>type.recyclebin</code>, <code>type.unknown</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td>The numbers behind <code>type.*</code></td><td class="mid"><strong>≠</strong></td><td>Different numbers. A script that writes the names works in both; one that writes bare numbers does not</td></tr>
+<tr><td><code>pos.near</code>, <code>view.midsize</code>, <code>effect.acrylic11</code>, <code>animation.*</code>, <code>align.*</code>, <code>origin.*</code>, <code>style.*</code>, <code>keys.*</code> styles</td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>mode.*</code>, <code>vis.*</code>, <code>sep.*</code>, <code>tip.*</code>, <code>cmd.*</code>, <code>msg.*</code>, <code>key.*</code>, <code>io.attribute.*</code>, the color names</td><td class="mid"><strong>=</strong></td><td>The same names</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="keywords.html"><small>Previous</small>All keywords</a><a class="next" href="glyphs.html"><small>Next</small>Glyphs</a></footer>
+</main>
+<script src="site/site.js"></script>
+</body>
+</html>

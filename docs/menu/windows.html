@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Windows' own rows — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details open><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html" aria-current="page">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="windows-own-rows">Windows' own rows</h1>
+<p>Windows and the programs on the computer put their own rows in the menu: <em>Open</em>, <em>Copy</em>, <em>Send to</em>, <em>7-Zip</em> …
+The script can change them — another title, a picture, grey, in another menu — or take them away.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Section</th><th>Properties</th></tr></thead><tbody>
+<tr><td><a href="#modify">modify</a></td><td>Change a row of Windows</td></tr>
+<tr><td><a href="#remove">remove</a></td><td>Take a row of Windows away</td></tr>
+<tr><td><a href="#find-where">find, where</a></td><td>Which rows a rule is for</td></tr>
+<tr><td><a href="#in">in</a></td><td>In which menu the rule looks</td></tr>
+<tr><td><a href="#moving-a-row">Moving a row</a></td><td><code>menu=</code>, <code>pos=</code> on a row of Windows</td></tr>
+<tr><td><a href="#invoke-cmdinvoked">invoke, cmd.invoked</a></td><td>Only the first row that fits; all but the first</td></tr>
+<tr><td><a href="#several-rules-for-one-row">Several rules for one row</a></td><td>In which order they work</td></tr>
+<tr><td><a href="#clsid">clsid</a></td><td>A program's rows, not loaded at all</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="modify">modify <a class="here" href="#modify" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>modify</code> finds rows of Windows and changes them. It does not make new rows.</p>
+<p><strong>Technical</strong></p>
+<pre><code>modify(find='…' title='…' image=… tip='…' keys='…' vis=… sep=… pos=… menu='…' checked=… default=… style=…)</code></pre>
+<ul>
+<li><code>find=</code> or <code>where=</code> says which rows; without both the rule changes nothing.</li>
+<li>What may be changed: <code>title</code>, <code>image</code>, <code>image.sel</code>, <code>image.disabled</code>, <code>tip</code>, <code>keys</code>, <code>vis</code>, <code>sep</code>, <code>pos</code>,
+<code>menu</code>, <code>checked</code>, <code>default</code>, <code>style</code>, <code>admin</code> — they are written as for your own rows (<a href="look.html">How a row looks</a>,
+<a href="place.html">Where a row stands</a>). <code>cmd=</code> is not: a row of Windows keeps its command.</li>
+<li><code>this.title</code> is the row's own title: <code>title=this.title + ' …'</code> adds to it.</li>
+<li><code>set</code>, <code>update</code> and <code>change</code> are the same as <code>modify</code>.</li>
+<li>Which of these changes work at all is in the settings: <a href="../settings.html#modify">modify.*</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">find</i>=<i class="s">'&quot;copy&quot;'</i> <i class="p">title</i>=<i class="s">'Copy it'</i> <i class="p">keys</i>=<i class="s">'Ctrl+C or drag'</i>)
+<i class="k">modify</i>(<i class="p">find</i>=<i class="s">'&quot;open&quot;'</i> <i class="p">vis</i>=disabled)
+<i class="k">modify</i>(<i class="p">find</i>=<i class="s">'send to'</i> <i class="p">title</i>=this.title + <i class="s">' ...'</i>)</code></pre>
+<p><strong>You should see:</strong> right-click a file: <em>Copy it</em> with <em>Ctrl+C or drag</em> on its right, <em>Open</em> grey,
+<em>Send to ...</em>.</p>
+<hr>
+<h2 id="remove">remove <a class="here" href="#remove" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>remove</code> takes rows of Windows out of the menu.</p>
+<p><strong>Technical</strong></p>
+<pre><code>remove(find='…')
+remove(where=…)</code></pre>
+<ul>
+<li>It finds rows as <code>modify</code> does; <code>remove(…)</code> is <code>modify(… vis=hidden)</code>.</li>
+<li>A line of Windows that is left at the top or the bottom of the menu, or next to another line, goes too.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">remove</i>(<i class="p">find</i>=<i class="s">'send to|give access to'</i>)
+<i class="k">remove</i>(<i class="p">where</i>=this.id == id.copy)</code></pre>
+<p><strong>You should see:</strong> no <em>Send to</em>, no <em>Give access to</em>, no <em>Copy</em>.</p>
+<hr>
+<h2 id="find-where">find, where <a class="here" href="#find-where" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>find=</code> picks rows by their title, <code>where=</code> by anything you can ask about a row.</p>
+<p><strong>Technical</strong></p>
+<pre><code>find='copy'                 the title contains copy: Copy, Copy as path …
+find='&quot;copy&quot;'               the title is exactly Copy
+find='copy|paste'           any of them
+find='*'                    every row (not the lines)
+find=id.copy                the row Copy, in any language of Windows
+where=this.id(id.cut, id.copy)   one of these
+where=…                     anything that this.* knows of the row</code></pre>
+<ul>
+<li>The title is compared without <code>&amp;</code> and big or small letters alike. The keys after it (<em>Ctrl+C</em>) are not part of it.</li>
+<li>The patterns are the same as for your own rows: <a href="when.html#find">find</a>. What <code>this.*</code> knows: <a href="../functions/this.html">this</a>.</li>
+<li><code>id.*</code> are the names of Windows' commands: the English title with <code>_</code>: <code>id.copy</code>, <code>id.send_to</code>,
+<code>id.give_access_to</code>, <code>id.include_in_library</code> … They are the same in every language of Windows. All of them:
+<a href="../windows-names/system-items.html">System items</a>.</li>
+<li>A line of Windows is found only by <code>where=</code>, never by <code>find=</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">find</i>=id.copy <i class="p">title</i>=<i class="s">'Copy (any language)'</i>)
+<i class="k">modify</i>(<i class="p">where</i>=this.id(id.cut, id.paste) <i class="p">vis</i>=disabled)</code></pre>
+<p><strong>You should see:</strong> <em>Copy (any language)</em> — also on a Windows in another language. <em>Cut</em> and <em>Paste</em> grey.</p>
+<hr>
+<h2 id="in">in <a class="here" href="#in" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Without <code>in=</code> a rule looks only in the main menu. <code>in=</code> sends it into a submenu of Windows.</p>
+<p><strong>Technical</strong></p>
+<pre><code>in='Send to'            in the submenu Send to
+in=title.send_to        the same
+in='Send to/More'       in More, which is in Send to
+in='*'                  in every menu, the main one too
+in='**'                 in every submenu, not the main one</code></pre>
+<ul>
+<li>The title of the menu is found without <code>&amp;</code> and big or small letters.</li>
+<li>The rule works when that submenu is opened.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">in</i>=<i class="s">'Send to'</i> <i class="p">find</i>=<i class="s">'mail'</i> <i class="p">title</i>=<i class="s">'E-mail'</i>)
+<i class="k">remove</i>(<i class="p">in</i>=<i class="s">'Send to'</i> <i class="p">find</i>=<i class="s">'desktop'</i>)</code></pre>
+<p><strong>You should see:</strong> in <em>Send to</em>: <em>E-mail</em> instead of <em>Mail recipient</em>, and no <em>Desktop (create shortcut)</em>.</p>
+<hr>
+<h2 id="moving-a-row">Moving a row <a class="here" href="#moving-a-row" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A row of Windows can go into a menu of yours, out of a submenu of Windows, or to another place.</p>
+<p><strong>Technical</strong></p>
+<pre><code>modify(find='&quot;copy&quot;' menu='Tools')                in the menu Tools of the script
+modify(in='Send to' find='mail' menu='/')         out of Send to, into the main menu
+modify(find='&quot;open&quot;' pos=bottom)                  at the bottom</code></pre>
+<ul>
+<li><code>menu=</code> and <code>pos=</code> work as for your own rows: <a href="place.html#parent">parent</a>, <a href="place.html#pos">pos</a>.</li>
+<li>The row keeps its command: a click does what it did in its old place.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Tools'</i>) { <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i>) }
+<i class="k">modify</i>(<i class="p">find</i>=<i class="s">'&quot;copy&quot;'</i> <i class="p">menu</i>=<i class="s">'Tools'</i>)
+<i class="k">modify</i>(<i class="p">in</i>=<i class="s">'Send to'</i> <i class="p">find</i>=<i class="s">'mail'</i> <i class="p">menu</i>=<i class="s">'/'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Tools</em> with <em>Notepad</em> and <em>Copy</em>; <em>Copy</em> is not in the main menu any more.
+<em>Mail recipient</em> in the main menu, not in <em>Send to</em>.</p>
+<hr>
+<h2 id="invoke-cmdinvoked">invoke, cmd.invoked <a class="here" href="#invoke-cmdinvoked" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A rule changes every row it finds. With <code>invoke=single</code> it stops at the first one. <code>cmd.invoked</code> tells which one
+of the found rows this is — so a rule can take away a row that a program put in the menu twice, and keep the first.</p>
+<p><strong>Technical</strong></p>
+<pre><code>invoke=single               only the first row that fits; also invoke=0
+where=cmd.invoked &gt; 0       every row that fits but the first
+where=cmd.invoked == 1      only the second</code></pre>
+<ul>
+<li><code>cmd.invoked</code> in <code>where=</code>: how many rows before this one fit <code>in=</code> and <code>find=</code> of the same rule — 0 for the
+first. <code>where=</code> itself does not count: it is asked after <code>find=</code>.</li>
+<li>Only in <code>where=</code>; in the other properties of the rule it is 0.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">find</i>=<i class="s">'e'</i> <i class="p">invoke</i>=single <i class="p">title</i>=<i class="s">'['</i> + this.title + <i class="s">']'</i>)
+<i class="k">remove</i>(<i class="p">find</i>=<i class="s">'winrar'</i> <i class="p">where</i>=cmd.invoked &gt; <i class="n">0</i>)</code></pre>
+<p><strong>You should see:</strong> only the first row with an <em>e</em> in its title in square brackets — <em>[Open]</em>. With WinRAR rows
+in the menu more than once: only the first of them.</p>
+<hr>
+<h2 id="several-rules-for-one-row">Several rules for one row <a class="here" href="#several-rules-for-one-row" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Rules work in the order they are written; when two change the same thing, the later one wins.</p>
+<p><strong>Technical</strong></p>
+<ul>
+<li><code>vis=hidden</code> and <code>remove</code> take the row away at once: the rules after them do not see it.</li>
+<li>Everything else is changed after all rules have looked: so a later rule still finds the row by the title it
+has in Windows, not by the new one.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">find</i>=<i class="s">'&quot;copy&quot;'</i> <i class="p">title</i>=<i class="s">'Duplicate'</i>)
+<i class="k">modify</i>(<i class="p">find</i>=<i class="s">'&quot;copy&quot;'</i> <i class="p">keys</i>=<i class="s">'Ctrl+D'</i>)
+<i class="k">modify</i>(<i class="p">find</i>=<i class="s">'&quot;duplicate&quot;'</i> <i class="p">title</i>=<i class="s">'Never'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Duplicate</em> with <em>Ctrl+D</em> on its right. The third rule finds nothing: Windows calls the row
+<em>Copy</em>.</p>
+<hr>
+<h2 id="clsid">clsid <a class="here" href="#clsid" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Many rows come from programs that put their own code into Explorer (a <em>shell extension</em>): 7-Zip, WinRAR, an
+antivirus … <code>clsid=</code> stops that code before it starts: its rows are not there, and the menu opens faster.</p>
+<p><strong>Technical</strong></p>
+<pre><code>remove(clsid='{23170F69-40C1-278A-1000-000100020000}')      one program
+remove(clsid='{…}|{…}')                                     any of them
+remove(clsid='*' where=this.isuwp)                         every Store app</code></pre>
+<ul>
+<li>The CLSID is the long name in braces. Braces and capital letters do not matter.</li>
+<li>To find it: hold <strong>Ctrl + Alt</strong> while you right-click — <code>reshell.log</code> writes for every row where it comes from,
+with its CLSID (EXP1033, <a href="../log.html">the log</a>). Or show it as a tip: <a href="../functions/this.html#thisorigin-thisclsid-thisisuwp">this.clsid</a>.</li>
+<li>In <code>where=</code> only what is known before the menu is made: <code>this.clsid</code>, <code>this.isuwp</code>, keys, and what is not about
+the selected files (<code>app.exists</code>, <code>$variables</code> …).</li>
+<li>A rule with <code>clsid=</code> is for this only: it does not look at the rows. Windows' own commands (<em>Copy</em>, <em>Open</em> …)
+have no CLSID of this kind — <code>find=</code>, <code>where=</code> for them.</li>
+<li>The rule may be anywhere in the script, also in an imported file or in a menu.</li>
+<li>With <strong>Ctrl + Win</strong> held, or in the safe mode, every program is loaded.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">remove</i>(<i class="p">clsid</i>=<i class="s">'{23170F69-40C1-278A-1000-000100020000}'</i>)</code></pre>
+<p><strong>You should see:</strong> with 7-Zip installed: no <em>7-Zip</em> in the menu. In the log, with <code>settings.log = 4</code>, EXP1034
+<em>not started</em> with that CLSID.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell).
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>modify</code>, <code>remove</code> and what they change; <code>set</code>, <code>update</code>, <code>change</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>find=</code>, <code>where=</code>; lines only with <code>where=</code>; without both nothing changes</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>find='!foo'</code>: does not contain foo</td><td class="mid"><strong>≠</strong></td><td>Looks for the text <code>!foo</code></td></tr>
+<tr><td><code>in=</code>, <code>in='*'</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>in='**'</code>: every submenu</td><td class="mid"><strong>&gt;</strong></td><td><code>**</code> is compared with the path of the menu as <code>*</code>: no menu fits</td></tr>
+<tr><td><code>menu=</code> into a menu of the script or out of a submenu; <code>pos=</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>invoke=single</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>cmd.invoked</code> in <code>where=</code> of <code>modify</code> / <code>remove</code>: which of the found rows</td><td class="mid"><code>🆕</code></td><td>Always 0 there</td></tr>
+<tr><td>The order of the rules; a later rule finds the row by its Windows title</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>remove(clsid=…)</code>: the program is not loaded</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>clsid='*'</code> with <code>where=</code></td><td class="mid"><strong>&gt;</strong></td><td>In its source code <code>*</code> is not a CLSID: the rule is left out</td></tr>
+<tr><td><code>clsid=</code> in an imported file or a menu</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../menu/click.html"><small>Previous</small>What a click does</a><a class="next" href="../menu/own.html"><small>Next</small>A menu of its own</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

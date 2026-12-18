@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>this — the menu row being worked on — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html" aria-current="page">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="this--the-menu-row-being-worked-on">this — the menu row being worked on</h1>
+<p><code>this</code> is the row of the menu that ReShell is working on at the moment: its title, where it stands, what
+kind it is, where it comes from. With <code>this</code> one rule can change many rows of Windows, choosing them
+by what they are.</p>
+<p><code>this</code> is known in three places:</p>
+<div class="wide"><table><thead><tr><th>Where</th><th><code>this</code> is</th><th>What is known</th></tr></thead><tbody>
+<tr><td><code>modify(…)</code> / <code>remove(…)</code>: <code>where=</code> and the other properties</td><td>A row of Windows</td><td>Everything on this page</td></tr>
+<tr><td><code>item(…)</code> / <code>menu(…)</code>: its properties</td><td>Your own row, while it is being made</td><td><code>this.pos</code>, <code>this.level</code>, <code>this.count</code>, <code>this.type</code>, <code>this.parent.*</code> in every property; <code>this.title</code> and <code>this.name</code> after <code>title=</code></td></tr>
+<tr><td><code>cmd=</code> / <code>args=</code> — when the row is clicked</td><td>The row clicked</td><td>Its title, <code>keys=</code>, <code>tip=</code> too</td></tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Brackets are optional</strong> where nothing is given: <code>this.title</code> and <code>this.title()</code> are the same.</p>
+</blockquote>
+<h2 id="the-examples-on-this-page">The examples on this page <a class="here" href="#the-examples-on-this-page" aria-label="Link to this part">#</a></h2>
+<p>Right-click a text file — for example <code>C:\Windows\win.ini</code> — in Explorer. Windows' own rows such as
+<em>Open</em>, <em>Copy</em>, <em>Send to</em> are in the menu.</p>
+<p>Some examples show the answer as a tip: hold the mouse over the row for a moment.</p>
+<h2 id="all-this-functions">All this functions <a class="here" href="#all-this-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it gives</th></tr></thead><tbody>
+<tr><td><a href="#thistitle-thisname">this.title, this.name</a></td><td>The title of the row, as shown or without <code>&amp;</code> and <code>…</code></td></tr>
+<tr><td><a href="#thiskeys-thistip">this.keys, this.tip</a></td><td>The keys shown on the right, the tip</td></tr>
+<tr><td><a href="#thisid-thisverb">this.id, this.verb</a></td><td>Which command of Windows it is</td></tr>
+<tr><td><a href="#thispos-thislevel-thiscount">this.pos, this.level, this.count</a></td><td>Where it stands, how deep, how many rows there are</td></tr>
+<tr><td><a href="#thisparent">this.parent</a></td><td>The menu the row is in</td></tr>
+<tr><td><a href="#thistype-thissys-thisdisabled-thischecked-thisdefault-thisimage">this.type, this.sys, this.disabled, this.checked, this.default, this.image</a></td><td>What kind of row it is</td></tr>
+<tr><td><a href="#thisorigin-thisclsid-thisisuwp">this.origin, this.clsid, this.isuwp</a></td><td>Where it comes from</td></tr>
+<tr><td><a href="#search-searchid">search, search.id</a></td><td>Is there another row of Windows in the same menu</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="thistitle-thisname">this.title, this.name <a class="here" href="#thistitle-thisname" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>this.title</code> is the text of the row exactly as Windows wrote it — often with a <code>&amp;</code> before the letter
+you can press, as <code>&amp;Open</code>. <code>this.name</code> is the same title made plain: without <code>&amp;</code>, without <code>...</code> at
+the end, without the keys after a tab. To find a row, <code>this.name</code> is easier to write.</p>
+<p><strong>Technical</strong></p>
+<pre><code>this.title → string              this.name → string
+this.title.length → number       this.name.length → number
+this.title(text, text …) → true / false</code></pre>
+<ul>
+<li><code>this.name</code>: <code>&amp;</code> taken out (<code>&amp;&amp;</code> stays one <code>&amp;</code>), <code>...</code> and dots at the end taken out, nothing from a tab on.</li>
+<li><code>this.title('&amp;Open', 'Edit')</code>: true if the title is one of them. Spaces around each are not counted;
+a title of several lines is compared with spaces in place of the line breaks.</li>
+<li><code>.len</code> is the same as <code>.length</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">where</i>=this.name==<i class="s">'Open'</i> <i class="p">tip</i>=this.title)
+<i class="k">modify</i>(<i class="p">where</i>=this.title(<i class="s">'&amp;Open'</i>, <i class="s">'Edit'</i>) <i class="p">keys</i>=<i class="s">'found'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Hello'</i> <i class="p">keys</i>=this.title.length)</code></pre>
+<p><strong>You should see:</strong></p>
+<ul>
+<li><em>Open</em> with the tip <code>&amp;Open</code>, and <code>found</code> on its right.</li>
+<li><code>Hello</code> with <code>5</code> on its right.</li>
+</ul>
+<hr>
+<h2 id="thiskeys-thistip">this.keys, this.tip <a class="here" href="#thiskeys-thistip" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>this.keys</code> is the text shown on the right of a row (<code>keys=</code>), <code>this.tip</code> the tip shown when the mouse
+stays over it (<code>tip=</code>). In a command they let one command serve rows that differ only in these.</p>
+<p><strong>Technical</strong></p>
+<pre><code>this.keys → string     this.key → the same
+this.tip → string</code></pre>
+<ul>
+<li>For a row of Windows: the keys Windows wrote after its title, if any. Windows' rows have no tip.</li>
+<li>For your own row they are known in its command (<code>cmd=</code>, <code>args=</code>).</li>
+<li><code>tip=['Careful', tip.warning]</code>: <code>this.tip</code> is only the text, <code>Careful</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Save'</i> <i class="p">keys</i>=<i class="s">'Ctrl+S'</i> <i class="p">tip</i>=<i class="s">'Writes the file'</i>
+     <i class="p">cmd</i>=msg(this.title + <i class="s">' / '</i> + this.keys + <i class="s">' / '</i> + this.tip))</code></pre>
+<p><strong>You should see:</strong> a click on <code>Save</code> shows a message <code>Save / Ctrl+S / Writes the file</code>.</p>
+<hr>
+<h2 id="thisid-thisverb">this.id, this.verb <a class="here" href="#thisid-thisverb" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Every command of Windows has a number, and most have a short English name — the <strong>verb</strong> — that is the
+same in every language of Windows. <code>this.id</code> asks by the number, with the names of
+<a href="../windows-names/system-items.html">id</a> such as <code>id.copy</code>; <code>this.verb</code> gives the verb. Both find the row whatever its
+title is in your language.</p>
+<p><strong>Technical</strong></p>
+<pre><code>this.id → number
+this.id(id.copy, id.cut …) → true / false
+this.verb → string</code></pre>
+<ul>
+<li><code>this.id(…)</code>: true if the row is one of them. <code>id.pin</code> is true for every <em>Pin to …</em> row and
+<code>id.unpin</code> for every <em>Unpin from …</em>.</li>
+<li><code>this.verb</code>: <code>open</code>, <code>edit</code>, <code>runas</code>, <code>copy</code> … Empty for rows that have none, and for your own rows.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">where</i>=this.id(id.copy) <i class="p">keys</i>=this.verb)</code></pre>
+<p><strong>You should see:</strong> <em>Copy</em> with <code>copy</code> on its right — in any language of Windows.</p>
+<hr>
+<h2 id="thispos-thislevel-thiscount">this.pos, this.level, this.count <a class="here" href="#thispos-thislevel-thiscount" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>this.pos</code> is the place of the row in its menu, counted from <code>0</code>. <code>this.level</code> is how deep the menu is:
+<code>1</code> is the menu that opens with the right click, <code>2</code> a submenu of it, and so on. <code>this.count</code> is how many
+rows that menu has.</p>
+<p><strong>Technical</strong></p>
+<pre><code>this.pos → number     this.level → number     this.count → number</code></pre>
+<ul>
+<li>For a row of Windows: its place and the number of Windows' rows in that menu, lines included — your
+own rows are not there yet.</li>
+<li>For your own row: its place and the number of rows written at the same place in the file;
+<code>modify()</code> and <code>remove()</code> are not rows and are not counted.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>In a file with only these lines:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'pos '</i> + this.pos + <i class="s">', level '</i> + this.level + <i class="s">', '</i> + this.count + <i class="s">' rows'</i>)
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Tools'</i>) { <i class="k">item</i>(<i class="p">title</i>=this.parent.title + <i class="s">', level '</i> + this.level) }</code></pre>
+<p><strong>You should see:</strong></p>
+<ul>
+<li><code>pos 0, level 1, 2 rows</code></li>
+<li><code>Tools</code>, and in it <code>Tools, level 2</code>.</li>
+</ul>
+<hr>
+<h2 id="thisparent">this.parent <a class="here" href="#thisparent" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The menu the row is in. <code>this.parent</code> is its title; after a dot, anything else about it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>this.parent → string (the title)       this.parent.title, this.parent.name → string
+this.parent.id → number                this.parent.keys, this.parent.tip → string
+this.parent.count → number</code></pre>
+<ul>
+<li>In the menu that opens with the right click there is no parent: empty.</li>
+<li><code>modify(in='Send to' …)</code> reaches the rows inside <em>Send to</em>; without <code>in=</code> only the first menu.
+A rule needs <code>where=</code> or <code>find=</code> to choose rows: <code>where=this.sys</code> takes every row of Windows.</li>
+<li><code>this.parent.id</code> only for a menu of Windows, such as <em>Send to</em>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">in</i>=<i class="s">'Send to'</i> <i class="p">where</i>=this.sys <i class="p">tip</i>=<i class="s">'in '</i> + this.parent)</code></pre>
+<p><strong>You should see:</strong> every row inside <em>Send to</em> has the tip <code>in Se&amp;nd to</code> — the title as Windows wrote it.</p>
+<hr>
+<h2 id="thistype-thissys-thisdisabled-thischecked-thisdefault-thisimage">this.type, this.sys, this.disabled, this.checked, this.default, this.image <a class="here" href="#thistype-thissys-thisdisabled-thischecked-thisdefault-thisimage" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+What kind of row it is: a command, a submenu or a line; whether it comes from Windows; whether it is
+greyed out, ticked, shown in bold, or has a picture.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Function</th><th>Gives</th></tr></thead><tbody>
+<tr><td><code>this.type</code></td><td><code>0</code> a row, <code>1</code> a submenu, <code>2</code> a line</td></tr>
+<tr><td><code>this.sys</code> / <code>this.system</code></td><td>true for a row of Windows, false for your own</td></tr>
+<tr><td><code>this.disabled</code></td><td>true when the row is greyed out</td></tr>
+<tr><td><code>this.checked</code></td><td><code>0</code> nothing, <code>1</code> a tick, <code>2</code> a dot</td></tr>
+<tr><td><code>this.default</code></td><td>true for the row in bold — what a double click does</td></tr>
+<tr><td><code>this.image</code></td><td>true when the row has a picture: Windows' own (the shield of <em>Run as administrator</em>) or <code>image=</code></td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">where</i>=this.sys &amp;&amp; this.type==<i class="n">1</i> <i class="p">keys</i>=<i class="s">'menu of Windows'</i>)
+<i class="k">modify</i>(<i class="p">where</i>=this.default <i class="p">tip</i>=<i class="s">'a double click does this'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Send to</em> with <code>menu of Windows</code> on its right; <em>Open</em> with the tip
+<code>a double click does this</code>.</p>
+<hr>
+<h2 id="thisorigin-thisclsid-thisisuwp">this.origin, this.clsid, this.isuwp <a class="here" href="#thisorigin-thisclsid-thisisuwp" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Where a row comes from: Windows itself, a command written in the registry, a Store app, or a program
+that put its own code into Explorer (a <strong>shell extension</strong>). Every shell extension has a long name in
+braces — its <strong>CLSID</strong>. Knowing it, you can tell ReShell not to load that program's part of the menu
+at all, which makes the menu open faster — <a href="../menu/windows.html#clsid">clsid</a> shows how, with <code>remove(clsid=…)</code>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>this.origin → number (origin.*)     this.origin.key → string
+this.clsid → string                 this.clsid('{…}', '{…}' …) → true / false
+this.isuwp → true / false</code></pre>
+<ul>
+<li><code>this.origin</code>: one of <a href="../enumerations.html#origin--where-a-windows-item-comes-from">origin</a> —
+<code>origin.script</code>, <code>origin.reg</code>, <code>origin.store</code>, <code>origin.ext</code> …</li>
+<li><code>this.origin.key</code>: what it was found by. For a registry row the key of the command; for your own row
+the file and the line it is written on, as <code>shell.nss:4</code> (the path from the folder of your main file).</li>
+<li><code>this.clsid</code>: the CLSID of the shell extension or of the command of the row. Rows of shell extensions
+are known only with <code>settings.origin.ext = 1</code> — asking takes Explorer a little longer (about 0.1 s).</li>
+<li><code>this.clsid(…)</code>: braces and capital letters do not matter.</li>
+<li><code>this.isuwp</code>: true for a row of a Store app.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.origin.ext</i> = <i class="n">1</i>
+<i class="k">modify</i>(<i class="p">where</i>=this.origin==origin.reg <i class="p">tip</i>=this.origin.key)
+<i class="k">modify</i>(<i class="p">where</i>=this.clsid!=<i class="s">''</i> <i class="p">tip</i>=this.clsid)</code></pre>
+<p><strong>You should see:</strong></p>
+<ul>
+<li><em>Open</em> with the registry key of its command as a tip, e.g. <code>HKEY_CLASSES_ROOT\txtfile\shell\open</code>.</li>
+<li>Rows that programs added (7-Zip, WinRAR, an antivirus …) with their CLSID as a tip, e.g.
+<code>{23170F69-40C1-278A-1000-000100020000}</code>.</li>
+</ul>
+<hr>
+<h2 id="search-searchid">search, search.id <a class="here" href="#search-searchid" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>this</code> tells about one row; <code>search</code> asks about the others: is there a row of Windows with this title
+in the menu? Use it to show your own item only when Windows has a certain command, or to change a row
+only when another one is next to it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>search(text, text …) → true / false
+search.id(id.copy, id.paste …) → true / false</code></pre>
+<ul>
+<li><code>search</code>: true if a row of Windows has a title that fits one of the texts — the same way as <code>find=</code>:
+a part of the title is enough, capital letters and <code>&amp;</code> do not matter.</li>
+<li><code>search.id</code>: by the names of <a href="../enumerations.html">id</a>, in any language of Windows.</li>
+<li>One of them is enough.</li>
+<li>Where it looks: in <code>modify(…)</code>, the menu <code>modify</code> works on — with <code>in='Send to'</code>, inside <em>Send to</em>. In your
+own <code>item(…)</code> / <code>menu(…)</code>, the menu that opens with the right click, also when the item is in a
+submenu of yours.</li>
+<li>It sees only the rows of Windows, not your own items.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy is here'</i> <i class="p">where</i>=search.id(id.copy))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'No Paste'</i> <i class="p">where</i>=!search(<i class="s">'paste'</i>))
+<i class="k">modify</i>(<i class="p">in</i>=<i class="s">'Send to'</i> <i class="p">where</i>=this.sys &amp;&amp; search(<i class="s">'desktop'</i>) <i class="p">tip</i>=<i class="s">'Desktop is in this menu'</i>)</code></pre>
+<p><strong>You should see:</strong></p>
+<ul>
+<li>On a file: <code>Copy is here</code> and <code>No Paste</code>.</li>
+<li>On the empty space of a folder: neither — there is no <em>Copy</em>, and there is <em>Paste</em>.</li>
+<li>Inside <em>Send to</em>: every row with the tip <code>Desktop is in this menu</code>.</li>
+</ul>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>this.title</code>, <code>this.name</code>, <code>.length</code>, <code>this.title('a', 'b')</code>, <code>this.verb</code>, <code>this.pos</code>, <code>this.level</code>, <code>this.count</code>, <code>this.type</code>, <code>this.checked</code>, <code>this.disabled</code>, <code>this.sys</code>, <code>this.isuwp</code></td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>this.id(id.pin)</code>: every <em>Pin to …</em> row</td><td class="mid"><strong>&gt;</strong></td><td>Only the one row whose number it is</td></tr>
+<tr><td><code>this.clsid('{…}')</code>: braces and capital letters do not matter; known for Store apps, and for shell extensions with <code>settings.origin.ext = 1</code></td><td class="mid"><strong>&gt;</strong></td><td>Only the exact text, in small letters</td></tr>
+<tr><td><code>this.parent</code>: the title of the menu; <code>this.parent.title</code>, <code>.name</code>, <code>.id</code>, <code>.keys</code>, <code>.tip</code>, <code>.count</code></td><td class="mid"><strong>≠</strong></td><td><code>this.parent</code> is the number of the menu; <code>this.parent.title</code> and <code>.name</code> give that number too</td></tr>
+<tr><td><code>this.keys</code>, <code>this.tip</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>this.default</code>, <code>this.image</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>this.origin</code>, <code>this.origin.key</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>this.system</code> (the same as <code>this.sys</code>), <code>this.key</code> (the same as <code>this.keys</code>)</td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>search</code>, <code>search.id</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+</tbody></table></div>
+<footer><a class="previous" href="../functions/sys.html"><small>Previous</small>sys</a><a class="next" href="../functions/toast.html"><small>Next</small>toast</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

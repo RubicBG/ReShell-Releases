@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>When something is wrong — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html" aria-current="page">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="when-something-is-wrong">When something is wrong</h1>
+<p>A row is missing, a click does nothing, the menu is slow. This page helps you find out why, and shows what to send when you
+want to tell us about it. Good news is welcome too: what works on your computer also helps.</p>
+<h2 id="first-look-yourself">First, look yourself <a class="here" href="#first-look-yourself" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>What you see</th><th>Where to look</th></tr></thead><tbody>
+<tr><td>A row is missing</td><td>Open <code>reshell.log</code> and look for the last <code>ERROR</code> or <code>WARN</code>: it gives the line of your script and what to do</td></tr>
+<tr><td>Nothing changed after saving the script</td><td>The part with a mistake is left out: the same place tells which.</td></tr>
+<tr><td>A click does nothing</td><td><code>NSS3006</code> in the log: the program did not start, and why</td></tr>
+<tr><td>The menu is slow</td><td><a href="faster.html">A faster menu</a></td></tr>
+<tr><td>ReShell is not there at all</td><td><code>reshell-console.exe /status</code> says what is registered and which script is used</td></tr>
+</tbody></table></div>
+<ul>
+<li>Where the log is and what its codes mean: <a href="../log.html">The log</a>.</li>
+<li>Is it ReShell or Windows? <strong>Ctrl + Win + right-click</strong> switches ReShell off in this Explorer, <strong>Ctrl + right-click</strong>
+switches it on again.</li>
+</ul>
+<hr>
+<h2 id="what-to-send">What to send <a class="here" href="#what-to-send" aria-label="Link to this part">#</a></h2>
+<p>A report that can be followed on another computer is mostly solved. Five steps:</p>
+<p><strong>1. Let the log tell everything.</strong> In your script:</p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.log</i> = <i class="n">4</i>
+<i class="k">settings</i><i class="p">.screenshot</i> = <i class="n">2</i></code></pre>
+<p><strong>2. Ctrl + right-click</strong> anywhere in Explorer: the script is read again.</p>
+<p><strong>3. Begin with an empty log.</strong> The old one becomes <code>reshell.old.log</code>:</p>
+<pre class="powershell"><code>reshell-console.exe /clearlog</code></pre>
+<p><strong>4. Make the problem happen again</strong>, once. While the menu is open, press <strong>Print Screen</strong>: a picture of the menu is saved
+in <em>Pictures\Screenshots</em>. If something moves or blinks, a short video says more. If the menu is slow, or a row of Windows is
+wrong, hold <strong>Ctrl + Alt</strong> at the right-click: the log then also tells where each row comes from.</p>
+<p><strong>5. Send</strong> the log, the picture, and in your own words:</p>
+<ul>
+<li>what you did, what you expected, what happened;</li>
+<li>the lines of your script for that row;</li>
+<li>what <code>reshell-console.exe /status</code> writes.</li>
+</ul>
+<p>Then take the two lines of step 1 out of your script again.</p>
+<p>⚠️ <strong>Look at the files before you send them.</strong> The log has names of files and folders from your computer, and so has the
+output of <code>/status</code>. Change what is private.</p>
+<hr>
+<h2 id="make-it-small">Make it small <a class="here" href="#make-it-small" aria-label="Link to this part">#</a></h2>
+<p>The best report has a script of two or three lines. Make a new file with only the row that is wrong. Is the problem still
+there? Send that file. Is it gone? Then something else in your script causes it: add the rest back part by part until
+it returns.</p>
+<footer><a class="previous" href="../tutorial/migration.html"><small>Previous</small>From Nilesoft Shell</a><a class="next" href="../tutorial/tutorial.html"><small>Next</small>Tutorial</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

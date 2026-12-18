@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>A menu of your own with base() — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details open><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html" aria-current="page">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="a-menu-of-your-own-with-base">A menu of your own with base()</h1>
+<p>Until now your rows stood among the rows of Windows. With <code>base</code> the whole menu of a place is yours: nothing in it that you
+did not write. This lesson makes three: for the desktop, for the taskbar and for <strong>Win+X</strong>.</p>
+<p>Why would you? The menu is short, it opens at once — Windows and the other programs are not asked — and it stays the same
+whatever you install.</p>
+<p>The property by property description is in <a href="../menu/own.html#base">A menu of its own</a>.</p>
+<h2 id="steps">Steps <a class="here" href="#steps" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Step</th><th>What you learn</th></tr></thead><tbody>
+<tr><td><a href="#1-the-desktop">1. The desktop</a></td><td><code>base(type=…)</code></td></tr>
+<tr><td><a href="#2-windows-menu-with-shift">2. Windows' menu with Shift</a></td><td>A way back: <code>where=!key.shift()</code></td></tr>
+<tr><td><a href="#3-switch-with-num-lock">3. Switch with Num Lock</a></td><td><code>key.on</code>: one press instead of a held key</td></tr>
+<tr><td><a href="#4-the-taskbar">4. The taskbar</a></td><td>A place ReShell takes only with a <code>base</code></td></tr>
+<tr><td><a href="#5-winx">5. Win+X</a></td><td>The menu of the Start button</td></tr>
+<tr><td><a href="#6-only-for-some-files">6. Only for some files</a></td><td><code>find=</code></td></tr>
+<tr><td><a href="#7-what-is-this-place-called">7. What is this place called?</a></td><td><code>wnd.component</code></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="1-the-desktop">1. The desktop <a class="here" href="#1-the-desktop" aria-label="Link to this part">#</a></h2>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'desktop'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Refresh'</i> <i class="p">cmd</i>=command.refresh)
+    <i class="k">separator</i>()
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Wallpaper and colors'</i> <i class="p">cmd</i>=<i class="s">'ms-settings:personalization'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Display'</i> <i class="p">cmd</i>=<i class="s">'ms-settings:display'</i>)
+    <i class="k">separator</i>()
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Restart Explorer'</i> <i class="p">cmd</i>=command.restart_explorer)
+}</code></pre>
+<p><strong>You should see:</strong> right-click the empty desktop: only these rows. In folders the menu is as before.</p>
+<ul>
+<li>Your other rows that fit the desktop (<code>type='desktop'</code>, <code>type='back'</code>, <code>type='*'</code>) are there too.</li>
+<li><code>ms-settings:…</code> opens a page of Windows' Settings.</li>
+</ul>
+<hr>
+<h2 id="2-windows-menu-with-shift">2. Windows' menu with Shift <a class="here" href="#2-windows-menu-with-shift" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A menu without Windows' rows has no <em>Paste</em> and no <em>New</em>, unless you make them. With one condition the old menu is never far:
+hold Shift.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'desktop'</i> <i class="p">where</i>=!key.shift())
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Refresh'</i> <i class="p">cmd</i>=command.refresh)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Display'</i> <i class="p">cmd</i>=<i class="s">'ms-settings:display'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> a right-click on the desktop: two rows. Shift + right-click: Windows' rows.</p>
+<p>Write it so in every <code>base</code> while you are trying things.</p>
+<hr>
+<h2 id="3-switch-with-num-lock">3. Switch with Num Lock <a class="here" href="#3-switch-with-num-lock" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Shift must be held at every click. <em>Num Lock</em> is pressed once and stays on: with the light on you have your menu, with the light
+off the menu of Windows. The last rows switch it from the menu, for a keyboard without the key.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'desktop'</i> <i class="p">where</i>=key.on(key.numlock))
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Refresh'</i> <i class="p">cmd</i>=command.refresh)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Display'</i> <i class="p">cmd</i>=<i class="s">'ms-settings:display'</i>)
+    <i class="k">separator</i>()
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">&quot;To Windows' menu&quot;</i> <i class="p">cmd</i>=key.send(key.numlock))
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'To my menu'</i> <i class="p">type</i>=<i class="s">'desktop'</i> <i class="p">where</i>=!key.on(key.numlock) <i class="p">cmd</i>=key.send(key.numlock))</code></pre>
+<p><strong>You should see:</strong> press <em>Num Lock</em> and right-click the desktop: your rows or Windows' rows, by the light on the keyboard. A click
+on <em>To Windows' menu</em> or <em>To my menu</em> presses the key for you; the next right-click shows the other menu.</p>
+<ul>
+<li>The same key works for everything in the script: <code>where=key.on(key.numlock)</code> on any <code>item</code>, <code>menu</code>, <code>modify</code> or <code>remove</code>.</li>
+<li>While Num Lock is off, the number keys on the right are arrows. If you need them, take <code>key.scrolllock</code>: hardly any program
+uses it.</li>
+</ul>
+<hr>
+<h2 id="4-the-taskbar">4. The taskbar <a class="here" href="#4-the-taskbar" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+ReShell leaves the menus of the taskbar to Windows until a <code>base</code> asks for them. The names of the places, such as <code>'taskbar'</code>
+here, are those of Windows 11.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'taskbar'</i> <i class="p">where</i>=wnd.component == <i class="s">'taskbar'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Task Manager'</i> image <i class="p">cmd</i>=<i class="s">'taskmgr.exe'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Show the desktop'</i> <i class="p">cmd</i>=command.toggle_desktop)
+    <i class="k">separator</i>()
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Taskbar settings'</i> <i class="p">cmd</i>=<i class="s">'ms-settings:taskbar'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> right-click the empty part of the taskbar: three rows. The icon of the sound, the clock and the others
+keep Windows' menus, because of <code>where=</code>. Without it the <code>base</code> takes all of them.</p>
+<hr>
+<h2 id="5-winx">5. Win+X <a class="here" href="#5-winx" aria-label="Link to this part">#</a></h2>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'start'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Task Manager'</i> image <i class="p">cmd</i>=<i class="s">'taskmgr.exe'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Device Manager'</i> <i class="p">cmd</i>=<i class="s">'devmgmt.msc'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Disks'</i> <i class="p">cmd</i>=<i class="s">'diskmgmt.msc'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Command prompt as administrator'</i> <i class="p">cmd</i>=<i class="s">'cmd.exe'</i> admin)
+    <i class="k">separator</i>()
+    <i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Turn off'</i>)
+    {
+        <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Restart'</i> <i class="p">cmd</i>=<i class="s">'shutdown.exe'</i> <i class="p">args</i>=<i class="s">'/r /t 0'</i> <i class="p">window</i>=cmd.hidden)
+        <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Turn off'</i> <i class="p">cmd</i>=<i class="s">'shutdown.exe'</i> <i class="p">args</i>=<i class="s">'/s /t 0'</i> <i class="p">window</i>=cmd.hidden)
+    }
+}</code></pre>
+<p><strong>You should see:</strong> <strong>Win+X</strong>, or a right click on the Start button: your menu. ⚠️ <em>Restart</em> and <em>Turn off</em> do it at once, and
+programs with unsaved work do not always ask.</p>
+<hr>
+<h2 id="6-only-for-some-files">6. Only for some files <a class="here" href="#6-only-for-some-files" aria-label="Link to this part">#</a></h2>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'file'</i> <i class="p">find</i>=<i class="s">'.txt|.md|.log'</i> <i class="p">where</i>=!key.shift())
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open'</i> default <i class="p">cmd</i>=sel.path)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i> image <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@sel.path&quot;'</i>)
+    <i class="k">separator</i>()
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the path'</i> <i class="p">cmd</i>=clipboard.set(sel.path))
+}</code></pre>
+<p><strong>You should see:</strong> on a <code>.txt</code> file only these rows; with Shift, and on other files, Windows' menu.</p>
+<hr>
+<h2 id="7-what-is-this-place-called">7. What is this place called? <a class="here" href="#7-what-is-this-place-called" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The icons of the sound, the network and the others are places of their own. This shows their names:</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'*'</i> <i class="p">where</i>=key.alt()) { <i class="k">item</i>(<i class="p">title</i>=wnd.component) <i class="k">item</i>(<i class="p">title</i>=wnd.element.id) }</code></pre>
+<p><strong>You should see:</strong> hold Alt and right-click somewhere: the name of the place, such as <em>tray.sound</em>. Use it in
+<code>where=wnd.component == 'tray.sound'</code>. Take the line out when you are done.</p>
+<ul>
+<li>All the names: <a href="../functions/wnd.html#wndcomponent-wndelementid-wndelementname">wnd.component</a>.</li>
+</ul>
+<footer><a class="previous" href="../tutorial/whole-menu.html"><small>Previous</small>A whole menu</a><a class="next" href="../tutorial/tree.html"><small>Next</small>A folder tree</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

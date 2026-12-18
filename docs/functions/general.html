@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>General — functions without a group — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html" aria-current="page">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="general--functions-without-a-group">General — functions without a group</h1>
+<p>Functions that are written alone, without <code>str.</code>, <code>sel.</code> or another group in front: choosing, repeating, counting,
+turning one kind of value into another, looking for a pattern in a text.</p>
+<h2 id="all-general-functions">All general functions <a class="here" href="#all-general-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#if">if</a></td><td>One value or another, by a condition</td></tr>
+<tr><td><a href="#for-foreach-break-continue">for, foreach, break, continue</a></td><td>Does something many times</td></tr>
+<tr><td><a href="#var">var</a></td><td>Reads or changes a variable by its name</td></tr>
+<tr><td><a href="#len">len</a></td><td>How many characters or items</td></tr>
+<tr><td><a href="#random">random</a></td><td>A number by chance</td></tr>
+<tr><td><a href="#quote-char">quote, char</a></td><td>Quotes and other characters</td></tr>
+<tr><td><a href="#toint-touint-todouble-tohex">toint, touint, todouble, tohex</a></td><td>A text as a number; a number as hex</td></tr>
+<tr><td><a href="#not-equal-greater-less">not, equal, greater, less</a></td><td>Comparisons written as functions</td></tr>
+<tr><td><a href="#shl-shr">shl, shr</a></td><td>Moves the bits of a number</td></tr>
+<tr><td><a href="#regexmatch-regexmatches-regexreplace">regex.match, regex.matches, regex.replace</a></td><td>Patterns in a text</td></tr>
+<tr><td><a href="#true-false-null">true, false, null</a></td><td>Yes, no, nothing</td></tr>
+<tr><td><a href="#indexof">indexof</a></td><td>In <code>pos=</code>: next to a row of Windows, found by its title</td></tr>
+<tr><td><a href="#eval-print">eval, print</a></td><td>A value worked out only once</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="if">if <a class="here" href="#if" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Gives one value when something is true and another when it is not.</p>
+<p><strong>Technical</strong></p>
+<pre><code>if(condition, value_if_true, value_if_false?) → one of the two
+if(condition) → true or false
+if(condition) { … } else { … }      inside cmd={ … }: does one part or the other</code></pre>
+<ul>
+<li>Without the third value, a false condition gives nothing.</li>
+<li>True: a number that is not 0, a text that is not empty.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="k">if</i>(sel.count &gt; <i class="n">1</i>, <i class="s">'Many files'</i>, <i class="s">'One file'</i>) <i class="p">mode</i>=<i class="s">'multiple'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Big or small'</i> <i class="p">cmd</i>={
+    <i class="k">if</i>(io.file.size(sel.path) &gt; <i class="n">1000000</i>) { msg(<i class="s">'Bigger than 1 MB'</i>) } <i class="k">else</i> { msg(<i class="s">'Not bigger than 1 MB'</i>) }
+})</code></pre>
+<p><strong>You should see:</strong> <em>One file</em> with one file selected, <em>Many files</em> with more. The second row tells whether the file is
+bigger than 1 MB.</p>
+<hr>
+<h2 id="for-foreach-break-continue">for, foreach, break, continue <a class="here" href="#for-foreach-break-continue" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Do something again and again: a number of times, or once for every item of a list.</p>
+<p><strong>Technical</strong></p>
+<pre><code>for(i = start, condition) { … }        i grows by 1 after every run, while the condition is true
+for(i = start, condition, text) → the texts of all runs, one after another
+foreach(x, list, text) → the text for every item, one after another
+break       stops the loop
+continue    goes on with the next run</code></pre>
+<ul>
+<li>At most 1000 runs. A loop whose condition never becomes false is stopped there, and <code>reshell.log</code> says so. The
+time limit of a script (<code>settings.limit.expression.stop</code>) stops a slow loop too.</li>
+<li><code>i</code> and <code>x</code> are seen only inside the loop.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="k">for</i>(<i class="p">i</i> = <i class="n">1</i>, i &lt;= <i class="n">5</i>, i + <i class="s">' '</i>))
+<i class="k">item</i>(<i class="p">title</i>=foreach(x, [<i class="s">'red'</i>, <i class="s">'green'</i>, <i class="s">'blue'</i>], <i class="s">'['</i> + x + <i class="s">']'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Count to 3'</i> <i class="p">cmd</i>={
+    <i class="v">$counted</i> = <i class="s">''</i>
+    <i class="k">for</i>(<i class="p">i</i> = <i class="n">1</i>, i &lt;= <i class="n">10</i>) {
+        <i class="k">if</i>(i &gt; <i class="n">3</i>) { break }
+        counted += i + <i class="s">' '</i>
+    }
+    msg(counted)
+})</code></pre>
+<p><strong>You should see:</strong> <code>1 2 3 4 5 </code>, <code>[red][green][blue]</code>, and a message with <code>1 2 3 </code> after a click on <em>Count to 3</em>.</p>
+<p><strong>Try it</strong> — a new folder with the first free number, in the folder that is open:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'New folder with a free number'</i> <i class="p">type</i>=<i class="s">'back.dir'</i> <i class="p">cmd</i>={
+    <i class="k">for</i>(<i class="p">i</i> = <i class="n">1</i>, i &lt;= <i class="n">999</i>) {
+        <i class="k">if</i>(!path.exists(sel.path + <i class="s">'\Folder '</i> + i)) {
+            io.dir.create(sel.path + <i class="s">'\Folder '</i> + i)
+            break
+        }
+    }
+})</code></pre>
+<p><strong>You should see:</strong> a right-click on the empty space of a folder makes <em>Folder 1</em>; the next time <em>Folder 2</em>, and so on.
+A deleted one is made again first.</p>
+<hr>
+<h2 id="var">var <a class="here" href="#var" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Reads or changes a variable when its name is only known as a text.</p>
+<p><strong>Technical</strong></p>
+<pre><code>var(name) → the value of the variable          var(x), var('x')
+var(name, value) → sets the variable; gives the value
+var.name → the same as var(name)</code></pre>
+<ul>
+<li><code>var(x)</code> is the variable <code>x</code> itself. <code>var('x' + 1)</code> is the variable whose name is that text: <code>x1</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="v">$color1</i> = <i class="s">'red'</i>
+<i class="v">$color2</i> = <i class="s">'blue'</i>
+<i class="k">item</i>(<i class="p">title</i>=var(<i class="s">'color'</i> + <i class="n">2</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Change it'</i> <i class="p">cmd</i>={ var(<i class="s">'color'</i> + <i class="n">2</i>, <i class="s">'green'</i>) msg(color2) })</code></pre>
+<p><strong>You should see:</strong> <code>blue</code>, and a message with <code>green</code> after a click on <em>Change it</em>.</p>
+<hr>
+<h2 id="len">len <a class="here" href="#len" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+How many characters a text has, or how many items a list has.
+Many functions give a list: <code>path.files</code>, <code>regex.matches</code>, <code>str.split</code> …; <code>len</code> counts its items.</p>
+<p><strong>Technical</strong></p>
+<pre><code>len(text_or_list) → a number        len(null) is 0
+length(…) is the same</code></pre>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=len(<i class="s">'hello'</i>))
+<i class="k">item</i>(<i class="p">title</i>=len([<i class="s">'a'</i>, <i class="s">'b'</i>, <i class="s">'c'</i>]))
+<i class="k">item</i>(<i class="p">title</i>=len(sel.name) + <i class="s">' letters in the name'</i>)
+<i class="k">item</i>(<i class="p">title</i>=len(path.files(sel.parent, <i class="s">'*.txt'</i>)) + <i class="s">' text files in this folder'</i>)</code></pre>
+<p><strong>You should see:</strong> <code>5</code>, <code>3</code>, how long the name of the selected file is, and how many <code>.txt</code> files are next to it.</p>
+<hr>
+<h2 id="random">random <a class="here" href="#random" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A whole number by chance, as when you throw a die.</p>
+<p><strong>Technical</strong></p>
+<pre><code>random(min, max) → a whole number from min to max, both included
+random(max) → from 0 to max
+random() → from 0 to 32767</code></pre>
+<ul>
+<li>Always a whole number. Many programming languages give a fraction from 0 to 1 here; for one, divide:
+<code>random(0, 100) / 100</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Dice: '</i> + random(<i class="n">1</i>, <i class="n">6</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'A fraction: '</i> + random(<i class="n">0</i>, <i class="n">100</i>) / <i class="n">100</i>)</code></pre>
+<p><strong>You should see:</strong> another number from 1 to 6 at every right-click, and a number such as <code>0.37</code>.</p>
+<hr>
+<h2 id="quote-char">quote, char <a class="here" href="#quote-char" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Characters that are hard to write inside a text: quotes, and any character by its number.</p>
+<p><strong>Technical</strong></p>
+<pre><code>quote(text) → &quot;text&quot;
+quote(text, 1) → 'text'          any second value gives single quotes
+quote() → &quot;
+char(number, count?) → the character with this number, count times
+char('quote') → &quot;      char('apos') → '</code></pre>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=quote(sel.name))
+<i class="k">item</i>(<i class="p">title</i>=char(<i class="n">9733</i>, <i class="n">3</i>) + <i class="s">' '</i> + char(<i class="n">0x2192</i>) + <i class="s">' '</i> + char(<i class="s">'apos'</i>))</code></pre>
+<p><strong>You should see:</strong> the name of the file in double quotes; <code>★★★ → '</code>.</p>
+<hr>
+<h2 id="toint-touint-todouble-tohex">toint, touint, todouble, tohex <a class="here" href="#toint-touint-todouble-tohex" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A number written as a text (from a file, the registry, an <code>input</code>) made into a number you can count with — and back as hex.</p>
+<p><strong>Technical</strong></p>
+<pre><code>toint(value) → a whole number: '42abc' is 42, 3.9 is 3
+touint(value) → a whole number from 0 to 4294967295: -1 is 4294967295
+todouble(value) → a number with its fraction: '3.25' is 3.25
+tohex(number) → 0xff</code></pre>
+<ul>
+<li><code>tofloat</code> is the same as <code>todouble</code>.</li>
+<li>Only the digits at the start count: <code>toint('abc')</code> is 0.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=toint(<i class="s">'42 files'</i>) + <i class="n">8</i>)
+<i class="k">item</i>(<i class="p">title</i>=todouble(<i class="s">'2.5'</i>) * <i class="n">2</i>)
+<i class="k">item</i>(<i class="p">title</i>=tohex(<i class="n">255</i>) + <i class="s">' '</i> + tohex(<i class="n">4096</i>))
+<i class="k">item</i>(<i class="p">title</i>=touint(-<i class="n">1</i>))</code></pre>
+<p><strong>You should see:</strong> <code>50</code>, <code>5</code>, <code>0xff 0x1000</code>, <code>4294967295</code>.</p>
+<hr>
+<h2 id="not-equal-greater-less">not, equal, greater, less <a class="here" href="#not-equal-greater-less" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The same as <code>!</code>, <code>==</code>, <code>&gt;</code> and <code>&lt;</code>, written as functions. <code>equal</code> can compare with many values at once.</p>
+<p><strong>Technical</strong></p>
+<pre><code>not(value) → true when the value is 0 or an empty text
+not(a, b) → a and b are not the same (case is not looked at)
+equal(a, b, c …) → a is the same as any of the others (case is looked at)
+greater(a, b), less(a, b) → numbers by their size; texts and lists by their length</code></pre>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'A text file'</i> <i class="p">where</i>=equal(sel.file.ext, <i class="s">'.txt'</i>, <i class="s">'.log'</i>, <i class="s">'.ini'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="k">if</i>(greater(len(sel.name), <i class="n">20</i>), <i class="s">'A long name'</i>, <i class="s">'A short name'</i>))</code></pre>
+<p><strong>You should see:</strong> <em>A text file</em> only on <code>.txt</code>, <code>.log</code> and <code>.ini</code> files; <em>A long name</em> or <em>A short name</em>.</p>
+<hr>
+<h2 id="shl-shr">shl, shr <a class="here" href="#shl-shr" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Moves the bits of a number to the left or to the right — the same as multiplying or dividing by 2, 4, 8 …</p>
+<p><strong>Technical</strong></p>
+<pre><code>shl(number, by) → number &lt;&lt; by
+shr(number, by) → number &gt;&gt; by</code></pre>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=shl(<i class="n">1</i>, <i class="n">4</i>) + <i class="s">' '</i> + shr(<i class="n">256</i>, <i class="n">4</i>))</code></pre>
+<p><strong>You should see:</strong> <code>16 16</code>.</p>
+<hr>
+<h2 id="regexmatch-regexmatches-regexreplace">regex.match, regex.matches, regex.replace <a class="here" href="#regexmatch-regexmatches-regexreplace" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A pattern describes a text: &quot;letters, then digits&quot;, &quot;a date&quot;. These functions check, find and change the parts of a
+text that fit the pattern.</p>
+<p><strong>Technical</strong></p>
+<pre><code>regex.match(text, pattern) → true when the whole text fits the pattern
+regex.matches(text, pattern) → a list of every part that fits; nothing when none
+regex.replace(text, pattern, new) → the text with every part that fits changed</code></pre>
+<ul>
+<li>The patterns are those of JavaScript: <code>\d</code> a digit, <code>\w</code> a letter or digit, <code>+</code> one or more, <code>*</code> any number, <code>^</code> the
+start, <code>$</code> the end, <code>( )</code> a group.</li>
+<li>Upper and lower case are the same.</li>
+<li>In <code>new</code>: <code>$1</code>, <code>$2</code> — what the groups found; <code>$&amp;</code> — the whole part.</li>
+<li><code>regex.match</code> wants the <strong>whole</strong> text to fit. To look only at the end, begin the pattern with <code>.*</code>; to look only at
+the start, end it with <code>.*</code>.</li>
+<li>Write the pattern in <code>'…'</code>: there <code>\d</code> stays as it is.</li>
+<li>A wrong pattern: <code>reshell.log</code> tells what is wrong.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'A photo of a camera'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">where</i>=regex.match(sel.name, <i class="s">'IMG_\d+\.jpg'</i>))
+<i class="k">item</i>(<i class="p">title</i>=regex.matches(<i class="s">'Order 12, page 345'</i>, <i class="s">'\d+'</i>)[<i class="n">1</i>])
+<i class="k">item</i>(<i class="p">title</i>=regex.replace(<i class="s">'John Smith'</i>, <i class="s">'(\w+) (\w+)'</i>, <i class="s">'$2, $1'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Numbers: '</i> + len(regex.matches(sel.name, <i class="s">'\d+'</i>)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'A folder with a GUID'</i> <i class="p">type</i>=<i class="s">'dir'</i> <i class="p">where</i>=regex.match(sel.name, <i class="s">'.*\.\{\w{8}-\w{4}-\w{4}-\w{4}-\w{12}\}'</i>))</code></pre>
+<p><strong>You should see:</strong> <em>A photo of a camera</em> only on files such as <code>IMG_1234.jpg</code>; <code>345</code>; <code>Smith, John</code>; how many numbers
+the name of the file has; <em>A folder with a GUID</em> only on folders such as <code>Games.{ED7BA470-8E54-465E-825C-99712043E01C}</code> —
+the end of their name makes Windows show them as a special folder.</p>
+<hr>
+<h2 id="true-false-null">true, false, null <a class="here" href="#true-false-null" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Yes, no and nothing.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th>Written</th><th>Is</th></tr></thead><tbody>
+<tr><td><code>true</code>, <code>yes</code>, <code>ok</code></td><td>1</td></tr>
+<tr><td><code>false</code>, <code>no</code></td><td>0</td></tr>
+<tr><td><code>null</code>, <code>nil</code></td><td>nothing</td></tr>
+</tbody></table></div>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="k">true</i> + <i class="s">' '</i> + <i class="k">false</i> + <i class="s">' ['</i> + <i class="k">null</i> + <i class="s">']'</i>)</code></pre>
+<p><strong>You should see:</strong> <code>1 0 []</code>.</p>
+<hr>
+<h2 id="indexof">indexof <a class="here" href="#indexof" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Puts your row next to a row of Windows — after <em>Copy</em>, before <em>Delete</em> — found by its title. When that row is not in
+the menu, the third value says where to go instead.</p>
+<p><strong>Technical</strong></p>
+<pre><code>pos=indexof(title, offset?, else?)</code></pre>
+<ul>
+<li><code>title</code> — a part of the title of a row of Windows (<code>'send'</code>); the first row that has it counts. In double quotes
+inside the single ones it is the whole title: <code>'&quot;Copy&quot;'</code> is <em>Copy</em> and not <em>Copy as path</em>, which stands above it.
+The <code>&amp;</code> of the title is not looked at. The same patterns as in <code>find=</code>.</li>
+<li><code>offset</code> — <code>1</code> just after that row, <code>0</code> in its place (just before it), <code>-1</code> one more up, <code>2</code> one more down.</li>
+<li><code>else</code> — when no row has that title: <code>top</code>, <code>middle</code>, <code>bottom</code>, a number as in <code>pos=</code>, or another
+<code>indexof(...)</code> — the next title to look for.</li>
+<li>Without <code>else</code>, when the title is not there: the row stands where it would stand without <code>pos=</code>.</li>
+<li>Only in <code>pos=</code> (of <code>item</code>, <code>menu</code>, <code>modify</code>).</li>
+</ul>
+<p><strong>Try it</strong> — right-click on a file:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'After Copy'</i> <i class="p">pos</i>=indexof(<i class="s">'&quot;Copy&quot;'</i>, <i class="n">1</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Before Delete'</i> <i class="p">pos</i>=indexof(<i class="s">'&quot;Delete&quot;'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'After Undo, else at the top'</i> <i class="p">pos</i>=indexof(<i class="s">'Undo'</i>, <i class="n">1</i>, top))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'After Paste, else after Copy'</i> <i class="p">pos</i>=indexof(<i class="s">'&quot;Paste&quot;'</i>, <i class="n">1</i>, indexof(<i class="s">'&quot;Copy&quot;'</i>, <i class="n">1</i>)))</code></pre>
+<p><strong>You should see:</strong> <em>After Copy</em> just under <em>Copy</em>; <em>Before Delete</em> just above <em>Delete</em>; <em>After Undo, else at the
+top</em> at the top of the menu when there is nothing to undo (the row of Windows is called <em>Undo Rename</em>, <em>Undo Copy</em> …); <em>After Paste, else after Copy</em> under <em>Copy</em> when nothing was
+copied before (there is no <em>Paste</em> then).</p>
+<hr>
+<h2 id="eval-print">eval, print <a class="here" href="#eval-print" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<code>eval</code> works a value out once, the first time, and keeps it. Good for something slow that does not change, and for a
+value that must not change while the menu is used.</p>
+<p><strong>Technical</strong></p>
+<pre><code>eval(expression) → its value the first time; after that the same value
+print(value) → the value as it is</code></pre>
+<ul>
+<li><code>eval</code> keeps the value until the script is read again: after a change of the file, or Ctrl + right-click.</li>
+<li><code>print</code> is here so that old scripts work.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Every time: '</i> + random(<i class="n">1</i>, <i class="n">1000</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Only once: '</i> + eval(random(<i class="n">1</i>, <i class="n">1000</i>)))</code></pre>
+<p><strong>You should see:</strong> the first number is new at every right-click, the second stays the same.</p>
+<ul>
+<li><code>indexof('title', offset)</code> is written only in <code>pos=</code>: the row stands next to the row of Windows with that title. It is
+explained with <a href="../menu/place.html#pos">pos=</a>.</li>
+</ul>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>if</code>, <code>for</code>, <code>foreach</code>, <code>break</code>, <code>continue</code>, <code>len</code>, <code>quote</code>, <code>char</code>, <code>tohex</code>, <code>not(value)</code>, <code>equal</code>, <code>greater</code>, <code>shl</code>, <code>shr</code>, <code>true</code>, <code>false</code>, <code>null</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>var(name)</code>, <code>var(name, value)</code>, <code>var.name</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>indexof(title, offset, else)</code>: the third value is used, and can be another <code>indexof</code></td><td class="mid"><strong>&gt;</strong></td><td>The third value does not work</td></tr>
+<tr><td><code>less(a, b)</code> is true when <code>a</code> is smaller</td><td class="mid"><strong>&gt;</strong></td><td>Gives the same as <code>greater</code></td></tr>
+<tr><td><code>eval(x)</code>: worked out once, kept until the script is read again</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>for(...)</code> stopped after 1000 runs: <code>reshell.log</code> says so</td><td class="mid"><code>≠</code></td><td>Stopped after 65535 runs, with a line in its log</td></tr>
+<tr><td><code>todouble('3.25')</code> is 3.25; <code>touint(-1)</code> is 4294967295</td><td class="mid"><strong>&gt;</strong></td><td>Both give whole numbers: 3 and -1</td></tr>
+<tr><td><code>random()</code> gives any number from 0 to 32767</td><td class="mid"><strong>&gt;</strong></td><td>Always 0</td></tr>
+<tr><td><code>not(a, b)</code>: <code>a</code> and <code>b</code> are not the same</td><td class="mid"><strong>&gt;</strong></td><td>In the code the second value is not looked at</td></tr>
+<tr><td><code>regex.*</code>: a wrong or too slow pattern is stopped and written in the log</td><td class="mid"><strong>&gt;</strong></td><td>A wrong pattern gives nothing, without a word</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/functions.html"><small>Previous</small>Functions</a><a class="next" href="../functions/app.html"><small>Next</small>app</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

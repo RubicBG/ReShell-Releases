@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>When a row shows — where, type, mode, find, vis — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details open><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html" aria-current="page">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="when-a-row-shows--where-type-mode-find-vis">When a row shows — where, type, mode, find, vis</h1>
+<p>Each row of the script asks: is this the place for me? These five properties answer it. A row shows only when all of
+the ones it has say yes.</p>
+<p><code>where=</code> can say all that the others say, and more: in it you write the condition yourself. <code>type</code>, <code>mode</code>, <code>find</code>
+(and <code>vis</code>, in part) are there to make a script shorter and easier to read, instead of one long condition. See
+<a href="#where-can-do-it-all">where can do it all</a>.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#where">where</a></td><td>Any condition you write</td></tr>
+<tr><td><a href="#type">type</a></td><td>On what was clicked: a file, a folder, a drive, the desktop …</td></tr>
+<tr><td><a href="#mode">mode</a></td><td>How many are selected</td></tr>
+<tr><td><a href="#find">find</a></td><td>The name, extension or path of what is selected</td></tr>
+<tr><td><a href="#vis">vis</a></td><td>Shown, grey, a label, or not shown</td></tr>
+<tr><td><a href="#where-can-do-it-all">where can do it all</a></td><td>The others written as a condition</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="where">where <a class="here" href="#where" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A condition: the row shows only when it is true. Use it for anything the other properties cannot say.</p>
+<p><strong>Technical</strong></p>
+<pre><code>where=sel.count &gt; 1                 any expression; true shows the row, false hides it
+condition=…                         the same</code></pre>
+<ul>
+<li>In a <code>menu</code>, a false <code>where=</code> hides the menu and everything in it. A row inside it that moves to another menu
+(<code>parent=</code>) still goes there.</li>
+<li><code>this.*</code> in <code>where=</code> is the row itself: <code>this.title</code>, <code>this.level</code> … (see <a href="../functions/this.html">this</a>). In
+<code>modify</code>, it is the row of Windows that is changed.</li>
+<li><code>where=</code> does not lift the limits of <code>type=</code> and <code>mode=</code> that are not written: a row is still for one object and
+not for the taskbar. Write <code>mode=multiple</code> or <code>type='*'</code> beside it (see the example).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Several selected'</i> <i class="p">mode</i>=multiple <i class="p">where</i>=sel.count &gt; <i class="n">1</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Always'</i>)</code></pre>
+<p><strong>You should see:</strong> right-click one file: <em>Always</em>. Select two files and right-click them: <em>Several selected</em>
+(<em>Always</em> is not there: without <code>mode=</code> a row is for one object, see <a href="#mode">mode</a>).</p>
+<hr>
+<h2 id="type">type <a class="here" href="#type" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+On what the right click was: a file, a folder, a drive, the empty space of a folder, the desktop, the taskbar … The
+row shows only there.</p>
+<p><strong>Technical</strong></p>
+<pre><code>type='file'                 one kind
+type='dir|drive'            any of them; also type='dir,drive'
+type='~file'                anything but a file; also '-file'
+type='*'                    everywhere, the taskbar too
+type=type.file              a name of type.* or a number works too</code></pre>
+<ul>
+<li>All the kinds, with their numbers: <a href="../enumerations.html#type--what-was-clicked">Enumerations → type</a>.</li>
+<li>Not written: everything but the taskbar, the Start button, the title bar and text boxes.</li>
+<li>Those four are <code>type='taskbar'</code>, <code>type='start'</code> (also Win+X), <code>type='titlebar'</code> and <code>type='edit'</code>; they are
+taken with <code>type='*'</code> too.</li>
+<li>With several objects selected, every one of them has to be of a kind the row allows.</li>
+<li>A row inside a <code>menu</code> without its own <code>type=</code> takes the menu's.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'A file'</i> <i class="p">type</i>=<i class="s">'file'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'A folder or a drive'</i> <i class="p">type</i>=<i class="s">'dir|drive'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Anything but a file'</i> <i class="p">type</i>=<i class="s">'~file'</i>)</code></pre>
+<p><strong>You should see:</strong> on a file <em>A file</em>; on a folder <em>A folder or a drive</em> and <em>Anything but a file</em>.</p>
+<hr>
+<h2 id="mode">mode <a class="here" href="#mode" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+How many objects may be selected for the row to show: one, several of one kind, or any number.</p>
+<p><strong>Technical</strong></p>
+<pre><code>mode=single                 one object (the default); also mode=1
+mode=multi_unique           also several of one kind: files with one extension, or only folders
+mode=multi_single           also several files with different extensions, or drives of different kinds
+mode=multiple               any selection: files and folders mixed too
+mode=none                   the same as multiple
+sel=…                       the same as mode=</code></pre>
+<ul>
+<li>Each one allows the ones above it: <code>multi_unique</code> shows for one object too.</li>
+<li>The empty space of a folder counts as one object.</li>
+<li>On the taskbar and the other places that are not files, <code>mode=</code> is not used.</li>
+<li>A row inside a <code>menu</code> without its own <code>mode=</code> takes the menu's.</li>
+<li>The names, also as <code>mode.*</code>: <a href="../enumerations.html#mode--how-many-are-selected">Enumerations → mode</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'One'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Several of one kind'</i> <i class="p">mode</i>=multi_unique)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Any'</i> <i class="p">mode</i>=multiple)</code></pre>
+<p><strong>You should see:</strong> on one file all three; on <code>a.txt</code> and <code>b.txt</code> together <em>Several of one kind</em> and <em>Any</em>; on
+<code>a.txt</code> and <code>photo.jpg</code> together only <em>Any</em>.</p>
+<hr>
+<h2 id="find">find <a class="here" href="#find" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The row shows only for objects whose name, extension or path fits a pattern.</p>
+<p><strong>Technical</strong></p>
+<pre><code>find='report'               the name contains report (big or small letters alike)
+find='&quot;report.pdf&quot;'         the name is exactly report.pdf
+find='report*'              the name starts with report;  find='*.pdf' ends with .pdf
+find='!report'              the name does not contain report
+find='.exe'                 the extension is exe;  find='!.jpg' it is not jpg
+find=':\Windows\'           the path contains \Windows\
+find='.exe|.bat'            any of them
+find=['!.jpg', '!.png']     all of them: neither jpg nor png
+find='*'                    anything</code></pre>
+<ul>
+<li>With several objects selected, every one of them has to fit.</li>
+<li>In <code>modify</code> and <code>remove</code>, <code>find=</code> looks at the title of the row of Windows instead (without <code>&amp;</code>, big or small
+letters alike): <code>modify(find='&quot;copy&quot;' …)</code> is the row <em>Copy</em>, <code>find='copy'</code> also <em>Copy as path</em>. More in <a href="windows.html#find-where">Windows'
+own rows</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Run it'</i> <i class="p">find</i>=<i class="s">'.exe|.bat'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Not a picture'</i> <i class="p">find</i>=<i class="s">'!.jpg'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'A report'</i> <i class="p">find</i>=<i class="s">'report*'</i>)</code></pre>
+<p><strong>You should see:</strong> on <code>setup.exe</code> <em>Run it</em> and <em>Not a picture</em>; on <code>photo.jpg</code> none of them; on <code>Report 2026.pdf</code>
+<em>Not a picture</em> and <em>A report</em>.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">find</i>=<i class="s">'&quot;copy&quot;'</i> <i class="p">vis</i>=disabled)
+<i class="k">remove</i>(<i class="p">find</i>=<i class="s">'send to'</i>)</code></pre>
+<p><strong>You should see:</strong> right-click a file: Windows' <em>Copy</em> is grey, <em>Send to</em> is not there. <em>Copy as path</em> stays as it
+was: <code>&quot;copy&quot;</code> is the whole title.</p>
+<hr>
+<h2 id="vis">vis <a class="here" href="#vis" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+How the row is shown: as usual, grey (it cannot be clicked), as plain text, or not at all.</p>
+<p><strong>Technical</strong></p>
+<pre><code>vis=normal          shown and clickable (the default); also 1, enable, visible, true
+vis=disabled        grey, not clickable; also 2, disable
+vis=static          plain text with its picture, not clickable; also 3
+vis=label           plain text without a picture; also 4
+vis=hidden          not shown; also 0, remove, false
+visibility=…        the same as vis=</code></pre>
+<ul>
+<li>An expression works: <code>vis=if(sel.count == 1, 'disabled', 'normal')</code>; <code>true</code> is 1 (shown), <code>false</code> 0 (hidden).</li>
+<li>In a <code>menu</code>, <code>vis=hidden</code> hides the menu and everything in it, as <code>where=false</code>.</li>
+<li>The names, also as <code>vis.*</code>: <a href="../enumerations.html#vis--how-an-item-looks">Enumerations → vis</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Grey'</i> <i class="p">vis</i>=disabled)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Only a label'</i> <i class="p">vis</i>=label)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Hidden'</i> <i class="p">vis</i>=<i class="n">0</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Grey with one'</i> <i class="p">vis</i>=<i class="k">if</i>(sel.count == <i class="n">1</i>, <i class="s">'disabled'</i>, <i class="s">'normal'</i>))</code></pre>
+<p><strong>You should see:</strong> on one file <em>Grey</em> in grey, <em>Only a label</em> as plain text, and <em>Grey with one</em> in grey. <em>Hidden</em>
+is not there.</p>
+<hr>
+<h2 id="where-can-do-it-all">where can do it all <a class="here" href="#where-can-do-it-all" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Each of <code>type</code>, <code>mode</code> and <code>find</code> is a short way to write a condition. The same can be written in <code>where=</code>, and there
+you can join them as you like, with <code>and</code>, <code>or</code> and any function.</p>
+<p><strong>Technical</strong></p>
+<pre><code>find='.exe|.bat'          where=sel.file.ext == '.exe' or sel.file.ext == '.bat'
+type='file'               type='*' where=sel.type == type.file          (for one object)
+mode=multiple             where=sel.count &gt; 1 … with mode=multiple beside it (see where)
+vis=hidden                where=false
+find='&quot;copy&quot;' in modify   modify(where=this.name == 'Copy' …)</code></pre>
+<ul>
+<li><code>vis=disabled</code>, <code>static</code> and <code>label</code> have no <code>where=</code>: <code>where=</code> only shows or hides.</li>
+<li>Which to use is a matter of taste: <code>type='file' find='.txt'</code> reads faster than its condition; a rule that none of
+them can say (<code>sel.count &gt; 3</code>, the size of a file, the time …) needs <code>where=</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'With find'</i> <i class="p">find</i>=<i class="s">'.exe|.bat'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'With where'</i> <i class="p">where</i>=sel.file.ext == <i class="s">'.exe'</i> or sel.file.ext == <i class="s">'.bat'</i>)
+<i class="k">modify</i>(<i class="p">where</i>=str.start(this.name, <i class="s">'Send'</i>) <i class="p">vis</i>=disabled)</code></pre>
+<p><strong>You should see:</strong> on <code>run.bat</code> both <em>With find</em> and <em>With where</em>; on <code>a.txt</code> neither. Windows' <em>Send to</em> is grey.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell).
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>where</code>, <code>vis</code> and their values</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>type=</code> with <code>|</code>, <code>~</code>, <code>-</code>, <code>*</code>, <code>back.dir</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>type=type.file</code>, a number, <code>,</code> between kinds</td><td class="mid"><strong>&gt;</strong></td><td>Only a text in quotes</td></tr>
+<tr><td><code>type='desktop'</code> and <code>type='back'</code> on the empty space of the desktop</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>mode=</code> and what each value allows</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>find=</code> on the name, <code>.extension</code>, <code>:path</code>, <code>*</code>, <code>&quot;…&quot;</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>find='!foo'</code>: does not contain foo</td><td class="mid"><strong>≠</strong></td><td>Looks for the text <code>!foo</code></td></tr>
+<tr><td><code>find=['a', 'b']</code>: all of them</td><td class="mid"><code>🆕</code></td><td>Only <code>|</code>: any of them</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../menu/menu.html"><small>Previous</small>Menu</a><a class="next" href="../menu/look.html"><small>Next</small>How a row looks</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

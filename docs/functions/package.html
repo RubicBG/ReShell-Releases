@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>package — apps from the Microsoft Store — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html" aria-current="page">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="package--apps-from-the-microsoft-store">package — apps from the Microsoft Store</h1>
+<p>Is an app of the Store installed, how to start it, where its picture is. The apps that come with Windows 11 — Notepad,
+Paint, Calculator, Terminal — are such apps too. They have no usual place in <code>Program Files</code>, and their folder changes its
+name with every update, so the script has to ask for it.</p>
+<h2 id="all-package-functions">All package functions <a class="here" href="#all-package-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it gives</th></tr></thead><tbody>
+<tr><td><a href="#packageexists-packagerun">package.exists</a></td><td>Is the app installed</td></tr>
+<tr><td><a href="#packageexists-packagerun">package.run, .apps</a></td><td>The text that starts it, for <code>cmd=</code></td></tr>
+<tr><td><a href="#packagesquare44-square150-logo">package.square44, .square150, .logo</a></td><td>Its pictures, for <code>image=</code></td></tr>
+<tr><td><a href="#packagename-version-path-executable">package.name, .version, .path, .executable …</a></td><td>What is known about it</td></tr>
+<tr><td><a href="#packagelist">package.list</a></td><td>Everything installed</td></tr>
+</tbody></table></div>
+<h3 id="the-name-of-the-app">The name of the app <a class="here" href="#the-name-of-the-app" aria-label="Link to this part">#</a></h3>
+<p>All of them take a <strong>part of the name</strong> Windows uses inside, not the one in Start: <code>'WindowsCalculator'</code>,
+<code>'Microsoft.Paint'</code>, <code>'WindowsNotepad'</code>, <code>'WindowsTerminal'</code>. Capital and small letters are the same. To find it use the
+example of <a href="#packagelist">package.list</a>.</p>
+<ul>
+<li>If several fit, the first one by alphabet is taken. <code>'Photos'</code> gives <em>Microsoft.OneDrive.Photos</em> and not the Photos you
+know; write more of it: <code>'Windows.Photos'</code>.</li>
+<li>An underscore closes the name: <code>'WindowsTerminal_'</code> does not take <em>WindowsTerminalPreview</em>.</li>
+<li><code>appx.</code> and <code>uwp.</code> are old names of <code>package.</code>. They work; <code>reshell.log</code> tells the new one.</li>
+</ul>
+<hr>
+<h2 id="packageexists-packagerun">package.exists, package.run <a class="here" href="#packageexists-packagerun" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Shows a row only when the app is there, and starts it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>package.exists(name) → true / false
+package.run(name) → shell:appsFolder\…!App
+package.apps(name) → a list: one such text for every app inside</code></pre>
+<ul>
+<li><code>package.run</code> does not start anything by itself. It gives the text Windows starts the app with. Write it in <code>cmd=</code>, or
+inside <code>run(…)</code> when there is more to do.</li>
+<li>Some packages have several apps inside; this is the first one. <code>package.apps(name)</code> gives a list of all of them, each as
+<code>package.run</code> gives it: <code>package.apps(name)[0]</code> is the first, <code>[1]</code> the second.</li>
+<li>Windows Sandbox is an exception: the three apps in its package are only helpers. Start it with
+<code>cmd='WindowsSandbox.exe'</code>.</li>
+<li><code>package.launch</code> and <code>package.shell</code> are the same.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Calculator'</i> <i class="p">type</i>=<i class="s">'desktop|back'</i> <i class="p">where</i>=package.exists(<i class="s">'WindowsCalculator'</i>)
+    <i class="p">image</i>=package.square44(<i class="s">'WindowsCalculator'</i>) <i class="p">cmd</i>=package.run(<i class="s">'WindowsCalculator'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Calculator and Paint'</i> <i class="p">type</i>=<i class="s">'desktop|back'</i>
+    <i class="p">cmd</i>={ run(package.run(<i class="s">'WindowsCalculator'</i>)) run(package.run(<i class="s">'Microsoft.Paint'</i>)) })</code></pre>
+<p><strong>You should see:</strong> <em>Calculator</em> with its own picture; a click opens it. The second row opens both. Without Calculator on the
+computer the first row is not there.</p>
+<hr>
+<h2 id="packagesquare44-square150-logo">package.square44, .square150, .logo <a class="here" href="#packagesquare44-square150-logo" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The picture of the app, for a row of the menu.</p>
+<p><strong>Technical</strong></p>
+<pre><code>package.square44(name) → the path of a .png: the small icon, best for a menu
+package.square150(name) → the tile of Start
+package.logo(name) → the one the Store shows</code></pre>
+<ul>
+<li>Windows keeps each picture in many sizes; ReShell takes a sharp one, without a coloured plate behind it when there is one.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Pictures of Paint'</i> <i class="p">type</i>=<i class="s">'desktop'</i> <i class="p">where</i>=package.exists(<i class="s">'Microsoft.Paint'</i>))
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'square44'</i> <i class="p">image</i>=package.square44(<i class="s">'Microsoft.Paint'</i>) <i class="p">tip</i>=package.square44(<i class="s">'Microsoft.Paint'</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'square150'</i> <i class="p">image</i>=package.square150(<i class="s">'Microsoft.Paint'</i>) <i class="p">tip</i>=package.square150(<i class="s">'Microsoft.Paint'</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'logo'</i> <i class="p">image</i>=package.logo(<i class="s">'Microsoft.Paint'</i>) <i class="p">tip</i>=package.logo(<i class="s">'Microsoft.Paint'</i>))
+}</code></pre>
+<p><strong>You should see:</strong> Paint three times. The second and the third may look smaller: they have an empty frame around them. The
+tip shows which file it is.</p>
+<hr>
+<h2 id="packagename-version-path-executable">package.name, .version, .path, .executable <a class="here" href="#packagename-version-path-executable" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+What Windows knows about the app.</p>
+<p><strong>Technical</strong></p>
+<pre><code>package.name(name) → the name in Start, in the language of Windows: Windows Terminal
+package.version(name) → 1.25.3131.0
+package.path(name) → its folder: C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.25…
+package.executable(name) → its program, from that folder on: WindowsTerminal.exe
+package.id(name) → the whole name: Microsoft.WindowsTerminal_1.25.3131.0_x64__8wekyb3d8bbwe
+package.family(name) → without the version: Microsoft.WindowsTerminal_8wekyb3d8bbwe
+package.entrypoint(name) → for programmers
+package(name) → the same as package.path
+package(name, 'version') → the same as package.version; so for all of them</code></pre>
+<ul>
+<li>They give nothing when there is no such app.</li>
+<li><code>package.title</code> is the same as <code>package.name</code>, <code>package.ver</code> as <code>package.version</code>.</li>
+<li>To open a file with the app write it in <code>args=</code>, as for any program; it works with <code>package.run</code> too.</li>
+<li><code>package.path</code> + <code>package.executable</code> is the program itself. Windows does not let every app start this way; <code>package.run</code>
+always works.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'About Terminal'</i> <i class="p">type</i>=<i class="s">'desktop'</i> <i class="p">where</i>=package.exists(<i class="s">'WindowsTerminal_'</i>))
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Name: '</i> + package.name(<i class="s">'WindowsTerminal_'</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Version: '</i> + package.version(<i class="s">'WindowsTerminal_'</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open its folder'</i> <i class="p">cmd</i>=package.path(<i class="s">'WindowsTerminal_'</i>))
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Terminal in this folder'</i> <i class="p">type</i>=<i class="s">'dir'</i> <i class="p">where</i>=package.exists(<i class="s">'WindowsTerminal_'</i>)
+    <i class="p">image</i>=package.square44(<i class="s">'WindowsTerminal_'</i>)
+    <i class="p">cmd</i>=package.run(<i class="s">'WindowsTerminal_'</i>) <i class="p">args</i>=<i class="s">'-d &quot;@sel.path&quot;'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open in the new Notepad'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">where</i>=package.exists(<i class="s">'WindowsNotepad'</i>)
+    <i class="p">image</i>=package.square44(<i class="s">'WindowsNotepad'</i>) <i class="p">cmd</i>=package.run(<i class="s">'WindowsNotepad'</i>) <i class="p">args</i>=<i class="s">'&quot;@sel.path&quot;'</i>)</code></pre>
+<p><strong>You should see:</strong> <code>Name: Windows Terminal</code> and its version; the folder opens in Explorer. The row on a folder
+opens Terminal in it, the one on a file opens the file in Notepad.</p>
+<hr>
+<h2 id="packagelist">package.list <a class="here" href="#packagelist" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+All packages on the computer — there are a few hundred, most of them parts of Windows. With a text in the brackets only
+those that have it in their name.</p>
+<p><strong>Technical</strong></p>
+<pre><code>package.list(part?) → a list of whole names, as package.id gives them</code></pre>
+<p><strong>Try it</strong> — finds the inside name of an app:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Find a Store app …'</i> <i class="p">type</i>=<i class="s">'desktop'</i>
+    <i class="p">cmd</i>=<i class="k">if</i>(input(<i class="s">'A part of its name:'</i>, <i class="s">'Store apps'</i>, <i class="s">'Paint'</i>),
+        msg(str.join(package.list(input.result), <i class="s">&quot;\n&quot;</i>), <i class="s">'Found: '</i> + len(package.list(input.result)))))</code></pre>
+<p><strong>You should see:</strong> a window that asks for a name; <code>Paint</code> gives one line, <code>Microsoft.Paint_…</code>. What is before the first <code>_</code>
+is the name for the other functions.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>package.exists</code>, <code>.id</code>, <code>.family</code>, <code>.version</code>, <code>.path</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>package.run</code> reads the name of the app inside the package</td><td class="mid"><strong>&gt;</strong></td><td>Always <code>!App</code>; Claude, Power Automate, Windows Security do not start</td></tr>
+<tr><td><code>package.name</code> asks Windows for the name</td><td class="mid"><strong>&gt;</strong></td><td>Reads it from a place where Windows keeps names it has already shown</td></tr>
+<tr><td><code>package.list('part')</code> gives only the matching ones</td><td class="mid"><strong>&gt;</strong></td><td>Takes the text, but gives all of them</td></tr>
+<tr><td><code>package.logo</code>, <code>.executable</code>, <code>.entrypoint</code></td><td class="mid"><code>=</code></td><td>The same <em>(unofficial 1.9.19)</em></td></tr>
+<tr><td><code>package.square44</code>, <code>.square150</code>, <code>.apps</code>; <code>package(name, 'version')</code></td><td class="mid"><strong>🆕</strong></td><td>—</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/msg.html"><small>Previous</small>msg</a><a class="next" href="../functions/path.html"><small>Next</small>path</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

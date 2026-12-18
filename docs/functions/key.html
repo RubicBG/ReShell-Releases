@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>key — the keyboard — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html" aria-current="page">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="key--the-keyboard">key — the keyboard</h1>
+<p><code>key</code> does two things: it tells which keys are <strong>held down</strong> — so a menu can show more with <em>Shift</em>, or a
+command can do something else with <em>Ctrl</em> — and it <strong>presses</strong> keys for you.</p>
+<p><code>keys</code> is the same as <code>key</code>: <code>keys.shift()</code> is <code>key.shift()</code>.</p>
+<blockquote>
+<p><strong>Mind the brackets here.</strong> <code>key.shift()</code> with brackets asks <em>is Shift held down?</em> <code>key.shift</code> without
+them is only the name of the key — for <code>key(…)</code> and <code>key.send(…)</code>.</p>
+</blockquote>
+<h2 id="when-the-keys-are-looked-at">When the keys are looked at <a class="here" href="#when-the-keys-are-looked-at" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Where you write it</th><th>The keys held down …</th></tr></thead><tbody>
+<tr><td><code>where=</code>, <code>vis=</code>, <code>title=</code> and the other properties</td><td>when you right-clicked</td></tr>
+<tr><td><code>cmd=</code>, <code>args=</code>, <code>admin=</code> … of the row you click</td><td>when you clicked the row</td></tr>
+</tbody></table></div>
+<p>So <code>where=key.shift()</code> is for <em>Shift + right-click</em>, and <code>args=if(key.shift(), …)</code> for <em>Shift + click on the row</em>.</p>
+<h2 id="all-key-functions">All key functions <a class="here" href="#all-key-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#keyshift-keyctrl-keyalt-keywin">key.shift(), key.ctrl() …</a></td><td>Is this key held down</td></tr>
+<tr><td><a href="#key-keycount">key(…)</a></td><td>Are all these keys held down together</td></tr>
+<tr><td><a href="#keyon">key.on</a></td><td>Is <em>Caps Lock</em>, <em>Num Lock</em> or <em>Scroll Lock</em> on</td></tr>
+<tr><td><a href="#keysend">key.send</a></td><td>Presses keys</td></tr>
+</tbody></table></div>
+<p>The names of all keys are in <a href="../enumerations.html#key--keys-on-the-keyboard">Enumerations → key</a>.</p>
+<hr>
+<h2 id="keyshift-keyctrl-keyalt-keywin">key.shift, key.ctrl, key.alt, key.win <a class="here" href="#keyshift-keyctrl-keyalt-keywin" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Ask whether a key is held down. Hide what you rarely need and show it only with <em>Shift</em>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>key.shift() → true / false       key.shift → the number of the key</code></pre>
+<ul>
+<li>The same for every <a href="../enumerations.html#key--keys-on-the-keyboard">name of a key</a>: <code>key.f1()</code>, <code>key.space()</code> …</li>
+<li>In <code>cmd=</code> and the other properties of a click the mouse button counts too: <code>key.rbutton()</code> is true when the row was
+clicked with the right button, <code>key.mbutton()</code> with the middle one.</li>
+<li><code>key.shift()</code>, <code>key.ctrl()</code> (also <code>key.control()</code>), <code>key.alt()</code>, <code>key.win()</code>: the left <strong>or</strong> the right key.
+One of them: <code>key.lshift()</code>, <code>key.rshift()</code>, <code>key.lctrl()</code>, <code>key.rctrl()</code> …</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Only with Shift'</i> <i class="p">where</i>=key.shift())
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad (Shift + click: as administrator)'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">admin</i>=key.shift())
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Which button?'</i> <i class="p">cmd</i>=msg(<i class="k">if</i>(key.rbutton(), <i class="s">'right'</i>, <i class="k">if</i>(key.mbutton(), <i class="s">'middle'</i>, <i class="s">'left'</i>))))</code></pre>
+<p><strong>You should see:</strong></p>
+<ul>
+<li><code>Only with Shift</code> is in the menu when you hold <em>Shift</em> while you right-click, and not otherwise.</li>
+<li>A click on the second row starts Notepad; a click with <em>Shift</em> asks for administrator rights first.</li>
+<li><code>Which button?</code> tells the mouse button you clicked it with.</li>
+</ul>
+<hr>
+<h2 id="key-keycount">key, key.count <a class="here" href="#key-keycount" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Ask for several keys at once: <em>Ctrl</em> and <em>Shift</em> together.</p>
+<p><strong>Technical</strong></p>
+<pre><code>key(key1, key2 …) → true / false     are all of them held down
+key → number                         the key that is held down; 0 = none
+key.count → number                   how many keys are held down</code></pre>
+<ul>
+<li><code>key == key.ctrl</code> — is it <em>Ctrl</em>; <code>key == key.none</code> — is nothing held down. When more keys are held down, <code>key</code> is
+one of them: for several use <code>key(…)</code>.</li>
+<li><code>key(…)</code> is true also when other keys are held down too. Only these two:
+<code>key(key.ctrl, key.shift) and key.count == 2</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Ctrl and Shift'</i> <i class="p">where</i>=key(key.ctrl, key.shift))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'No key'</i> <i class="p">where</i>=key == key.none)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Keys held down: '</i> + key.count)</code></pre>
+<p><strong>You should see:</strong> after a plain right-click: <code>No key</code> and <code>Keys held down: 0</code>. With <em>Ctrl</em> and <em>Shift</em> held
+down: <code>Ctrl and Shift</code> and <code>Keys held down: 2</code>.</p>
+<hr>
+<h2 id="keyon">key.on <a class="here" href="#keyon" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+<em>Caps Lock</em>, <em>Num Lock</em> and <em>Scroll Lock</em> are not held down: you press them once and they stay <strong>on</strong> until you press
+them again. <code>key.on</code> tells whether they are on — the same as the little light on the keyboard.</p>
+<p><strong>Technical</strong></p>
+<pre><code>key.on(key1, key2 …) → true / false     are all of them on</code></pre>
+<ul>
+<li>The three keys: <code>key.capslock</code>, <code>key.numlock</code>, <code>key.scrolllock</code>. For every other key the answer is false.</li>
+<li>It is looked at when you right-click, for <code>cmd=</code> too.</li>
+<li>To turn one on or off, press it: <code>key.send(key.capslock)</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Caps Lock'</i> <i class="p">checked</i>=key.on(key.capslock) <i class="p">cmd</i>=key.send(key.capslock))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Num Lock'</i> <i class="p">checked</i>=key.on(key.numlock) <i class="p">cmd</i>=key.send(key.numlock))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Scroll Lock'</i> <i class="p">checked</i>=key.on(key.scrolllock) <i class="p">cmd</i>=key.send(key.scrolllock))</code></pre>
+<p><strong>You should see:</strong> a check mark in front of the keys that are on. A click turns the key on or off; right-click again and
+the check mark has changed.</p>
+<hr>
+<h2 id="keysend">key.send <a class="here" href="#keysend" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Presses keys for you, as if you did it on the keyboard — to start something that has only a shortcut: the
+screenshot tool, the emoji window, full screen.</p>
+<p><strong>Technical</strong></p>
+<pre><code>key.send(key, key …)</code></pre>
+<ul>
+<li>The keys are pressed one after another and held, then let go: <code>key.send(key.ctrl, 'n')</code> is <em>Ctrl+N</em>.</li>
+<li>A key is a name (<code>key.f11</code>), or a letter, digit or sign in quotes: <code>'n'</code>, <code>'5'</code>, <code>'.'</code>. Of a longer text only the
+first letter counts.</li>
+<li>They go to the window in front: after the menu closes, that is the window you clicked in.</li>
+<li>One after another, not together: write it twice — <code>key.send(key.ctrl, 'a') + key.send(key.delete)</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Screenshot'</i> <i class="p">cmd</i>=key.send(key.win, key.shift, <i class="s">'s'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Emoji'</i> <i class="p">cmd</i>=key.send(key.win, <i class="s">'.'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Full screen'</i> <i class="p">where</i>=wnd.is_explorer <i class="p">cmd</i>=key.send(key.f11))</code></pre>
+<p><strong>You should see:</strong> <code>Screenshot</code> darkens the screen so you can mark a part of it; <code>Emoji</code> opens the emoji
+window; <code>Full screen</code> in an Explorer window does what <em>F11</em> does — once more, and it goes back.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>key.shift()</code>, <code>key.ctrl()</code>, <code>key.alt()</code>, <code>key.win()</code>: the left or the right key; the keys are looked at again when you click the row, and <code>key.rbutton()</code> is the button of that click</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>key(key.shift)</code>, <code>key == key.shift</code>: the left or the right <em>Shift</em></td><td class="mid"><strong>&gt;</strong></td><td>Only the left one</td></tr>
+<tr><td><code>key(…)</code> with any number of keys</td><td class="mid"><strong>&gt;</strong></td><td>At most 3</td></tr>
+<tr><td><code>key.on</code>, <code>key.numlock</code>, <code>key.scrolllock</code></td><td class="mid"><strong>🆕</strong></td><td>Do not exist</td></tr>
+<tr><td><code>key.count</code>, <code>key</code>: the mouse button of the right-click is not counted</td><td class="mid"><strong>&gt;</strong></td><td>A mouse button that is still held down counts as a key</td></tr>
+<tr><td><code>key.send(key.ctrl, ',')</code>: a sign in quotes is the key that writes it</td><td class="mid"><strong>&gt;</strong></td><td>Only letters and digits; a sign presses some other key</td></tr>
+<tr><td><code>key.send</code>: the arrows, <em>Home</em>, <em>End</em> … are the real ones</td><td class="mid"><strong>&gt;</strong></td><td>Those of the number pad: with <em>Num Lock</em> on, <em>Shift</em> + arrow may not select</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/io.html"><small>Previous</small>io</a><a class="next" href="../functions/msg.html"><small>Next</small>msg</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

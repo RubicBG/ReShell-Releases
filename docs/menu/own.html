@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>A menu of its own — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details open><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html" aria-current="page">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="a-menu-of-its-own">A menu of its own</h1>
+<p>Two elements that bring in what is not in the script itself: <code>base</code> takes a whole menu for the script — nothing of
+Windows stays in it; <code>store</code> takes a command of Windows 11's new menu (<em>Compress to</em>, <em>Send to my phone</em> …) and
+puts it among your rows.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Section</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#base">base</a></td><td>The whole menu of a place is the script's</td></tr>
+<tr><td><a href="#the-places-reshell-takes-only-with-a-base">The places ReShell takes only with a base</a></td><td>The taskbar, the tray, Start and Win+X, the address bar</td></tr>
+<tr><td><a href="#store">store</a></td><td>A command of Windows 11's new menu as a row of yours</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="base">base <a class="here" href="#base" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Where a <code>base</code> fits, the menu has no rows of Windows: only the rows of the <code>base</code>, and the other rows of the script
+that fit there.</p>
+<p><strong>Technical</strong></p>
+<pre><code>base(type='…' find='…' where=… mode=…) { … }</code></pre>
+<ul>
+<li><code>base</code> fits as a <code>menu</code> would: the same <code>type=</code>, <code>find=</code>, <code>where=</code>, <code>mode=</code> (<a href="when.html">When a row shows</a>).</li>
+<li>Its rows stand where the <code>base</code> is written in the script, without a submenu.</li>
+<li>The other rows of the script that fit there stay, before and after it.</li>
+<li><code>base(…) { }</code>, <code>base(…) { item(vis=0) }</code> and <code>base(… preload) { }</code> are the same: the menu is the script's, with
+nothing of the base's own. <code>preload</code> changes nothing for a base.</li>
+<li>Without <code>{ }</code> it is not a base: <code>base(type='file')</code> alone takes nothing.</li>
+<li>Where two bases fit, the rows of both are there, in the order of the script.</li>
+<li><code>reshell.log</code> tells which <code>base</code> took the menu: EXP1031, with the file and the line (<a href="../log.html">the log</a>).</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'file'</i> <i class="p">find</i>=<i class="s">'.txt'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Edit'</i> <i class="p">cmd</i>=<i class="s">'notepad.exe'</i> <i class="p">args</i>=<i class="s">'&quot;@sel.path&quot;'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the path'</i> <i class="p">cmd</i>=clipboard.set(sel.path))
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'On every file'</i> <i class="p">type</i>=<i class="s">'file'</i>)</code></pre>
+<p><strong>You should see:</strong> right-click a <code>.txt</code> file: only <em>Edit</em>, <em>Copy the path</em> and <em>On every file</em> — no <em>Open</em>, no
+<em>Copy</em>, nothing of Windows. On other files: Windows' menu with <em>On every file</em>.</p>
+<hr>
+<h2 id="the-places-reshell-takes-only-with-a-base">The places ReShell takes only with a base <a class="here" href="#the-places-reshell-takes-only-with-a-base" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The taskbar, its icons, the Start button and the address bar of Explorer have menus of their own. ReShell leaves them
+to Windows, unless a <code>base</code> fits there.</p>
+<p><strong>Technical</strong></p>
+<pre><code>base(type='taskbar') { }                                       the empty space of the taskbar
+base(type='taskbar' where=wnd.component == 'tray.sound') { }   only the icon of the sound
+base(type='start') { }                                         the Start button and Win+X</code></pre>
+<ul>
+<li>Without a base there, a right click shows Windows' menu, whatever rows the script has for the place.</li>
+<li>With it, the rows for the place (<code>type='taskbar'</code>, <code>type='*'</code>) show there too.</li>
+<li>This is about Windows 11. On Windows 10 the menu of the empty taskbar is an ordinary one: the rows with <code>type='taskbar'</code> show in
+it without a base.</li>
+<li><strong>Win+X</strong> is the menu of the Start button: a right click on Start and Win+X from the keyboard are the same place,
+<code>type='start'</code> (<code>wnd.component == 'start'</code>, <code>wnd.is_start</code>). With a base there, ReShell's menu opens over the
+Start button instead of Windows' list (<em>Apps and Features</em>, <em>Terminal</em>, <em>Shut down</em> …).</li>
+<li>The names of the places are in <a href="../functions/wnd.html#wndcomponent-wndelementid-wndelementname">wnd.component</a>.</li>
+<li>To see what a place is called: a base that shows it, for a moment —
+<code>base(type='*') { item(title=wnd.component) item(title=wnd.element.id) }</code>. It takes <em>every</em> menu: take it out
+again.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'taskbar'</i>) { <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Task Manager'</i> <i class="p">cmd</i>=<i class="s">'taskmgr.exe'</i>) }</code></pre>
+<p><strong>You should see:</strong> right-click the empty part of the taskbar: ReShell's menu with <em>Task Manager</em>. The icons of the
+tray keep Windows' menus.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">base</i>(<i class="p">type</i>=<i class="s">'start'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Task Manager'</i> <i class="p">cmd</i>=<i class="s">'taskmgr.exe'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Terminal'</i> <i class="p">cmd</i>=<i class="s">'wt.exe'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Explorer'</i> <i class="p">cmd</i>=<i class="s">'explorer.exe'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> Win+X, or a right click on the Start button: a menu with <em>Task Manager</em>, <em>Terminal</em> and
+<em>Explorer</em>, over the Start button. Without this base: Windows' own Win+X menu.</p>
+<hr>
+<h2 id="store">store <a class="here" href="#store" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Windows 11 has commands that only its new menu shows: <em>Compress to ZIP</em>, <em>Send to my phone</em>, <em>Pin to taskbar</em> …
+<code>store</code> puts such a command in ReShell's menu. Nothing is written to the registry.</p>
+<p><strong>Technical</strong></p>
+<pre><code>store(name='Windows.CompressTo')                    the command; with subcommands it is a submenu
+store(name='…' title='…' image=…)                   with your title and picture
+store(name='Windows.taskbarpin' path='C:\…\app.exe')   on that file, not on the selection
+item(store='…')                                     the same as a row
+menu(store='Windows.CompressTo') { item(…) }        its subcommands, then your rows</code></pre>
+<ul>
+<li>The names are the keys of <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\CommandStore\shell</code>.</li>
+<li>The title and the picture come from Windows; <code>title=</code> and <code>image=</code> of the script win.</li>
+<li>What Windows says decides: a command it hides here is not shown, one it greys is grey (<code>vis=</code> of the script wins).
+A command Windows does not have is not shown; <code>reshell.log</code> says so with <code>settings.log = 4</code> (NSS3007).</li>
+<li><code>path=</code>: a path or a list of paths — the command works on them, not on the selected files. A submenu gives its
+<code>path=</code> to its subcommands.</li>
+<li><code>store</code> takes <code>type=</code>, <code>where=</code>, <code>mode=</code> as a row: <a href="when.html">When a row shows</a>.</li>
+<li>Only on Windows 11: Windows 10 does not have these commands.</li>
+<li>⚠️ What a command does, and what it needs, is Windows' own code: ReShell only asks it to run. A command that needs
+a part of Windows' new menu, which is not there when ReShell's menu is shown, may fail — or close Explorer, which then
+starts again by itself. That command is not for <code>store</code>; ReShell cannot change it. Try a new command once before
+you keep it in the script.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">store</i>(<i class="p">name</i>=<i class="s">'Windows.CompressTo'</i> <i class="p">type</i>=<i class="s">'file|dir'</i>)
+<i class="k">item</i>(<i class="p">store</i>=<i class="s">'Windows.SendToMyPhone'</i> <i class="p">title</i>=<i class="s">'To the phone'</i>)</code></pre>
+<p><strong>You should see:</strong> on a file: <em>Compress to…</em> with its formats (ZIP, 7z, TAR …) — a click on ZIP makes the
+archive. <em>To the phone</em> with the picture of Windows, when Phone Link is set up.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell), and from the released
+<code>shell.dll</code> 1.9.18 and 1.9.19.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>base(…) { … }</code>: the whole menu of a place is the script's</td><td class="mid"><code>🆕</code></td><td>No such element</td></tr>
+<tr><td>The taskbar, the tray, Start, the address bar only with a base</td><td class="mid"><code>🆕</code></td><td>The menus of the taskbar with <code>type='taskbar'</code></td></tr>
+<tr><td><code>store(name=…)</code>, <code>item(store=…)</code>, <code>menu(store=…)</code>, <code>path=</code></td><td class="mid"><code>🆕</code></td><td>No such element; the command is copied into the registry by hand (admin)</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../menu/windows.html"><small>Previous</small>Windows' own rows</a><a class="next" href="../menu/repeat.html"><small>Next</small>Many rows from one</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

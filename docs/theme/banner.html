@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Banner — the band beside a group of rows — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details open><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html" aria-current="page">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="banner--the-band-beside-a-group-of-rows">Banner — the band beside a group of rows</h1>
+<p>A menu written with <code>expanded=2</code> does not open as a submenu: its rows stand in the menu itself, with a narrow band on
+their left that carries the title of the group, written from the bottom up. This page says how the band looks.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Name</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#bannercolor-banneropacity">banner.color, banner.opacity</a></td><td>The color of the title in the band and of its lines</td></tr>
+<tr><td><a href="#bannersize-bannerfontsize-banneralign">banner.size, banner.font.size, banner.align</a></td><td>How wide the band is, its letters and where they stand</td></tr>
+<tr><td><a href="#bannerseparator-bannerenabled">banner.separator, banner.enabled</a></td><td>The short lines at the ends of a group; no band at all</td></tr>
+<tr><td><a href="#a-row-placed-in-a-group">A row placed in a group</a></td><td><code>pos=</code> and <code>modify</code> keep the group whole; how to put a row inside it with <code>modify</code> or <code>parent=</code></td></tr>
+</tbody></table></div>
+<p>The examples write <code>background.effect = 'none'</code>, so the menu looks the same on every computer.</p>
+<hr>
+<h2 id="bannercolor-banneropacity">banner.color, banner.opacity <a class="here" href="#bannercolor-banneropacity" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The color of the title in the band and of its short lines, and how solid they are.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.banner.color = #0078D4    the default: the color of the titles of sep(title=)
+theme.banner.opacity = 100      0 to 100</code></pre>
+<ul>
+<li>Read back: each name gives what is drawn.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    <i class="p">banner.color</i> = <i class="n">#0078D4</i>
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Open'</i>)
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Tools'</i> <i class="p">expanded</i>=<i class="n">2</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy path'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Terminal'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i>)
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Properties'</i>)</code></pre>
+<p><strong>You should see:</strong> <em>Open</em>, then <em>Copy path</em>, <em>Terminal</em> and <em>Notepad</em> with <em>Tools</em> in blue on their left, written
+upward, and a short blue line at each end of the group, then <em>Properties</em>.</p>
+<p><img src="../images/theme/banner-color.png" alt="a blue title in the band"></p>
+<hr>
+<h2 id="bannersize-bannerfontsize-banneralign">banner.size, banner.font.size, banner.align <a class="here" href="#bannersize-bannerfontsize-banneralign" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+How wide the band is, how big its letters are, and whether they stand at its bottom, in its middle or at its top.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.banner.size = 20          8 to 64 px; not written: as wide as the letters need (at least 20)
+theme.banner.font.size = 12     6 to 48 px; not written: a little smaller than the titles
+theme.banner.align = align.center    align.left 0: at the bottom, where the text starts (the default);
+                                     align.center 2: in the middle; align.right 1: at the top</code></pre>
+<ul>
+<li>A written <code>size</code> is the limit: the letters get smaller to fit in it.</li>
+<li><code>align.stretch</code> is the middle.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    banner { <i class="p">size</i> = <i class="n">28</i>  <i class="p">font.size</i> = <i class="n">15</i>  <i class="p">align</i> = align.center }
+}
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Tools'</i> <i class="p">expanded</i>=<i class="n">2</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy path'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Terminal'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Settings'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> a wider band, with <em>Tools</em> bigger and in the middle of it.</p>
+<p><img src="../images/theme/banner-size.png" alt="a wide band"></p>
+<hr>
+<h2 id="a-row-placed-in-a-group">A row placed in a group <a class="here" href="#a-row-placed-in-a-group" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A group with a band is kept whole: a row placed among its rows (with <code>pos=</code> or by <code>modify</code>) does not cut the band in
+two, it stands right after the group. To have a row inside the group, put an empty menu with <code>expanded=1</code> where the
+row should go, and move the row into it (<code>modify</code> for a row of Windows, <code>parent=</code> for one of yours).</p>
+<p><strong>Technical</strong></p>
+<pre><code>menu(title='Edit' expanded=2) { … }             the group: its band says Edit
+item(… pos=indexof('Copy', 1))                   among the rows of the group: right after the group
+menu(title='Here' expanded=1) { }                inside the group: an empty place, no band of its own
+modify(find='Copy' menu='Edit/Here')             the row of Windows goes into the group, where Here is
+item(title='Mine' parent='Edit/Here')           a row of yours goes there too
+item(title='Last' parent='Edit')                 at the end of the group</code></pre>
+<ul>
+<li>An empty <code>expanded=1</code> menu shows nothing; it only keeps the place.</li>
+<li><code>parent=</code> may come after the menu in the script, or in another file.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i><i class="p">.background.effect</i> = <i class="s">'none'</i>
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Edit'</i> <i class="p">expanded</i>=<i class="n">2</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Cut'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Paste'</i>)
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'After'</i> <i class="p">pos</i>=indexof(<i class="s">'Copy'</i>, <i class="n">1</i>))</code></pre>
+<p><strong>You should see:</strong> <em>Cut</em>, <em>Copy</em> and <em>Paste</em> with the band <em>Edit</em>, then <em>After</em> below them, outside the band.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Edit'</i> <i class="p">expanded</i>=<i class="n">2</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Cut'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Paste'</i>)
+    <i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Here'</i> <i class="p">expanded</i>=<i class="n">1</i>) { }
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Delete'</i>)
+}
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Mine'</i> <i class="p">parent</i>=<i class="s">'Edit/Here'</i>)
+<i class="k">modify</i>(<i class="p">find</i>=<i class="s">'copy'</i> <i class="p">menu</i>=<i class="s">'Edit/Here'</i>)</code></pre>
+<p><strong>You should see:</strong> right-click a file: <em>Cut</em>, <em>Paste</em>, Windows' <em>Copy</em>, <em>Mine</em> and <em>Delete</em>, all five beside the band
+<em>Edit</em>.</p>
+<hr>
+<h2 id="bannerseparator-bannerenabled">banner.separator, banner.enabled <a class="here" href="#bannerseparator-bannerenabled" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A short line across the band at the start and at the end of each group, so two groups one under the other do not run
+together. <code>banner.enabled = false</code> takes the band away: the rows stay in the menu without it.</p>
+<p><strong>Technical</strong></p>
+<pre><code>theme.banner.separator = sep.both    sep.none 0, sep.before 1, sep.after 2, sep.both 3 (the default)
+theme.banner.enabled = false         no band: expanded=2 is then the same as expanded=1</code></pre>
+<ul>
+<li>There is no line at the very top and the very bottom of the menu.</li>
+<li>Next to a line of the menu (<code>sep</code>), the line of the band is at the same height and as thick
+(<code>theme.separator.size</code>): the two join.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">theme</i>
+{
+    <i class="p">background.effect</i> = <i class="s">'none'</i>
+    <i class="p">banner.separator</i> = <i class="k">sep</i>.none
+}
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'First'</i> <i class="p">expanded</i>=<i class="n">2</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'One'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Two'</i>)
+}
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Second'</i> <i class="p">expanded</i>=<i class="n">2</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Three'</i>)
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Four'</i>)
+}</code></pre>
+<p><strong>You should see:</strong> two groups with their bands, one under the other, and no line between them.</p>
+<p><img src="../images/theme/banner-separator.png" alt="two bands without a line"></p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell) and the words its released
+<code>shell.dll</code> 1.9.18 and 1.9.19 know.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>expanded=2</code>: the rows in the menu with a band</td><td class="mid"><code>🆕</code></td><td><code>expanded</code> lifts the rows, without a band</td></tr>
+<tr><td><code>theme.banner.*</code></td><td class="mid"><code>🆕</code></td><td></td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../theme/images.html"><small>Previous</small>Pictures</a><a class="next" href="../theme/animation.html"><small>Next</small>Animation</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

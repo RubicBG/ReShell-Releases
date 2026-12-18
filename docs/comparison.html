@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Comparison — ReShell and Nilesoft Shell — ReShell</title>
+<link rel="icon" href="site/reshell.ico">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="index.html"><img src="site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="index.html">Overview</a></li>
+<li><a href="before-you-install.html">Before you install</a></li>
+<li><a href="get-started.html">Get started</a></li>
+<li><a href="tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="tutorial/commands.html">Your own commands</a></li><li><a href="tutorial/console.html">Console commands</a></li><li><a href="tutorial/program-commands.html">Commands of a program</a></li><li><a href="tutorial/faster.html">A faster menu</a></li><li><a href="tutorial/whole-menu.html">A whole menu</a></li><li><a href="tutorial/base.html">A menu with base()</a></li><li><a href="tutorial/tree.html">A folder tree</a></li><li><a href="tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="syntax.html">Syntax</a></li>
+<li><details><summary><a href="menu/menu.html">Menu</a></summary><ul><li><a href="menu/when.html">When a row shows</a></li><li><a href="menu/look.html">How a row looks</a></li><li><a href="menu/place.html">Where a row stands</a></li><li><a href="menu/click.html">What a click does</a></li><li><a href="menu/windows.html">Windows' own rows</a></li><li><a href="menu/own.html">A menu of its own</a></li><li><a href="menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="settings.html">Settings</a></li>
+<li><details><summary><a href="theme/theme.html">Themes</a></summary><ul><li><a href="theme/background.html">Background</a></li><li><a href="theme/rows.html">Rows</a></li><li><a href="theme/frame.html">Frame and size</a></li><li><a href="theme/images.html">Pictures</a></li><li><a href="theme/banner.html">Banner</a></li><li><a href="theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="functions/functions.html">Functions</a></summary><ul><li><a href="functions/general.html">General</a></li><li><a href="functions/app.html">app</a></li><li><a href="functions/clipboard.html">clipboard</a></li><li><a href="functions/color.html">color</a></li><li><a href="functions/command.html">command</a></li><li><a href="functions/image.html">image</a></li><li><a href="functions/input.html">input</a></li><li><a href="functions/io.html">io</a></li><li><a href="functions/key.html">key</a></li><li><a href="functions/msg.html">msg</a></li><li><a href="functions/package.html">package</a></li><li><a href="functions/path.html">path</a></li><li><a href="functions/process.html">process</a></li><li><a href="functions/reg.html">reg</a></li><li><a href="functions/run.html">run</a></li><li><a href="functions/sel.html">sel</a></li><li><a href="functions/str.html">str</a></li><li><a href="functions/sys.html">sys</a></li><li><a href="functions/this.html">this</a></li><li><a href="functions/toast.html">toast</a></li><li><a href="functions/user.html">user</a></li><li><a href="functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="keywords.html">All keywords</a></li>
+<li><a href="enumerations.html">Enumerations</a></li>
+<li><a href="glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="windows-names/system-items.html">System items</a></li><li><a href="windows-names/properties.html">File properties</a></li><li><a href="windows-names/known-folders.html">Known folders</a></li><li><a href="windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="reshell-console.html">reshell-console.exe</a></li>
+<li><a href="log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="comparison.html" aria-current="page">Comparison</a></li>
+<li><a href="journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="comparison--reshell-and-nilesoft-shell">Comparison — ReShell and Nilesoft Shell</h1>
+<p>ReShell 2.0 speaks the language of Nilesoft Shell, but it is a new program, written from an empty folder. Its goals, in this
+order: <strong>stability</strong> first, then <strong>speed</strong>, then <strong>functionality</strong>.</p>
+<p>Functionality is described on every page of this manual, each with its own table <em>ReShell vs Shell</em> at the end. This page is about the
+other two, about the decisions they come from, and about the places where Shell is better.</p>
+<h2 id="on-this-page">On this page <a class="here" href="#on-this-page" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Section</th><th>What it is</th></tr></thead><tbody>
+<tr><td><a href="#at-a-glance">At a glance</a></td><td>The short answer</td></tr>
+<tr><td><a href="#what-was-decided-at-the-beginning">What was decided at the beginning</a></td><td>How each program is built, and why</td></tr>
+<tr><td><a href="#stability">Stability</a></td><td>Explorer must not suffer: loading, mistakes, crashes, threads, memory, rights, tests</td></tr>
+<tr><td><a href="#speed">Speed</a></td><td>When the work is done, and what was measured</td></tr>
+<tr><td><a href="#functionality">Functionality</a></td><td>What is new, with links to the pages</td></tr>
+<tr><td><a href="#where-shell-is-better">Where Shell is better</a></td><td>Read this before you change over</td></tr>
+<tr><td><a href="#what-reshell-learned-from-shell">What ReShell learned from Shell</a></td><td>What was kept</td></tr>
+<tr><td><a href="#how-it-was-compared">How it was compared</a></td><td>Which versions, what was read, what was not measured</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better · <code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<hr>
+<h2 id="at-a-glance">At a glance <a class="here" href="#at-a-glance" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th></th><th>ReShell 2.0</th><th class="mid"></th><th>Nilesoft Shell 1.9</th></tr></thead><tbody>
+<tr><td>The menu you see</td><td>ReShell's own window</td><td class="mid"><code>≠</code></td><td>Windows' menu, painted again</td></tr>
+<tr><td>The language of the script</td><td><code>.nss</code></td><td class="mid"><code>=</code></td><td><code>.nss</code></td></tr>
+<tr><td>A mistake in the script</td><td>That row is left out, the rest works</td><td class="mid"><strong>&gt;</strong></td><td>The whole script is refused</td></tr>
+<tr><td>A script that is too slow</td><td>Stopped after a time you choose</td><td class="mid"><strong>&gt;</strong></td><td>The menu waits for it</td></tr>
+<tr><td>Explorer crashes again and again</td><td>ReShell switches itself off</td><td class="mid"><code>🆕</code></td><td>—</td></tr>
+<tr><td>Submenus</td><td>Made when you open them</td><td class="mid"><strong>&gt;</strong></td><td>Windows' submenus are all filled before the menu shows</td></tr>
+<tr><td>Registration</td><td>For you alone, without an administrator</td><td class="mid"><strong>&gt;</strong></td><td>For all users, with an administrator</td></tr>
+<tr><td>Automatic tests</td><td>About 680, at every build</td><td class="mid"><strong>&gt;</strong></td><td>None in its source</td></tr>
+<tr><td>Screen readers</td><td>Cannot read ReShell's menu</td><td class="mid"><code>&lt;</code></td><td>The menu is a menu of Windows</td></tr>
+<tr><td>Menus of text boxes in your colors</td><td>No</td><td class="mid"><code>&lt;</code></td><td>Yes</td></tr>
+<tr><td>Windows</td><td>10 and 11, 64-bit</td><td class="mid"><code>&lt;</code></td><td>7, 8, 10, 11; 64-bit, 32-bit, ARM64</td></tr>
+<tr><td>Used by</td><td>New</td><td class="mid"><code>&lt;</code></td><td>Many people, for years</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="what-was-decided-at-the-beginning">What was decided at the beginning <a class="here" href="#what-was-decided-at-the-beginning" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Shell grew for years; ReShell began with an empty folder and with a list of what had gone wrong before. Most of these decisions
+were made before the first line was written; a few later, when a trial in Explorer showed a better way.</p>
+<div class="wide"><table><thead><tr><th>Decision</th><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>Who draws the menu</td><td>ReShell, in a window of its own: the same look everywhere, room for rows of buttons, banners, animation</td><td class="mid"><code>≠</code></td><td>Windows, with every row painted by Shell: what Windows' menu can do, it can do — and not more</td></tr>
+<tr><td>Outside libraries</td><td>None in the program. One, <code>doctest</code>, only for the tests</td><td class="mid"><strong>&gt;</strong></td><td>Detours, PlutoSVG and PlutoVG, stb: about 27 000 lines that somebody has to keep up to date</td></tr>
+<tr><td>Text, lists, memory</td><td>The standard library of C++</td><td class="mid"><strong>&gt;</strong></td><td>Its own classes for text, lists, memory, files, registry: over 20 000 lines</td></tr>
+<tr><td>Pictures and text on the screen</td><td>Direct2D and DirectWrite of Windows; SVG too</td><td class="mid"><strong>&gt;</strong></td><td>GDI for the text, PlutoVG for shapes and SVG</td></tr>
+<tr><td>Parts of the program</td><td>Nine, each with a list of the parts it may use; the build stops when one breaks it. The language knows nothing of Explorer</td><td class="mid"><strong>&gt;</strong></td><td>One program: the language, the menu, the drawing and Explorer know each other</td></tr>
+<tr><td>Warnings of the compiler</td><td>All on, and each is an error. A second checker looks for mistakes in the code at every debug build</td><td class="mid"><strong>&gt;</strong></td><td>The same level of warnings, but they do not stop the build</td></tr>
+<tr><td>Tests</td><td>From the first day</td><td class="mid"><strong>&gt;</strong></td><td>None in its source</td></tr>
+<tr><td>How ReShell gets into Explorer</td><td>A few entries in the tables of Windows' own parts are exchanged; no code of Windows is rewritten</td><td class="mid"><strong>&gt;</strong></td><td>The same for the menu; for Windows 11's new menu the code of Windows is rewritten in memory (Detours)</td></tr>
+<tr><td>Supported Windows</td><td>10 and 11 only: no old ways kept for old systems</td><td class="mid"><code>≠</code></td><td>From Windows 7</td></tr>
+<tr><td>32-bit programs</td><td>A small second file, <code>reshell.x86.dll</code>, for their <em>Open</em> and <em>Save</em> windows</td><td class="mid"><code>=</code></td><td>A 32-bit version</td></tr>
+<tr><td>Who checks the code</td><td>Rules that the build checks by itself (<a href="#checked-by-the-build">below</a>)</td><td class="mid"><strong>&gt;</strong></td><td>The author</td></tr>
+<tr><td>Old scripts</td><td>Read as they are; the log says what is written in another way now</td><td class="mid"><code>=</code></td><td>Its own</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="stability">Stability <a class="here" href="#stability" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A program like this lives <strong>inside Explorer</strong>. When it makes a mistake, it is not one window that closes: the taskbar and all windows of
+Explorer go. So ReShell asks at every step <em>what happens when this goes wrong</em>.</p>
+<h3 id="coming-into-explorer">Coming into Explorer <a class="here" href="#coming-into-explorer" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>Does nothing while Windows loads it; the work begins later</td><td class="mid"><strong>&gt;</strong></td><td>Starts COM, reads the registry, puts its hooks in, starts a thread — all while Windows is still loading it. Windows warns against exactly this: Explorer can stop for good</td></tr>
+<tr><td>A second copy, or ReShell and Shell together: the second sees the first and does nothing</td><td class="mid"><code>🆕</code></td><td>Both change the same menu</td></tr>
+<tr><td>Explorer loads a copy of the file: you can replace ReShell while Explorer works</td><td class="mid"><strong>&gt;</strong></td><td>The file is locked until Explorer is closed</td></tr>
+<tr><td>Leaves Explorer only when no menu, command or thread of its own is left</td><td class="mid"><strong>&gt;</strong></td><td>Once it is taken out, it may go at any time: a command that still runs is not counted</td></tr>
+<tr><td>Does not change the current folder of Explorer</td><td class="mid"><strong>&gt;</strong></td><td>Changes it while it reads the script, and with <code>path.curdir('…')</code>: for all of Explorer, also for other extensions</td></tr>
+<tr><td>Does not change the settings of Windows</td><td class="mid"><strong>&gt;</strong></td><td>With <code>showdelay</code>, sets the delay of submenus for the whole of Windows while its menu is open: if Explorer stops then, it stays so. After a click it switches the fading of the chosen row of a menu <strong>on</strong> for all of Windows, also when you had it off</td></tr>
+</tbody></table></div>
+<h3 id="mistakes-in-the-script">Mistakes in the script <a class="here" href="#mistakes-in-the-script" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>One wrong row is left out; the others show</td><td class="mid"><strong>&gt;</strong></td><td>One wrong sign anywhere, also in an imported file: no script at all, until it is corrected</td></tr>
+<tr><td>All mistakes of a file are found at once (up to 20)</td><td class="mid"><strong>&gt;</strong></td><td>It stops at the first</td></tr>
+<tr><td>The log: file, line, column, the line itself with a mark under the place, how to correct it</td><td class="mid"><strong>&gt;</strong></td><td>File, line, column and a short message</td></tr>
+<tr><td>A mistake while the menu is made (a wrong value, a file that is not there) is in the log</td><td class="mid"><strong>&gt;</strong></td><td>Nothing is said; the value is empty</td></tr>
+<tr><td><em>Did you mean …?</em> for a word with a typing mistake</td><td class="mid"><code>🆕</code></td><td>—</td></tr>
+<tr><td>An icon next to the clock (<a href="reshell-console.html#tray-autostart">if you want it</a>) tells you of a new mistake</td><td class="mid"><code>🆕</code></td><td>—</td></tr>
+<tr><td>A file that imports itself is found at once; imports go 32 deep at most</td><td class="mid"><strong>&gt;</strong></td><td>Read again and again until the memory for it ends</td></tr>
+<tr><td>The changed script cannot be read: the old one stays</td><td class="mid"><strong>&gt;</strong></td><td>Windows' menu</td></tr>
+<tr><td>You save the script: it is read again by itself</td><td class="mid"><code>🆕</code></td><td>Ctrl + right-click</td></tr>
+<tr><td>The log is never larger than 1 MB, with one old copy</td><td class="mid"><strong>&gt;</strong></td><td>Grows without end</td></tr>
+</tbody></table></div>
+<h3 id="when-something-goes-wrong">When something goes wrong <a class="here" href="#when-something-goes-wrong" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>Every place where Explorer calls ReShell has a safety catch: Explorer gets a harmless answer, the log gets the reason</td><td class="mid"><strong>&gt;</strong></td><td>Has the catch too, but the released program does not say that it was used</td></tr>
+<tr><td>Really serious faults (broken memory) are <strong>not</strong> hidden: the program ends as Windows wishes, and you can see why</td><td class="mid"><code>≠</code></td><td>They are swallowed and the work goes on. Explorer often lives longer — with memory nobody can be sure of</td></tr>
+<tr><td>Three crashes of one program within two minutes while ReShell worked: ReShell switches itself off until the script changes, and says so in the log</td><td class="mid"><code>🆕</code></td><td>Explorer can crash at every right-click, until Shell is taken out by hand</td></tr>
+<tr><td>ReShell's menu cannot be shown: Windows' menu comes</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>Ctrl+Win + right-click: off in this Explorer, at once</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+</tbody></table></div>
+<h3 id="waiting">Waiting <a class="here" href="#waiting" aria-label="Link to this part">#</a></h3>
+<p>A menu that does not come looks like a crash.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>Every value of a row has a time limit (100 ms, <a href="settings.html#limitexpression-limitcmd-limitmenu">you can change it</a>); then the row is left out and the log says which</td><td class="mid"><code>🆕</code></td><td>The menu waits as long as it takes</td></tr>
+<tr><td>Network folders, shortcuts, other programs are asked on a helper thread. No answer in time: the menu goes on without it</td><td class="mid"><code>🆕</code></td><td>Asked directly: a network drive that is switched off holds Explorer</td></tr>
+<tr><td><code>regex</code>: a pattern of its own kind, without recursion and with a time limit</td><td class="mid"><strong>&gt;</strong></td><td>The one of the C++ library: a long text can use up the memory for calls, a bad pattern can run for minutes</td></tr>
+<tr><td><code>wnd.send</code> to a window that hangs comes back</td><td class="mid"><strong>&gt;</strong></td><td>Hangs together with it</td></tr>
+<tr><td><code>for</code>: 1000 turns at most</td><td class="mid"><code>≠</code></td><td>65 535</td></tr>
+<tr><td>A long command runs apart from the menu and from Explorer's windows</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+</tbody></table></div>
+<h3 id="several-menus-at-once">Several menus at once <a class="here" href="#several-menus-at-once" aria-label="Link to this part">#</a></h3>
+<p>Explorer works on many things at the same time: every window has its own thread, and two menus can be open in the same moment.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>The script, once read, is never changed. A new reading makes a new one; an open menu keeps the old until it closes</td><td class="mid"><strong>&gt;</strong></td><td>One script for all: reading it again takes it away from under a menu or a command that still uses it</td></tr>
+<tr><td>Each menu has a picture of its own moment: what was clicked, which keys, which window</td><td class="mid"><strong>&gt;</strong></td><td>Partly in variables that all menus share</td></tr>
+<tr><td>Tested with eight threads that make 40 menus each, at the same time: all must be right</td><td class="mid"><code>🆕</code></td><td>—</td></tr>
+</tbody></table></div>
+<h3 id="memory-and-long-names">Memory and long names <a class="here" href="#memory-and-long-names" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>Paths, names and texts of any length</td><td class="mid"><strong>&gt;</strong></td><td>Many places take 260 characters, some 1024: the rest is cut off</td></tr>
+<tr><td>No memory is taken or given back by hand</td><td class="mid"><strong>&gt;</strong></td><td>Often by hand</td></tr>
+<tr><td>Debug builds run with a guard that sees every wrong use of memory; all tests pass through it</td><td class="mid"><code>🆕</code></td><td>—</td></tr>
+<tr><td>No part of ReShell needs an extra download from Microsoft</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+</tbody></table></div>
+<h3 id="your-computer-is-yours">Your computer is yours <a class="here" href="#your-computer-is-yours" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>Registered for you alone. An administrator is asked only once, for the <a href="reshell-console.html#early-load">early start</a>, and you may say <em>No</em></td><td class="mid"><strong>&gt;</strong></td><td>Needs an administrator, for all users of the computer</td></tr>
+<tr><td>The rights of folders and registry keys are never widened</td><td class="mid"><strong>&gt;</strong></td><td>Gives all users full rights over its own folder. The code every Explorer runs is in there: another user of the computer can exchange it. With <code>-treat</code>, also over a key of Windows</td></tr>
+<tr><td>Parts of Windows are loaded only from the folder of Windows</td><td class="mid"><strong>&gt;</strong></td><td>By name: a file of the same name in another folder can come first</td></tr>
+<tr><td>The file has the newer protections of Windows: Control Flow Guard, shadow stack (CET)</td><td class="mid"><strong>&gt;</strong></td><td>Not switched on in its project</td></tr>
+<tr><td><code>reg.delete</code> refuses keys many programs share; <code>io.delete</code> can use the Recycle Bin</td><td class="mid"><strong>&gt;</strong></td><td>Deletes what is written</td></tr>
+<tr><td><a href="reshell-console.html#unregister">/unregister</a> takes out what <code>/register</code> put in, and <a href="reshell-console.html#clean">/clean</a> keeps a copy of what it removes</td><td class="mid"><strong>&gt;</strong></td><td>Takes itself out; also the whole key of <code>.nss</code> files, even if another program wrote in it</td></tr>
+<tr><td>Nothing is sent anywhere; no check for new versions</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+</tbody></table></div>
+<h3 id="checked-by-the-build">Checked by the build <a class="here" href="#checked-by-the-build" aria-label="Link to this part">#</a></h3>
+<p>Nobody has to remember these: a build that breaks one of them does not finish.</p>
+<ul>
+<li><strong>About 680 tests</strong> in debug, release and 32-bit. Many open a real menu and press real keys in it.</li>
+<li><strong>A real collection of scripts</strong>: 307 <code>.nss</code> files are read and checked; of the main ones every value is worked out and every submenu
+is opened.</li>
+<li><strong>The examples of this manual</strong> are taken from the pages and tried.</li>
+<li><strong>Forbidden things</strong>: places of a fixed size for paths, changing the current folder, changing rights, changing settings of Windows,
+giving memory back by hand, stopping a thread by force. An exception needs a written reason, and the build prints all of them.</li>
+<li><strong>The finished files</strong> are opened and their protections are looked at.</li>
+<li><strong>The checks are checked</strong>: each gets files with mistakes made on purpose and has to find them.</li>
+</ul>
+<hr>
+<h2 id="speed">Speed <a class="here" href="#speed" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The fastest work is the one that is not done. ReShell makes only what you see: the rows of a submenu are worked out when you open it, not
+before.</p>
+<h3 id="when-the-work-is-done">When the work is done <a class="here" href="#when-the-work-is-done" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>A submenu of the script is made when you point at it</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>A submenu of Windows (<em>Send to</em>, <em>New</em> …) is asked for when you open it</td><td class="mid"><strong>&gt;</strong></td><td>All of them are asked for before the menu shows, also those you never open</td></tr>
+<tr><td><em>Send to</em> and <em>New</em> are looked at again while they are open: Windows fills them slowly</td><td class="mid"><strong>&gt;</strong></td><td>What was there at the first look; rows can be missing</td></tr>
+<tr><td>A value that costs much (the open windows, the network, the packages) is asked for only when the script wants it, and once per menu</td><td class="mid"><strong>&gt;</strong></td><td>Asked for every time it is written. The list of all Store apps is made at every reading of the script, needed or not</td></tr>
+<tr><td><code>io.file.exists</code>, <code>reg.get</code> … with the same words: one question per menu</td><td class="mid"><code>🆕</code></td><td>One for every row</td></tr>
+<tr><td>The colors and sizes of Windows are read for every menu</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>The pictures of the check mark, the bullet and the arrow are lines and signs, drawn at once</td><td class="mid"><strong>&gt;</strong></td><td>Four SVG pictures, each in four colors, are made anew at every menu</td></tr>
+<tr><td>A program's extension that slows the menu can be <a href="tutorial/faster.html">switched off</a></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>The rule for that is looked for once per script</td><td class="mid"><strong>&gt;</strong></td><td>All rules are gone through for every part that Explorer starts</td></tr>
+<tr><td>The log says <a href="tutorial/faster.html">which part of the menu took how long</a>: Windows, ReShell, the other programs, the slowest rows</td><td class="mid"><strong>&gt;</strong></td><td>The time of the extensions only, with Alt + right-click</td></tr>
+</tbody></table></div>
+<h3 id="measured">Measured <a class="here" href="#measured" aria-label="Link to this part">#</a></h3>
+<p>On one computer (AMD Ryzen AI 9 365, Windows 11), the release build, files already in the memory of Windows:</p>
+<div class="wide"><table><thead><tr><th>What</th><th>Time</th></tr></thead><tbody>
+<tr><td>Read and check a script like the one that comes with Shell (9 files)</td><td>about 1 ms</td></tr>
+<tr><td>Read and check a very large script (148 files, 4.8 million characters)</td><td>about 95 ms</td></tr>
+<tr><td>Work out the first level of the menu, the script that comes with Shell</td><td>2–3 ms</td></tr>
+<tr><td>The same with the very large script (over 10 000 rows in all)</td><td>50–100 ms</td></tr>
+</tbody></table></div>
+<ul>
+<li>This is the part of ReShell alone. The whole time from the click to the menu is mostly Windows and the extensions of other programs:
+often 100–200 ms. See yours: <a href="tutorial/faster.html">A faster menu</a>.</li>
+<li><strong>Shell was not measured beside it.</strong> It does its work in another order and writes no times of its own, so two fair numbers do not
+exist. The table above says what each program <em>does</em>, from its code.</li>
+</ul>
+<h3 id="where-reshell-pays-for-it">Where ReShell pays for it <a class="here" href="#where-reshell-pays-for-it" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td>The menu is drawn by the processor, not by the graphics card: the card could stop Explorer</td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td>The menu fades in, 0.16 s (<a href="theme/animation.html">it can be switched off</a>)</td><td class="mid"><code>≠</code></td><td>As Windows does it</td></tr>
+<tr><td>While Explorer runs, ReShell looks at every mouse click and key for the taskbar, the Start button and Win+X</td><td class="mid"><code>&lt;</code></td><td>Only at what reaches the taskbar</td></tr>
+<tr><td>The file Explorer loads is 2.7 MB</td><td class="mid"><code>&lt;</code></td><td>1.8 MB (1.9.15)</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="functionality">Functionality <a class="here" href="#functionality" aria-label="Link to this part">#</a></h2>
+<p>What works in the same way, better or not at all is at the end of every page, in the table <em>ReShell vs Shell</em>. The largest new things:</p>
+<div class="wide"><table><thead><tr><th>New in ReShell</th><th>Page</th></tr></thead><tbody>
+<tr><td>Rows of buttons, in four kinds; a band beside a group of rows</td><td><a href="menu/place.html">expanded</a>, <a href="theme/banner.html">banner</a></td></tr>
+<tr><td>A row for every selected file; a tree of folders in the menu</td><td><a href="menu/repeat.html">repeat, import id</a>, <a href="tutorial/tree.html">A folder tree</a></td></tr>
+<tr><td>A menu of your own for one place; the taskbar, the tray, the Start button, the address bar</td><td><a href="menu/own.html">base</a></td></tr>
+<tr><td>Commands of Windows 11 in your menu</td><td><a href="menu/own.html">store</a></td></tr>
+<tr><td>A menu you can click</td><td><a href="menu/click.html">menu(cmd=…)</a></td></tr>
+<tr><td>One row with its own colors, frame and font</td><td><a href="menu/look.html#style">style</a></td></tr>
+<tr><td>A sign in one color in a light menu and in another in a dark one</td><td><a href="functions/image.html#imageglyph-imagesegoe-imagefluent-imagemdl">image</a></td></tr>
+<tr><td>Smaller and paler keys on the right of the rows</td><td><a href="theme/rows.html#keyssize-keysopacity">theme.keys</a></td></tr>
+<tr><td>Titles of several lines, pictures and texts inside a title or a note</td><td><a href="menu/look.html">title, tip</a></td></tr>
+<tr><td>Where a row of Windows comes from</td><td><a href="functions/this.html">this.origin</a></td></tr>
+<tr><td>What a program wrote, as a text</td><td><a href="functions/run.html">run.output</a></td></tr>
+<tr><td>Notifications</td><td><a href="functions/toast.html">toast</a></td></tr>
+<tr><td>The clipboard with files; texts in every language, also without regard to capital letters</td><td><a href="functions/clipboard.html">clipboard</a>, <a href="functions/str.html">str</a></td></tr>
+<tr><td>Copy, move and delete as Explorer does it, with progress and <em>Ctrl+Z</em></td><td><a href="functions/io.html">io</a></td></tr>
+<tr><td>Animation, gradients, acrylic of Windows 11</td><td><a href="theme/theme.html">Themes</a></td></tr>
+<tr><td>Windows 11's new menu when you ask for it</td><td><a href="settings.html#menuwin11-menuextended">settings.menu.win11</a></td></tr>
+<tr><td>A command that tells you what is registered and which script is used</td><td><a href="reshell-console.html">reshell-console.exe</a></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="where-shell-is-better">Where Shell is better <a class="here" href="#where-shell-is-better" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A window of one's own has a price: what Windows' menu gives for nothing has to be made again, and not all of it is. If one of these matters
+to you, stay with Shell for now, or use the way around it.</p>
+<div class="wide"><table><thead><tr><th>What</th><th>Shell</th><th>ReShell</th><th>What you can do</th></tr></thead><tbody>
+<tr><td><strong>Screen readers</strong> (Narrator, NVDA …)</td><td>Windows tells them there is a menu and which row is chosen</td><td>Its menu tells them nothing</td><td><a href="settings.html#excludewhere-excludewindow-excludeprocess-menuwindows"><code>settings.menu.windows = 1</code></a>: Windows' own menu with your rows, without ReShell's look; and tell us that you need it</td></tr>
+<tr><td><strong>The menu of text boxes</strong> (<em>Undo</em>, <em>Cut</em>, <em>Paste</em> …)</td><td>In your colors</td><td>Windows' menu. Your rows can be in it, your colors cannot: a window of ReShell there would end the renaming of a file</td><td>—</td></tr>
+<tr><td><strong>Languages written from right to left</strong></td><td>The menu is mirrored</td><td><a href="theme/frame.html#layoutrtl">Not yet</a></td><td><code>settings.menu.windows = 1</code>; and tell us that you need it</td></tr>
+<tr><td><strong>Windows 7, 8, 8.1; 32-bit Windows; ARM64</strong></td><td>Works</td><td>Does not</td><td>—</td></tr>
+<tr><td><strong>Rows that change while the menu is open</strong></td><td>Windows' menu, so you see it at once</td><td>Looks again at the grey rows during the first seconds, and at the open submenus</td><td>—</td></tr>
+<tr><td><strong>New Windows versions</strong></td><td>A new trick of Windows' menu is there by itself</td><td>Has to be made in ReShell</td><td>—</td></tr>
+<tr><td><strong>Installing</strong></td><td>An installer, <code>winget</code>, <code>scoop</code>, Chocolatey</td><td>A folder and one command</td><td><a href="get-started.html">Get started</a></td></tr>
+<tr><td><strong>Age</strong></td><td>Years of use on many computers, and many scripts and answers in the net</td><td>New. Tests find what somebody thought of; people find the rest</td><td><a href="tutorial/feedback.html">Tell us</a>. The scripts for Shell work here too</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="what-reshell-learned-from-shell">What ReShell learned from Shell <a class="here" href="#what-reshell-learned-from-shell" aria-label="Link to this part">#</a></h2>
+<p>ReShell would not exist without Nilesoft Shell and its author, <em>moudey</em> (<a href="journey.html">the journey</a>). Kept on purpose:</p>
+<ul>
+<li><strong>The language.</strong> Elements, properties, functions, the way selections and types are named: a script for Shell is a script for ReShell.</li>
+<li><strong>The place to take the menu</strong>: the moment when Windows is about to show it, so menus that are never shown are left alone.</li>
+<li><strong>Loading together with Explorer</strong>, so that also the first menu and the menus Explorer gives to nobody are seen.</li>
+<li><strong>The look</strong>: without a theme, ReShell looks like Shell's <code>modern</code>, with the same acrylic. The font with the <a href="glyphs.html">signs of Shell</a> is the one
+part that was taken as it is: Shell is free software (the MIT license) and allows it.</li>
+<li><strong>Stopping a slow extension before it starts</strong>, with <code>remove(clsid=…)</code>.</li>
+<li><strong>Ctrl, Ctrl+Win, Alt with the right button</strong>: the same keys do the same things.</li>
+</ul>
+<p>The reports of its users were read too, over 500 of them. The most frequent one, rows missing in <em>Send to</em>, <em>New</em> and <em>Share</em>, is why
+ReShell asks for a submenu of Windows when it opens.</p>
+<hr>
+<h2 id="how-it-was-compared">How it was compared <a class="here" href="#how-it-was-compared" aria-label="Link to this part">#</a></h2>
+<ul>
+<li>Nilesoft Shell 1.9.18 and 1.9.19, from its source (github.com/moudey/Shell), all of it, with the parts that are switched off; where the
+source says one thing and the released file may do another, the released file was asked.</li>
+<li>ReShell 2.0, from its source and its tests.</li>
+<li>A statement about speed is about <em>what is done</em>; numbers are given only where something was measured.</li>
+<li>Other programs made from Shell (Nilesoft Shell Pro and others) have corrected some of the points above; this page is about the original.</li>
+</ul>
+<p>Something here is wrong or out of date? <a href="tutorial/feedback.html">Tell us</a>: a comparison that is not true helps nobody.</p>
+<footer><a class="previous" href="log.html"><small>Previous</small>The log</a><a class="next" href="journey.html"><small>Next</small>The journey</a></footer>
+</main>
+<script src="site/site.js"></script>
+</body>
+</html>

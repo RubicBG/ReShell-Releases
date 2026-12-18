@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>run — starting programs — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html" aria-current="page">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="run--starting-programs">run — starting programs</h1>
+<p><code>run</code> starts a program, opens a file, a folder or a page in the browser.</p>
+<p>For one program you do not need it: <code>cmd='notepad.exe'</code> is enough. <code>run</code> is for the rows that do more: start two programs,
+wait for one to finish, decide what to start.</p>
+<h2 id="all-run-functions">All run functions <a class="here" href="#all-run-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#run-exec-launch-shell">run, exec, launch, shell</a></td><td>Starts a program, opens a file, a folder, a link</td></tr>
+<tr><td><a href="#the-window">run.hidden, .normal, .minimized, .maximized</a></td><td>How the window of the program is shown</td></tr>
+<tr><td><a href="#runoutput">run.output</a></td><td>The text a program wrote: for rows made from it</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="run-exec-launch-shell">run, exec, launch, shell <a class="here" href="#run-exec-launch-shell" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Starts a program from inside a <code>cmd=</code> that does other things too.</p>
+<p><strong>Technical</strong></p>
+<pre><code>run(file, args?, verb?, folder?, window?, wait?) → true when it started, false when not</code></pre>
+<ul>
+<li><code>exec</code>, <code>launch</code>, <code>shell</code> and <code>cmd</code> are the same function with another name.</li>
+<li><code>file</code> — a program, a document, a folder or a link. A bare name (<code>notepad</code>) is looked for as Windows does.</li>
+<li><code>args</code> — what stands after the name of the program. A path with spaces in it must be in <code>&quot;…&quot;</code>: <code>'&quot;' + sel.path + '&quot;'</code>.</li>
+<li><code>verb</code> — what to do: <code>'runas'</code> — as administrator (Windows asks), <code>'edit'</code>, <code>'print'</code>, <code>'openas'</code> … When not given: open.</li>
+<li><code>folder</code> — where the program starts; the folder you clicked in when not given.</li>
+<li><code>window</code> — see <a href="#the-window">The window</a>.</li>
+<li><code>wait</code> — <code>true</code>: what comes next waits until the program is closed.</li>
+<li>To leave out one in the middle write <code>null</code>. A number for the window may stand earlier: <code>run('notepad', null, run.maximized)</code>.</li>
+<li>When it cannot start, <code>reshell.log</code> tells why.</li>
+<li>Write it in <code>cmd=</code>. Anywhere else (<code>title=</code>, <code>where=</code> …) it would start the program at every right-click.</li>
+</ul>
+<h3 id="the-window">The window <a class="here" href="#the-window" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Name</th><th>Number</th><th>The window</th></tr></thead><tbody>
+<tr><td><code>run.hidden</code></td><td>0</td><td>Not shown — for commands that work quietly</td></tr>
+<tr><td><code>run.normal</code>, <code>run.show</code>, <code>run.visible</code></td><td>1</td><td>As usual <em>(when not given)</em></td></tr>
+<tr><td><code>run.minimized</code></td><td>2</td><td>Only on the taskbar</td></tr>
+<tr><td><code>run.maximized</code></td><td>3</td><td>The whole screen</td></tr>
+</tbody></table></div>
+<p>The same names begin also with <code>exec.</code>, <code>launch.</code>, <code>shell.</code>, <code>cmd.</code>.</p>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad and calculator'</i> <i class="p">cmd</i>={ run(<i class="s">'notepad.exe'</i>) run(<i class="s">'calc.exe'</i>) })
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'List of the files here'</i> <i class="p">type</i>=<i class="s">'back'</i>
+    <i class="p">cmd</i>=<i class="k">if</i>(run(<i class="s">'cmd.exe'</i>, <i class="s">'/c dir /b &gt; &quot;%TEMP%\list.txt&quot;'</i>, <i class="k">null</i>, sel.path, run.hidden, <i class="k">true</i>),
+        run(<i class="s">'notepad.exe'</i>, <i class="s">'&quot;'</i> + user.temp + <i class="s">'\list.txt&quot;'</i>)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Command prompt as administrator'</i> <i class="p">cmd</i>=run(<i class="s">'cmd.exe'</i>, <i class="k">null</i>, <i class="s">'runas'</i>))</code></pre>
+<p><strong>You should see:</strong> the first one opens two programs. The second one writes the names of the files in a text file, waits
+until it is ready and opens it in Notepad. The third one asks for permission and opens a black window.</p>
+<hr>
+<h2 id="runoutput">run.output <a class="here" href="#runoutput" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Starts a program without a window, waits until it ends and gives the text it wrote. With it a list made by a program
+— <code>dir</code>, <code>git</code>, PowerShell — can become rows of the menu.</p>
+<p>⚠️ <strong>Not practical for rows of the menu itself.</strong> It can be done, but the menu does not open until the program has
+finished. Often the program does not even get to finish: the limit of the script (100 ms) ends it, and the rows that need
+its text are not there. PowerShell usually needs more than that only to start, before any work. Use it after a click
+(<code>cmd=</code>), or in a submenu with a higher limit, as below. For the files of a folder take
+<a href="path.html#pathfiles">path.files</a>: it starts no program.</p>
+<p><strong>Technical</strong></p>
+<pre><code>run.output(file, args?, ms?) → the text the program wrote</code></pre>
+<ul>
+<li><code>file</code>, <code>args</code> — as for <a href="#run-exec-launch-shell">run</a>. The program starts in the folder you clicked in.</li>
+<li>Lines are split with <code>\n</code>; the empty lines at the end are taken off. One row for each line:
+<code>repeat=[f, run.output(…)]</code> (<a href="../menu/repeat.html">Many rows from one</a>), or a list: <code>str.split(run.output(…), &quot;\n&quot;)</code>.</li>
+<li>Only what the program writes to its output. Its error messages are not in the text.</li>
+<li>With <code>cmd.exe</code> always write <code>/u /c …</code>. <code>/u</code> makes its own commands (<code>dir</code>, <code>echo</code> …) write every letter of every
+language; without it <code>dir</code> gives <code>???</code> for letters the console does not have. Other programs (<code>ping</code>, <code>git</code>) write the
+same with and without it.</li>
+<li><code>/u</code> does not help when an own command and a program are together: <code>dir &amp; git …</code> gives a broken text — write two
+<code>run.output</code>; <code>dir | findstr …</code> gives <code>???</code> — let <code>dir</code> choose: <code>dir /b *.txt</code>.</li>
+<li>One program needs no <code>cmd.exe</code>: <code>run.output('git.exe', '--version')</code>.</li>
+<li>PowerShell starts about ten times slower than <code>cmd.exe</code>. Write <code>-NoProfile</code>, and for every letter of every language begin
+the command with <code>[Console]::OutputEncoding=[Text.Encoding]::UTF8;</code>.</li>
+<li><code>ms</code> — how long it may take: 2000 when not given. Then it is ended; what it wrote by then is used, and
+<code>reshell.log</code> has <code>WARN NSS3005 … was ended after 2000 ms</code>.</li>
+<li>While the menu is made (<code>title=</code>, <code>repeat=</code> …) the menu waits for it, and the limit of the script counts:
+<code>settings.limit.expression.stop</code>, 100 ms when not set (<a href="../settings.html#limitexpression-limitcmd-limitmenu">Settings</a>).
+A program that takes longer is ended, its row is left out and the log has <code>ERROR NSS3001</code>. For a slower program
+raise the setting. In a submenu it is only run when the submenu is opened.</li>
+<li>Not started: an empty text, and the reason in the log.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<p>Right-click the empty space of a folder with some files:</p>
+<pre class="nss"><code><i class="k">settings</i><i class="p">.limit.expression.stop</i> = <i class="n">1000</i>
+<i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Files, by dir'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=f <i class="p">repeat</i>=[f, run.output(<i class="s">'cmd.exe'</i>, <i class="s">'/u /c dir /b /a-d'</i>)] <i class="p">cmd</i>=sel.workdir + <i class="s">'\'</i> + f)
+}</code></pre>
+<p><strong>You should see:</strong> a submenu with one row for each file of the folder, as <code>dir</code> gives them. A click opens that file.</p>
+<p>After a click — nothing waits for it, and the limit of the menu does not count:</p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'My IP addresses'</i> <i class="p">cmd</i>=msg(run.output(<i class="s">'ipconfig.exe'</i>)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy the list of files, by date'</i> <i class="p">type</i>=<i class="s">'back'</i>
+     <i class="p">cmd</i>=command.copy(run.output(<i class="s">'powershell.exe'</i>, <i class="s">'-NoProfile -Command &quot;[Console]::OutputEncoding=[Text.Encoding]::UTF8; (Get-ChildItem -File | Sort-Object LastWriteTime).Name&quot;'</i>)))</code></pre>
+<p><strong>You should see:</strong> the first one shows a message with what <code>ipconfig</code> writes. The second one, on the empty space of a
+folder, puts the names of its files on the clipboard, the oldest first.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>run(file)</code> and the other names; the window</td><td class="mid"><strong>=</strong></td><td>The same</td></tr>
+<tr><td><code>run(file, args)</code> starts the program as it is</td><td class="mid"><strong>&gt;</strong></td><td>Always asks for administrator rights, except <code>shell(file, args)</code></td></tr>
+<tr><td>All names take the same: args, verb, folder, window, wait</td><td class="mid"><strong>&gt;</strong></td><td><code>run</code>, <code>exec</code>, <code>launch</code>: args, window. <code>shell</code>: args, verb, window</td></tr>
+<tr><td><code>folder</code>, <code>wait</code></td><td class="mid"><strong>🆕</strong></td><td>—</td></tr>
+<tr><td>Says whether the program started; the reason in <code>reshell.log</code></td><td class="mid"><strong>&gt;</strong></td><td>Only <code>shell</code> says it</td></tr>
+<tr><td><code>run.output</code>: the text a program wrote</td><td class="mid"><strong>🆕</strong></td><td>—</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/reg.html"><small>Previous</small>reg</a><a class="next" href="../functions/sel.html"><small>Next</small>sel</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

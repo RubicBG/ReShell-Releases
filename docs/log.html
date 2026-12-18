@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The log — reshell.log — ReShell</title>
+<link rel="icon" href="site/reshell.ico">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="index.html"><img src="site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="index.html">Overview</a></li>
+<li><a href="before-you-install.html">Before you install</a></li>
+<li><a href="get-started.html">Get started</a></li>
+<li><a href="tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="tutorial/commands.html">Your own commands</a></li><li><a href="tutorial/console.html">Console commands</a></li><li><a href="tutorial/program-commands.html">Commands of a program</a></li><li><a href="tutorial/faster.html">A faster menu</a></li><li><a href="tutorial/whole-menu.html">A whole menu</a></li><li><a href="tutorial/base.html">A menu with base()</a></li><li><a href="tutorial/tree.html">A folder tree</a></li><li><a href="tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="syntax.html">Syntax</a></li>
+<li><details><summary><a href="menu/menu.html">Menu</a></summary><ul><li><a href="menu/when.html">When a row shows</a></li><li><a href="menu/look.html">How a row looks</a></li><li><a href="menu/place.html">Where a row stands</a></li><li><a href="menu/click.html">What a click does</a></li><li><a href="menu/windows.html">Windows' own rows</a></li><li><a href="menu/own.html">A menu of its own</a></li><li><a href="menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="settings.html">Settings</a></li>
+<li><details><summary><a href="theme/theme.html">Themes</a></summary><ul><li><a href="theme/background.html">Background</a></li><li><a href="theme/rows.html">Rows</a></li><li><a href="theme/frame.html">Frame and size</a></li><li><a href="theme/images.html">Pictures</a></li><li><a href="theme/banner.html">Banner</a></li><li><a href="theme/animation.html">Animation</a></li></ul></details></li>
+<li><details><summary><a href="functions/functions.html">Functions</a></summary><ul><li><a href="functions/general.html">General</a></li><li><a href="functions/app.html">app</a></li><li><a href="functions/clipboard.html">clipboard</a></li><li><a href="functions/color.html">color</a></li><li><a href="functions/command.html">command</a></li><li><a href="functions/image.html">image</a></li><li><a href="functions/input.html">input</a></li><li><a href="functions/io.html">io</a></li><li><a href="functions/key.html">key</a></li><li><a href="functions/msg.html">msg</a></li><li><a href="functions/package.html">package</a></li><li><a href="functions/path.html">path</a></li><li><a href="functions/process.html">process</a></li><li><a href="functions/reg.html">reg</a></li><li><a href="functions/run.html">run</a></li><li><a href="functions/sel.html">sel</a></li><li><a href="functions/str.html">str</a></li><li><a href="functions/sys.html">sys</a></li><li><a href="functions/this.html">this</a></li><li><a href="functions/toast.html">toast</a></li><li><a href="functions/user.html">user</a></li><li><a href="functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="keywords.html">All keywords</a></li>
+<li><a href="enumerations.html">Enumerations</a></li>
+<li><a href="glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="windows-names/system-items.html">System items</a></li><li><a href="windows-names/properties.html">File properties</a></li><li><a href="windows-names/known-folders.html">Known folders</a></li><li><a href="windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="reshell-console.html">reshell-console.exe</a></li>
+<li><a href="log.html" aria-current="page">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="comparison.html">Comparison</a></li>
+<li><a href="journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="the-log--reshelllog">The log — <code>reshell.log</code></h1>
+<p>ReShell writes what it does and what went wrong in <code>reshell.log</code>, in the folder of <code>reshell.dll</code>. How much it writes is
+set with <code>settings.log</code> (see <a href="settings.html#log-logenabled-logexclude-lognames">Settings</a>). This page says what the lines
+mean, so you know what to expect with <code>settings.log = 4</code>.</p>
+<h2 id="a-line-of-the-log">A line of the log <a class="here" href="#a-line-of-the-log" aria-label="Link to this part">#</a></h2>
+<pre><code>2026-12-13 10:42:07.311  WARN   NSS3002  C:\ReShell\reshell.nss:12:7  the expression took 64 ms
+    12 | item(title=io.file.size('D:\big.iso') ...
+       |       ^^^^^
+    fix:           make it simpler, or raise settings.limit.expression.stop</code></pre>
+<ul>
+<li>The time, the level, the code, the place in the script (file:line:column) when there is one, and what happened.</li>
+<li>Under it: the line of the script, and notes — <code>fix:</code> what to do, <code>result:</code> what ReShell did instead.</li>
+<li>The same problem in the same place is written once per reading of the script; after that it is only counted.</li>
+</ul>
+<h2 id="levels">Levels <a class="here" href="#levels" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Level</th><th><code>settings.log</code></th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>ERROR</code></td><td>0 and up</td><td>Something did not work: a row is left out, the script is not read</td></tr>
+<tr><td><code>WARN</code></td><td>1 and up</td><td>It worked, but not as written: a slow expression, an unknown name</td></tr>
+<tr><td><code>DEPR</code></td><td>2 and up</td><td>An old form that still works; the line says how it is written now</td></tr>
+<tr><td><code>INFO</code></td><td>3 and up (default)</td><td>What ReShell did: the script was read, a picture of the menu was saved</td></tr>
+<tr><td><code>DEBUG</code></td><td>4</td><td>Everything about every menu: for finding a problem, not for every day</td></tr>
+</tbody></table></div>
+<h2 id="codes">Codes <a class="here" href="#codes" aria-label="Link to this part">#</a></h2>
+<p>The first letters say who writes it: <code>NSS</code> the script, <code>EXP</code> the work with Explorer, <code>RSH</code> ReShell itself.
+<code>settings.log.exclude = 'EXP1006|NSS30*'</code> leaves out codes you do not want to see.</p>
+<h3 id="nss1xxx--errors-when-the-script-is-read">NSS1xxx — errors when the script is read <a class="here" href="#nss1xxx--errors-when-the-script-is-read" aria-label="Link to this part">#</a></h3>
+<p>The part of the script with the error is left out; the rest works.</p>
+<div class="wide"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody>
+<tr><td>NSS1000</td><td>Too many errors in one file: the rest of them are not written</td></tr>
+<tr><td>NSS1001</td><td>The file is saved as UTF-32: save it as UTF-8</td></tr>
+<tr><td>NSS1002</td><td>A character that has no meaning here</td></tr>
+<tr><td>NSS1003</td><td>A comment <code>/* …</code> that is never closed</td></tr>
+<tr><td>NSS1004</td><td>A text in <code>&quot;…&quot;</code> that is never closed</td></tr>
+<tr><td>NSS1005</td><td>An unknown <code>\</code> sequence in a <code>&quot;…&quot;</code> text</td></tr>
+<tr><td>NSS1006</td><td>Wrong digits after <code>\x</code> or <code>\u</code></td></tr>
+<tr><td>NSS1007</td><td>A text in <code>'…'</code> that is never closed</td></tr>
+<tr><td>NSS1008</td><td>An <code>@(…)</code> inside a text that is never closed</td></tr>
+<tr><td>NSS1009</td><td>A color that is not a color: <code>#12345</code></td></tr>
+<tr><td>NSS1010</td><td>A wrong hex number: <code>0xZZ</code></td></tr>
+<tr><td>NSS1011</td><td>Too many brackets in brackets</td></tr>
+<tr><td>NSS1101</td><td>Something that cannot stand here</td></tr>
+<tr><td>NSS1102</td><td>An old form that is no longer read</td></tr>
+<tr><td>NSS1103</td><td><code>(</code> is missing after <code>item</code>, <code>menu</code> …</td></tr>
+<tr><td>NSS1104</td><td>A property was expected: <code>title=</code>, <code>cmd=</code> …</td></tr>
+<tr><td>NSS1105</td><td>A bracket that is never closed</td></tr>
+<tr><td>NSS1106</td><td>A value is missing after <code>=</code></td></tr>
+<tr><td>NSS1107</td><td><code>{</code> of a menu is missing</td></tr>
+<tr><td>NSS1108</td><td>A closing bracket without its opening one</td></tr>
+<tr><td>NSS1109</td><td>This can only be written at the top of the file, outside menus</td></tr>
+<tr><td>NSS1110</td><td>A setting was expected in <code>settings { … }</code> or <code>theme { … }</code></td></tr>
+<tr><td>NSS1111</td><td><code>=</code> is missing</td></tr>
+<tr><td>NSS1112</td><td>A name is missing</td></tr>
+<tr><td>NSS1120</td><td><code>import</code> of a file that does not exist</td></tr>
+<tr><td>NSS1121</td><td>Files that import each other in a circle</td></tr>
+<tr><td>NSS1122</td><td>Imports in imports too deep</td></tr>
+<tr><td>NSS1123</td><td><code>import</code> of a file that cannot be read</td></tr>
+<tr><td>NSS1124</td><td>The main script cannot be read</td></tr>
+<tr><td>NSS1125</td><td>The path of an <code>import</code> is an expression that does not work</td></tr>
+<tr><td>NSS1201</td><td>An expression was expected</td></tr>
+<tr><td>NSS1202</td><td><code>:</code> is missing in <code>a ? b : c</code></td></tr>
+<tr><td>NSS1203</td><td><code>=</code> after something that cannot take a value</td></tr>
+<tr><td>NSS1204</td><td>An expression too deep</td></tr>
+<tr><td>NSS1302</td><td>A property that needs a value has none</td></tr>
+<tr><td>NSS1303</td><td>A property that takes no value has one</td></tr>
+<tr><td>NSS1310</td><td>An unknown name</td></tr>
+<tr><td>NSS1311</td><td>A function with too many or too few values</td></tr>
+<tr><td>NSS1312</td><td>An unknown function after a dot: <code>'text'.nothing()</code></td></tr>
+<tr><td>NSS1313</td><td>An unknown row of Windows: <code>id.nothing</code></td></tr>
+<tr><td>NSS1314</td><td>A wrong <code>regex</code> pattern</td></tr>
+</tbody></table></div>
+<h3 id="nss2xxx--warnings-when-the-script-is-read">NSS2xxx — warnings when the script is read <a class="here" href="#nss2xxx--warnings-when-the-script-is-read" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody>
+<tr><td>NSS2101</td><td>An unknown property: it is left out</td></tr>
+<tr><td>NSS2102</td><td>A property that does nothing on this kind of row</td></tr>
+<tr><td>NSS2103</td><td>An unknown setting: it is left out</td></tr>
+<tr><td>NSS2104</td><td>A variable has the name of a built-in word: where it is seen, the name means the variable</td></tr>
+<tr><td>NSS2105</td><td>A setting with a value it does not take: it is left out</td></tr>
+</tbody></table></div>
+<h3 id="nss3xxx--while-the-menu-is-made-or-a-row-is-clicked">NSS3xxx — while the menu is made or a row is clicked <a class="here" href="#nss3xxx--while-the-menu-is-made-or-a-row-is-clicked" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody>
+<tr><td>NSS3001</td><td>An expression was stopped: it took longer than <code>settings.limit.expression.stop</code> (its row is left out), or a command longer than <code>settings.limit.cmd.stop</code></td></tr>
+<tr><td>NSS3002</td><td>An expression took longer than <code>settings.limit.expression.warn</code>, or a command longer than <code>settings.limit.cmd.warn</code>; it still worked</td></tr>
+<tr><td>NSS3003</td><td>A division by zero</td></tr>
+<tr><td>NSS3004</td><td>Expressions too deep: a variable that uses itself</td></tr>
+<tr><td>NSS3005</td><td>A function did not do what was asked: a wrong value, a loop stopped after 1000 runs …</td></tr>
+<tr><td>NSS3006</td><td>A command of a click did not run</td></tr>
+<tr><td>NSS3007</td><td><code>store=</code>: Windows has no such command, or hides it here (DEBUG)</td></tr>
+<tr><td>NSS3008</td><td>A note from a function, not a mistake: <code>title.&lt;name&gt;</code> has no text from Windows, ReShell's English one is used; why <code>command.navigate</code> did not go to the folder (INFO)</td></tr>
+<tr><td>NSS3009</td><td><code>cmd=id.&lt;name&gt;.command</code>: this menu has no such row of Windows; nothing runs</td></tr>
+<tr><td>NSS3010</td><td><code>menu=</code> or <code>parent=</code> names a menu that is not in this menu: the row is not shown</td></tr>
+<tr><td>NSS3011</td><td><code>theme.image.glyph</code>: the signs written without a font are from another font now (INFO)</td></tr>
+<tr><td>NSS3012</td><td><code>image=display(…)</code>: shown as a small picture</td></tr>
+<tr><td>NSS3013</td><td><code>default=</code> on two rows of one menu: the first one is bold</td></tr>
+<tr><td>NSS3014</td><td><code>repeat=</code> made as many copies as <code>settings.limit.repeat</code>; the rest are left out</td></tr>
+<tr><td>NSS3015</td><td><code>repeat=</code> is not <code>[name, list]</code> or <code>[name = start, condition]</code>: no row</td></tr>
+<tr><td>NSS3016</td><td><code>import id 'name'</code>: no <code>item</code>, <code>menu</code> or <code>sep</code> has <code>id='name'</code></td></tr>
+<tr><td>NSS3017</td><td><code>import id</code> reached <code>settings.limit.depth</code>: no deeper level</td></tr>
+<tr><td>NSS3018</td><td>Something in <code>style=</code> is not a style or not a color; the rest of it is used (INFO)</td></tr>
+</tbody></table></div>
+<h3 id="nss4xxx--old-forms-that-still-work-depr">NSS4xxx — old forms that still work (DEPR) <a class="here" href="#nss4xxx--old-forms-that-still-work-depr" aria-label="Link to this part">#</a></h3>
+<p>Each kind is written once, with how many times it is in the script. With <code>settings.log.names</code> you choose which of them
+you want to see.</p>
+<div class="wide"><table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody>
+<tr><td>NSS4001</td><td>A short name: the line gives the long one</td></tr>
+<tr><td>NSS4002</td><td>An old name: the line gives the new one</td></tr>
+<tr><td>NSS4003</td><td>An old way of writing: the line gives the new one</td></tr>
+<tr><td>NSS4004</td><td>An old name that never had a title or a picture: it gives nothing</td></tr>
+</tbody></table></div>
+<h3 id="exp--the-work-with-explorer">EXP — the work with Explorer <a class="here" href="#exp--the-work-with-explorer" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Code</th><th>Level</th><th>What it means</th></tr></thead><tbody>
+<tr><td>EXP1001</td><td>DEBUG</td><td>Explorer asked for a context menu; how many objects are selected</td></tr>
+<tr><td>EXP1002</td><td>DEBUG</td><td>The window the menu belongs to</td></tr>
+<tr><td>EXP1003</td><td>DEBUG</td><td>A submenu is about to open</td></tr>
+<tr><td>EXP1004</td><td>DEBUG</td><td>Explorer built its menu and called ReShell: how many rows were removed or changed</td></tr>
+<tr><td>EXP1005</td><td>INFO</td><td>ReShell is ready in this Explorer: how many files were read and in how long</td></tr>
+<tr><td>EXP1006</td><td>DEBUG</td><td>The menu, row by row: what the script made, then what the menu has</td></tr>
+<tr><td>EXP1007</td><td>INFO</td><td>Explorer asked ReShell for the context menu</td></tr>
+<tr><td>EXP1008</td><td>DEBUG</td><td>Explorer called ReShell to add its rows</td></tr>
+<tr><td>EXP1010</td><td>DEBUG</td><td>The menu as it is shown, row by row</td></tr>
+<tr><td>EXP1012</td><td>DEBUG</td><td>ReShell was called again for a menu that has its rows already; left alone</td></tr>
+<tr><td>EXP1013</td><td>DEBUG</td><td>The menu of files dragged with the right mouse button</td></tr>
+<tr><td>EXP1014</td><td>ERROR</td><td><code>command.restart_explorer</code> did not work</td></tr>
+<tr><td>EXP1016</td><td>INFO</td><td>How many ms after the click the menu was shown, and which part took how long</td></tr>
+<tr><td>EXP1020</td><td>INFO, WARN</td><td>What a click on a row did, or why the menu was not shown</td></tr>
+<tr><td>EXP1022</td><td>DEBUG</td><td>The menu was shown and closed: what was chosen</td></tr>
+<tr><td>EXP1024</td><td>DEBUG</td><td>A menu Explorer shows without ReShell; only looked at</td></tr>
+<tr><td>EXP1025</td><td>INFO</td><td>ReShell is loaded with Explorer: every menu of Explorer is seen from now</td></tr>
+<tr><td>EXP1026</td><td>INFO</td><td>ReShell took a menu Explorer never gives to it (title bar, column headers …)</td></tr>
+<tr><td>EXP1027</td><td>DEBUG</td><td>The title bar: what was found</td></tr>
+<tr><td>EXP1028</td><td>DEBUG</td><td>The menu is shown as the script says: Windows' menu (<code>settings.exclude</code>, <code>settings.menu.windows</code>)</td></tr>
+<tr><td>EXP1029</td><td>DEBUG</td><td>Windows 11's menu: what was asked and answered (<code>settings.menu.win11</code>)</td></tr>
+<tr><td>EXP1030</td><td>DEBUG</td><td>The taskbar: what was found</td></tr>
+<tr><td>EXP1031</td><td>INFO</td><td><code>base(…)</code> took this menu: which file and line</td></tr>
+<tr><td>EXP1032</td><td>INFO, WARN</td><td>A picture of the menu (<code>settings.screenshot</code>): the file, or why it was not saved</td></tr>
+<tr><td>EXP1033</td><td>INFO</td><td>Where the rows of Windows come from (<code>this.origin</code>), with Ctrl + Alt + right-click</td></tr>
+<tr><td>EXP1034</td><td>DEBUG</td><td>A handler of the menu is not started: <code>remove(clsid=…)</code></td></tr>
+<tr><td>EXP1036</td><td>DEBUG</td><td>What came to the menu while it was open, and what closed it</td></tr>
+</tbody></table></div>
+<h3 id="rsh--reshell-itself">RSH — ReShell itself <a class="here" href="#rsh--reshell-itself" aria-label="Link to this part">#</a></h3>
+<div class="wide"><table><thead><tr><th>Code</th><th>Level</th><th>What it means</th></tr></thead><tbody>
+<tr><td>RSH0001</td><td>ERROR</td><td>An error inside ReShell; it stopped that work so Explorer goes on</td></tr>
+<tr><td>RSH0100</td><td>WARN</td><td>Another copy of ReShell, or Nilesoft Shell, is loaded already: this ReShell does nothing in this program</td></tr>
+<tr><td>RSH0101</td><td>ERROR</td><td>The script could not be read</td></tr>
+<tr><td>RSH0102</td><td>WARN</td><td>The changed script could not be read again; the old one stays</td></tr>
+<tr><td>RSH0103</td><td>INFO</td><td>The script was read again (after a change, or in the background with <code>settings.reload = 2</code>)</td></tr>
+<tr><td>RSH0104</td><td>WARN, ERROR, INFO</td><td>A program ended while ReShell worked on its menu; after 3 in 2 minutes ReShell switches itself off (protected mode)</td></tr>
+<tr><td>RSH0105</td><td>INFO</td><td>ReShell was switched off (Ctrl+Win + right-click) or on again (Ctrl + right-click) in this Explorer</td></tr>
+</tbody></table></div>
+<footer><a class="previous" href="reshell-console.html"><small>Previous</small>reshell-console.exe</a><a class="next" href="comparison.html"><small>Next</small>Comparison</a></footer>
+</main>
+<script src="site/site.js"></script>
+</body>
+</html>

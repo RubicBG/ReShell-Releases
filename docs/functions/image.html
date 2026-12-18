@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>image, icon, display — pictures — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html" aria-current="page">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="image-icon-display--pictures">image, icon, display — pictures</h1>
+<p>What to write in <code>image=</code> to get a picture before a row, and how to put a whole photo inside the menu.</p>
+<p><code>image.</code> and <code>icon.</code> are the same: <code>image.res</code> is <code>icon.res</code>. Only <code>icon.box</code> and <code>icon.change</code> are written with <code>icon.</code>.</p>
+<h2 id="what-can-stand-in-image">What can stand in <code>image=</code> <a class="here" href="#what-can-stand-in-image" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Written</th><th>What it shows</th></tr></thead><tbody>
+<tr><td><code>image='C:\Pictures\my.png'</code></td><td>A picture: <code>.ico</code>, <code>.png</code>, <code>.jpg</code>, <code>.svg</code> …</td></tr>
+<tr><td><code>image='C:\Windows\notepad.exe'</code></td><td>The icon of a program; for any other file — the icon Windows shows for it</td></tr>
+<tr><td><code>image='shell32.dll,43'</code></td><td>One of the icons inside a file, by its number: <a href="#image-imageres">image.res</a></td></tr>
+<tr><td><code>image=\uE0A8</code></td><td>A sign of the font of Shell: <a href="#imageglyph-imagesegoe-imagefluent-imagemdl">image.glyph</a></td></tr>
+<tr><td><code>image=[\uE0A8, #0078d4, 12]</code></td><td>A sign in a color, a size, a font — in any order: <a href="#imageglyph-imagesegoe-imagefluent-imagemdl">image.glyph</a></td></tr>
+<tr><td><code>image=[[\uE170, #888888], [\uE16E, #0078d4]]</code></td><td>Two signs, the second one over the first</td></tr>
+<tr><td><code>image=color.red</code></td><td>A square of that color: <a href="color.html">color</a></td></tr>
+<tr><td><code>image='&lt;svg …&gt;'</code></td><td>A drawing written as text: <a href="#imagesvg-imagesvgf">image.svg</a></td></tr>
+<tr><td><code>image=icon.print</code></td><td>A ready picture: <a href="#iconprint-and-your-own-names">icon.print …</a></td></tr>
+<tr><td><code>image=inherit</code></td><td>In a submenu: the picture of the menu it is in</td></tr>
+<tr><td><code>image=none</code></td><td>No picture</td></tr>
+<tr><td><code>image</code> (nothing after it)</td><td>The icon of the program in <code>cmd=</code></td></tr>
+</tbody></table></div>
+<h2 id="all-functions">All functions <a class="here" href="#all-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#image-imageres">image, image.res</a></td><td>A picture from a file, with a number inside it</td></tr>
+<tr><td><a href="#imageglyph-imagesegoe-imagefluent-imagemdl">image.glyph, .segoe, .fluent, .mdl</a></td><td>A sign from a font</td></tr>
+<tr><td><a href="#imagesvg-imagesvgf">image.svg, .svgf</a></td><td>A drawing (SVG)</td></tr>
+<tr><td><a href="#imagecolor1-color2-color3">image.color1, .color2, .color3</a></td><td>The colors of the pictures in the theme</td></tr>
+<tr><td><a href="#iconprint-and-your-own-names">icon.print …</a></td><td>Ready pictures and your own names</td></tr>
+<tr><td><a href="#imagedefault-imageauto">image.default, image.auto</a></td><td>The picture of the program behind a row of Windows</td></tr>
+<tr><td><a href="#iconbox">icon.box</a></td><td>A window to choose an icon</td></tr>
+<tr><td><a href="#iconchange">icon.change</a></td><td>Changes the icon of a folder</td></tr>
+<tr><td><a href="#display-displaytext-displaysvg">display</a></td><td>A photo, a text in a frame or a banner in the title or the tip</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="image-imageres">image, image.res <a class="here" href="#image-imageres" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Takes a picture from a file. Programs and <code>.dll</code> files have many icons inside; a number tells which one.</p>
+<p><strong>Technical</strong></p>
+<pre><code>image(path, number?)
+image.res(path, number?)
+image='path,number'</code></pre>
+<ul>
+<li>The first icon is number 0. A number below zero is the inside number of the icon (<code>-27</code>); it stays the same in other
+versions of Windows.</li>
+<li><code>shell32.dll</code> and <code>imageres.dll</code> have most of the icons of Windows. To look through them use <a href="#iconbox">icon.box</a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'A star'</i> <i class="p">image</i>=image.res(<i class="s">'shell32.dll'</i>, <i class="n">43</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'The same star'</i> <i class="p">image</i>=<i class="s">'shell32.dll,43'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Notepad'</i> <i class="p">image</i>=sys.dir + <i class="s">'\notepad.exe'</i>)</code></pre>
+<p><strong>You should see:</strong> a yellow star twice, and the icon of Notepad.</p>
+<hr>
+<h2 id="imageglyph-imagesegoe-imagefluent-imagemdl">image.glyph, image.segoe, image.fluent, image.mdl <a class="here" href="#imageglyph-imagesegoe-imagefluent-imagemdl" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A sign from a font: sharp at any size, in the color you want. Windows has a font with more than a thousand such signs.</p>
+<p><strong>Technical</strong></p>
+<pre><code>image.segoe(sign, color?, size?)         the font of Windows: Segoe Fluent Icons, on Windows 10 Segoe MDL2 Assets
+image.fluent(sign, color?, size?)        only Segoe Fluent Icons
+image.mdl(sign, color?, size?)           only Segoe MDL2 Assets
+image.glyph(sign, color?, size?, font?)  the font of Shell, or the one you write
+[sign, color]                            the same as image.glyph
+[[sign, color], [sign, color]]           two signs, the second one over the first
+[sign, [light, dark]]                    two colors: one in a light menu, the other in a dark one
+[[sign, [light, dark]], [sign, [light, dark]]]   the same for each of two signs</code></pre>
+<ul>
+<li>A sign is written by its number: <code>\uE713</code>. The signs of Shell, the pairs for two colors, and the lists of Microsoft are in
+<a href="../glyphs.html">Glyphs</a>.</li>
+<li>The color, the size and the font may be in any order.</li>
+<li>Without a color the sign has the color of the text.</li>
+<li><code>[light, dark]</code> may stand wherever a color does: in all these functions, in each of the two signs, and in <code>icon.print([…])</code>.
+The menu itself decides, not Windows: in a dark theme on a light Windows the second color is taken.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Settings'</i> <i class="p">image</i>=image.segoe(\uE713))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Delete, red'</i> <i class="p">image</i>=image.segoe(\uE74D, color.red))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Small'</i> <i class="p">image</i>=image.segoe(\uE74D, color.red, <i class="n">10</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'From the font of Shell'</i> <i class="p">image</i>=[\uE0A8, <i class="n">#0078d4</i>])
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'A letter'</i> <i class="p">image</i>=image.glyph(<i class="s">'W'</i>, <i class="n">#0078d4</i>, <i class="n">14</i>, <i class="s">'Segoe UI'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Dark blue or light blue'</i> <i class="p">image</i>=[\uE0A8, [<i class="n">#003a75</i>, <i class="n">#8ac6ff</i>]])
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Two signs'</i> <i class="p">image</i>=[[\uE00B, [<i class="n">#555555</i>, <i class="n">#cccccc</i>]], [\uE00C, [<i class="n">#b35900</i>, <i class="n">#ffb366</i>]]])</code></pre>
+<p><strong>You should see:</strong> a gear, a red bin, a smaller red bin, a blue printer, a blue <code>W</code>, a printer that is dark blue in a light menu and light
+blue in a dark one, and a picture of two signs: dark gray and dark orange in a light menu, light gray and light orange in a dark one.</p>
+<hr>
+<h2 id="imagesvg-imagesvgf">image.svg, image.svgf <a class="here" href="#imagesvg-imagesvgf" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A drawing written as text (SVG) — as on web pages. It is sharp at any size and can follow the colors of the theme.</p>
+<p><strong>Technical</strong></p>
+<pre><code>image.svg(text)      the text of the drawing:  &lt;svg …&gt;…&lt;/svg&gt;
+image.svgf(path)     a file .svg</code></pre>
+<ul>
+<li>A text that begins with <code>&lt;svg</code> needs no function: <code>image='&lt;svg …&gt;'</code>.</li>
+<li>Inside, <code>@image.color1</code>, <code>@image.color2</code> and <code>@image.color3</code> are the colors of the theme.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'A circle'</i> <i class="p">image</i>=image.svg(<i class="s">'&lt;svg viewBox=&quot;0 0 16 16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot; fill=&quot;#0078d4&quot;/&gt;&lt;/svg&gt;'</i>))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'In the colors of the theme'</i> <i class="p">image</i>=<i class="s">`&lt;svg viewBox=&quot;0 0 16 16&quot;&gt;
+    &lt;rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;12&quot; height=&quot;12&quot; rx=&quot;2&quot; fill=&quot;@image.color1&quot;/&gt;
+    &lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;3&quot; fill=&quot;@image.color2&quot;/&gt;&lt;/svg&gt;`</i>)</code></pre>
+<p><strong>You should see:</strong> a blue circle; a gray square with a blue circle inside it.</p>
+<hr>
+<h2 id="imagecolor1-color2-color3">image.color1, .color2, .color3 <a class="here" href="#imagecolor1-color2-color3" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+The three colors ReShell draws its pictures with. Use them, and your pictures look like the others in a light and in a dark
+menu.</p>
+<p><strong>Technical</strong></p>
+<div class="wide"><table><thead><tr><th></th><th>Light menu</th><th>Dark menu</th><th>Used for</th></tr></thead><tbody>
+<tr><td><code>image.color1</code></td><td><code>#555555</code></td><td><code>#E0DFDF</code></td><td>The lines</td></tr>
+<tr><td><code>image.color2</code></td><td><code>#0078D4</code></td><td><code>#4CC2FF</code></td><td>The colored part</td></tr>
+<tr><td><code>image.color3</code></td><td><code>#FAFAFA</code></td><td><code>#000000</code></td><td>The inside</td></tr>
+</tbody></table></div>
+<ul>
+<li>The theme may change them.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'color1 '</i> + image.color1 <i class="p">image</i>=image.color1)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'color2 '</i> + image.color2 <i class="p">image</i>=image.color2)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Settings in color2'</i> <i class="p">image</i>=image.segoe(\uE713, image.color2))</code></pre>
+<p><strong>You should see:</strong> a gray square, a blue square and a blue gear.</p>
+<hr>
+<h2 id="iconprint-and-your-own-names">icon.print and your own names <a class="here" href="#iconprint-and-your-own-names" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Some pictures are ready and have a name. You can also give a name to a picture of yours and use it in many rows.</p>
+<p><strong>Technical</strong></p>
+<pre><code>icon.name(color?)                  a ready picture, in image.color1 or in your color
+@name = '&lt;svg …&gt;'                  your own; it is used as icon.name
+icon.name(color1?, color2?, color3?) yours with other colors in place of image.color1, .color2, .color3</code></pre>
+<ul>
+<li><code>icon.name</code> is the short form of <code>id.name.icon</code>: <code>icon.print</code> is the picture of Windows' row <em>Print</em>. All the names are on the page
+<a href="../windows-names/system-items.html#all-the-names">System items</a>.</li>
+<li>A color you want to leave as the theme has it: <code>auto</code> — <code>icon.my_dot(auto, color.red)</code> changes only the second one.</li>
+<li>The ready ones: <code>account</code>, <code>adjust_date_time</code>, <code>autoplay</code>, <code>control_panel</code>, <code>cortana</code>, <code>customize_notification_icons</code>,
+<code>exit_explorer</code>, <code>import_pictures_and_videos</code>, <code>insert_unicode_control_character</code>, <code>merge</code>, <code>play</code>, <code>preview</code>, <code>print</code>,
+<code>reconversion</code>, <code>remove</code>, <code>search</code>, <code>show_people_on_the_taskbar</code>, <code>show_task_view_button</code>, <code>show_touch_keyboard_button</code>,
+<code>show_touchpad_button</code>, <code>store</code>.</li>
+<li>How they look, in a light and in a dark menu: the column <em>Picture</em> in <a href="../windows-names/system-items.html#all-the-names">System items</a>.</li>
+<li>These come with ReShell itself, not with Windows or <code>images.nss</code>: each is a sign of the font of Shell.</li>
+<li>Other rows of Windows have a name too (<code>icon.copy</code>, <code>icon.paste</code> …), but a picture only when your script or the theme gives
+one.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code>@<i class="p">my_dot</i> = <i class="s">`&lt;svg viewBox=&quot;0 0 16 16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6&quot; fill=&quot;@image.color2&quot;/&gt;&lt;/svg&gt;`</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Print'</i> <i class="p">image</i>=icon.print)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Search, green'</i> <i class="p">image</i>=icon.search(color.green))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'My dot'</i> <i class="p">image</i>=icon.my_dot)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'My dot, red'</i> <i class="p">image</i>=icon.my_dot(auto, color.red))</code></pre>
+<p><strong>You should see:</strong> a printer, a green magnifying glass, a blue dot, a red dot.</p>
+<hr>
+<h2 id="imagedefault-imageauto">image.default, image.auto <a class="here" href="#imagedefault-imageauto" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Many rows that programs add to the menu have no picture. This gives them the picture of the program they start.</p>
+<p><strong>Technical</strong></p>
+<pre><code>image.default   the icon of the program behind the row
+image.auto      the same, and also: the program itself for *Open* of an .exe; Explorer for a folder inside a .zip</code></pre>
+<ul>
+<li>Only in <code>modify</code>, for rows written in the registry. For the others it gives nothing, and the row stays as it was.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">modify</i>(<i class="p">image</i>=image.auto)</code></pre>
+<p><strong>You should see:</strong> on a file, rows such as <em>Open with Code</em> or <em>Edit with Notepad++</em> with the icon of their program.</p>
+<hr>
+<h2 id="iconbox">icon.box <a class="here" href="#iconbox" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Opens the window of Windows with the icons inside a file, to choose one.</p>
+<p><strong>Technical</strong></p>
+<pre><code>icon.box(path?, number?) → 'path,number', nothing when it was closed</code></pre>
+<ul>
+<li>Without a path it opens <code>shell32.dll</code>. What it gives is ready for <code>image=</code>.</li>
+<li>Write it in <code>cmd=</code>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="v">$picked_icon</i> = <i class="k">null</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy an icon …'</i> <i class="p">type</i>=<i class="s">'desktop|back'</i>
+    <i class="p">cmd</i>={ <i class="p">picked_icon</i> = icon.box(sys.bin + <i class="s">'\imageres.dll'</i>) <i class="k">if</i>(len(picked_icon) &gt; <i class="n">0</i>, command.copy(picked_icon)) })</code></pre>
+<p><strong>You should see:</strong> the window <em>Change Icon</em>. After <em>OK</em> press <kbd>Ctrl</kbd> + <kbd>V</kbd> in the script: it is the text
+for <code>image='…'</code>.</p>
+<hr>
+<h2 id="iconchange">icon.change <a class="here" href="#iconchange" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Changes the icon of a folder, as <em>Properties → Customize → Change Icon</em>. It can also bring the usual one back.</p>
+<p><strong>Technical</strong></p>
+<pre><code>icon.change(folder) → opens the window to choose one
+icon.change(folder, path, number?) → sets this one
+icon.change(folder, null) → the icon of Windows again</code></pre>
+<ul>
+<li>It gives true when the icon is changed, false when not or when the window was closed.</li>
+<li>Windows keeps it in a hidden file in the folder, <code>desktop.ini</code>. What else is written there stays.</li>
+<li>When Windows does not let it, <code>reshell.log</code> tells it.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">menu</i>(<i class="p">title</i>=<i class="s">'Icon of the folder'</i> <i class="p">type</i>=<i class="s">'dir'</i>)
+{
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'Choose …'</i> <i class="p">cmd</i>=icon.change(sel.path))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'A star'</i> <i class="p">image</i>=<i class="s">'shell32.dll,43'</i> <i class="p">cmd</i>=icon.change(sel.path, <i class="s">'shell32.dll'</i>, <i class="n">43</i>))
+    <i class="k">item</i>(<i class="p">title</i>=<i class="s">'The usual one'</i> <i class="p">cmd</i>=icon.change(sel.path, <i class="k">null</i>))
+}</code></pre>
+<p><strong>You should see:</strong> the folder with the icon you chose, with a star, and with its usual icon again. When Explorer still shows
+the old one, press <kbd>F5</kbd>.</p>
+<hr>
+<h2 id="display-displaytext-displaysvg">display, display.text, display.svg <a class="here" href="#display-displaytext-displaysvg" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Puts a photo, a text in a frame or a banner inside the menu: in the title of a row, in its tip, or in the question of
+<a href="input.html">input</a>.</p>
+<p><strong>Technical</strong></p>
+<pre><code>display(path, width?)        the picture Windows has for the file; of a text file — its first lines
+display.text(text, width?)   a text in a frame
+display.svg(svg, width?)     a drawing, as wide as you want</code></pre>
+<ul>
+<li>They give a part of a text. Add it to another text with <code>+</code>; the parts stand one under the other.</li>
+<li><code>width</code> — without it as wide as there is place. A small picture is not made bigger.</li>
+<li>They are for <code>title=</code> and <code>tip=</code>. In <code>image=</code> only the icon is shown.</li>
+<li>In a title they stand on the left; in the middle or on the right with
+<a href="../menu/look.html#style"><code>style={ align=align.center }</code></a>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Preview'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">tip</i>=sel.name + <i class="s">&quot;\n&quot;</i> + display(sel.path, <i class="n">300</i>))
+<i class="k">item</i>(<i class="p">title</i>=sel.title + <i class="s">&quot;\n&quot;</i> + display(sel.path, <i class="n">200</i>) <i class="p">type</i>=<i class="s">'file'</i> <i class="p">find</i>=<i class="s">'.jpg|.png'</i>)
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Note'</i> <i class="p">type</i>=<i class="s">'desktop'</i> <i class="p">tip</i>=display.text(<i class="s">'This is only a note in a frame.'</i>, <i class="n">200</i>))
+<i class="k">item</i>(<i class="p">title</i>=display.svg(<i class="s">'&lt;svg viewBox=&quot;0 0 200 20&quot;&gt;&lt;rect width=&quot;200&quot; height=&quot;20&quot; rx=&quot;4&quot; fill=&quot;#0078d4&quot;/&gt;&lt;/svg&gt;'</i>, <i class="n">200</i>)
+    <i class="p">type</i>=<i class="s">'desktop'</i>)</code></pre>
+<p><strong>You should see:</strong> the mouse over <em>Preview</em> shows the picture of the file; on a photo there is also a row with the photo
+inside the menu. On the desktop: a tip with the text in a frame, and a row that is a blue band.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>image.res</code>, <code>.glyph</code>, <code>.segoe</code>, <code>.fluent</code>, <code>.mdl</code>, <code>.svg</code>, <code>.svgf</code>, <code>.color1</code> … <code>.color3</code>, <code>icon.box</code>; your own <code>@name</code></td><td class="mid"><code>=</code></td><td>The same</td></tr>
+<tr><td><code>icon.change(folder, null)</code> brings the usual icon back; the function tells whether it worked</td><td class="mid"><strong>&gt;</strong></td><td>Only sets one; gives nothing back</td></tr>
+<tr><td>A color for a light and one for a dark menu in one: <code>[sign, [light, dark]]</code></td><td class="mid"><strong>🆕</strong></td><td>—</td></tr>
+<tr><td><code>image.default</code>, <code>image.auto</code>: the program behind the row itself</td><td class="mid"><strong>≠</strong></td><td><code>image.default</code>, <code>image.auto</code>: the icon of the program that opens the selected file; with a sign in the brackets — that sign</td></tr>
+<tr><td><code>display</code>, <code>display.text</code>, <code>display.svg</code></td><td class="mid"><strong>🆕</strong></td><td>—</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/command.html"><small>Previous</small>command</a><a class="next" href="../functions/input.html"><small>Next</small>input</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>

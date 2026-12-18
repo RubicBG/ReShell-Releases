@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>toast — notifications of Windows — ReShell</title>
+<link rel="icon" href="../site/reshell.ico">
+<link rel="stylesheet" href="../site/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header><button type="button" id="pages" aria-controls="list" aria-expanded="false">☰ Pages</button><a class="name" href="../index.html"><img src="../site/reshell.ico" width="24" height="24" alt=""> ReShell</a><a class="code" href="https://github.com/RubicBG/ReShell-Releases">GitHub</a></header>
+<nav id="list" aria-label="All pages">
+<h2>Start here</h2>
+<ul><li><a href="../index.html">Overview</a></li>
+<li><a href="../before-you-install.html">Before you install</a></li>
+<li><a href="../get-started.html">Get started</a></li>
+<li><a href="../tutorial/migration.html">From Nilesoft Shell</a></li>
+<li><a href="../tutorial/feedback.html">When something is wrong</a></li></ul>
+<h2>Learn</h2>
+<ul><li><details><summary><a href="../tutorial/tutorial.html">Tutorial</a></summary><ul><li><a href="../tutorial/windows-rows.html">Windows' own rows</a></li><li><a href="../tutorial/commands.html">Your own commands</a></li><li><a href="../tutorial/console.html">Console commands</a></li><li><a href="../tutorial/program-commands.html">Commands of a program</a></li><li><a href="../tutorial/faster.html">A faster menu</a></li><li><a href="../tutorial/whole-menu.html">A whole menu</a></li><li><a href="../tutorial/base.html">A menu with base()</a></li><li><a href="../tutorial/tree.html">A folder tree</a></li><li><a href="../tutorial/svg.html">Pictures (SVG)</a></li></ul></details></li></ul>
+<h2>The script</h2>
+<ul><li><a href="../syntax.html">Syntax</a></li>
+<li><details><summary><a href="../menu/menu.html">Menu</a></summary><ul><li><a href="../menu/when.html">When a row shows</a></li><li><a href="../menu/look.html">How a row looks</a></li><li><a href="../menu/place.html">Where a row stands</a></li><li><a href="../menu/click.html">What a click does</a></li><li><a href="../menu/windows.html">Windows' own rows</a></li><li><a href="../menu/own.html">A menu of its own</a></li><li><a href="../menu/repeat.html">Many rows from one</a></li></ul></details></li>
+<li><a href="../settings.html">Settings</a></li>
+<li><details><summary><a href="../theme/theme.html">Themes</a></summary><ul><li><a href="../theme/background.html">Background</a></li><li><a href="../theme/rows.html">Rows</a></li><li><a href="../theme/frame.html">Frame and size</a></li><li><a href="../theme/images.html">Pictures</a></li><li><a href="../theme/banner.html">Banner</a></li><li><a href="../theme/animation.html">Animation</a></li></ul></details></li>
+<li><details open><summary><a href="../functions/functions.html">Functions</a></summary><ul><li><a href="../functions/general.html">General</a></li><li><a href="../functions/app.html">app</a></li><li><a href="../functions/clipboard.html">clipboard</a></li><li><a href="../functions/color.html">color</a></li><li><a href="../functions/command.html">command</a></li><li><a href="../functions/image.html">image</a></li><li><a href="../functions/input.html">input</a></li><li><a href="../functions/io.html">io</a></li><li><a href="../functions/key.html">key</a></li><li><a href="../functions/msg.html">msg</a></li><li><a href="../functions/package.html">package</a></li><li><a href="../functions/path.html">path</a></li><li><a href="../functions/process.html">process</a></li><li><a href="../functions/reg.html">reg</a></li><li><a href="../functions/run.html">run</a></li><li><a href="../functions/sel.html">sel</a></li><li><a href="../functions/str.html">str</a></li><li><a href="../functions/sys.html">sys</a></li><li><a href="../functions/this.html">this</a></li><li><a href="../functions/toast.html" aria-current="page">toast</a></li><li><a href="../functions/user.html">user</a></li><li><a href="../functions/wnd.html">wnd</a></li></ul></details></li></ul>
+<h2>Names</h2>
+<ul><li><a href="../keywords.html">All keywords</a></li>
+<li><a href="../enumerations.html">Enumerations</a></li>
+<li><a href="../glyphs.html">Glyphs</a></li>
+<li><details><summary><a href="../windows-names/windows-names.html">Windows names</a></summary><ul><li><a href="../windows-names/system-items.html">System items</a></li><li><a href="../windows-names/properties.html">File properties</a></li><li><a href="../windows-names/known-folders.html">Known folders</a></li><li><a href="../windows-names/virtual-folders.html">Virtual folders</a></li></ul></details></li></ul>
+<h2>The program</h2>
+<ul><li><a href="../reshell-console.html">reshell-console.exe</a></li>
+<li><a href="../log.html">The log</a></li></ul>
+<h2>About</h2>
+<ul><li><a href="../comparison.html">Comparison</a></li>
+<li><a href="../journey.html">The journey</a></li></ul>
+</nav>
+<main id="content">
+<h1 id="toast--notifications-of-windows">toast — notifications of Windows</h1>
+<p>The small window that comes out at the corner of the screen, stays for a few seconds and goes to the notification center.
+It tells something without stopping your work; for a question use <a href="msg.html#msg">msg</a>.</p>
+<h2 id="all-toast-functions">All toast functions <a class="here" href="#all-toast-functions" aria-label="Link to this part">#</a></h2>
+<div class="wide"><table><thead><tr><th>Function</th><th>What it does</th></tr></thead><tbody>
+<tr><td><a href="#toast">toast</a></td><td>A text, a title, a picture, what a click opens</td></tr>
+<tr><td><a href="#toastxml">toast.xml</a></td><td>Everything Windows can: buttons, how long it stays, sounds</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="toast">toast <a class="here" href="#toast" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+Says that something is ready, and opens it when you click.</p>
+<p><strong>Technical</strong></p>
+<pre><code>toast(text, title?, picture?, open?) → true when Windows took it, false when not</code></pre>
+<ul>
+<li><code>text</code> — what it says. <code>&quot;\n&quot;</code> starts a new line.</li>
+<li><code>title</code> — the first line, in bold.</li>
+<li><code>picture</code> — the path of a picture (<code>.jpg</code>, <code>.png</code>, <code>.gif</code>), shown wide above the text.</li>
+<li><code>open</code> — what a click on it opens: a file, a folder, a link.</li>
+<li>To leave out one in the middle write <code>null</code>: <code>toast('Ready', null, null, 'D:\Backup')</code>.</li>
+<li>It comes in the name of <em>ReShell</em>. Turn it off in <em>Settings → System → Notifications</em>; then <code>toast</code> gives false and
+<code>reshell.log</code> tells why.</li>
+<li>With <em>Do not disturb</em> it goes straight to the notification center, and you see nothing. Windows does not tell ReShell.</li>
+<li>Write it in <code>cmd=</code>. Anywhere else (<code>title=</code>, <code>where=</code> …) it would come out at every right-click.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="k">item</i>(<i class="p">title</i>=<i class="s">'Show the picture'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">find</i>=<i class="s">'.jpg|.png'</i>
+    <i class="p">cmd</i>=toast(<i class="s">'Click to open it'</i>, sel.name, sel.path, sel.path))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Copy to Documents'</i> <i class="p">type</i>=<i class="s">'file'</i>
+    <i class="p">cmd</i>=<i class="k">if</i>(io.copy(sel.path, path.combine(user.documents, sel.name)), toast(sel.name, <i class="s">'Copied'</i>, <i class="k">null</i>, user.documents)))
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'A program and a message after it'</i> <i class="p">type</i>=<i class="s">'desktop'</i>
+    <i class="p">cmd</i>={ run(<i class="s">'notepad.exe'</i>, <i class="k">null</i>, <i class="k">null</i>, <i class="k">null</i>, run.normal, <i class="k">true</i>) toast(<i class="s">'Notepad is closed'</i>) })</code></pre>
+<p><strong>You should see:</strong> the first one — the picture with its name; a click opens it. The second one says <code>Copied</code> and the name
+of the file; a click opens <em>Documents</em>. The third one opens Notepad, and the notification comes when you close it.</p>
+<hr>
+<h2 id="toastxml">toast.xml <a class="here" href="#toastxml" aria-label="Link to this part">#</a></h2>
+<p><strong>In plain words</strong><br>
+A notification written as Windows wants it — a text that looks like a web page. For buttons, for one that stays longer, for
+a sound. The examples from the internet and from Microsoft work as they are.</p>
+<p><strong>Technical</strong></p>
+<pre><code>toast.xml(xml) → true when Windows took it, false when not</code></pre>
+<p>The most useful parts:</p>
+<div class="wide"><table><thead><tr><th>Written</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>&lt;toast duration='long'&gt;</code></td><td>Stays about 25 seconds; without it — about 5</td></tr>
+<tr><td><code>&lt;toast scenario='reminder'&gt;</code></td><td>Stays until you close it; it must have a button</td></tr>
+<tr><td><code>&lt;toast activationType='protocol' launch='…'&gt;</code></td><td>What a click opens</td></tr>
+<tr><td><code>&lt;text&gt;…&lt;/text&gt;</code></td><td>A line of text; the first one is in bold</td></tr>
+<tr><td><code>&lt;image placement='hero' src='…'/&gt;</code></td><td>A wide picture on top</td></tr>
+<tr><td><code>&lt;image placement='appLogoOverride' src='…'/&gt;</code></td><td>A small picture on the left</td></tr>
+<tr><td><code>&lt;image src='…'/&gt;</code></td><td>A picture under the text</td></tr>
+<tr><td><code>&lt;action content='Open' activationType='protocol' arguments='…'/&gt;</code></td><td>A button that opens something; inside <code>&lt;actions&gt;</code></td></tr>
+<tr><td><code>&lt;action content='Close' activationType='system' arguments='dismiss'/&gt;</code></td><td>A button that closes it</td></tr>
+<tr><td><code>&lt;audio silent='true'/&gt;</code></td><td>Without a sound</td></tr>
+</tbody></table></div>
+<ul>
+<li>Write it in <code>`…`</code>: there <code>@</code> puts a value in, and the quotes inside may be <code>'…'</code>.</li>
+<li>A button can open a file, a folder or a link. It cannot run a command from your script.</li>
+<li>In a text <code>&amp;</code> is written <code>&amp;amp;</code> and <code>&lt;</code> is <code>&amp;lt;</code>. A name of a file may have <code>&amp;</code> or <code>'</code> in it — <code>toast</code> takes care of
+this, here you do: <code>str.replace(sel.name, '&amp;', '&amp;amp;')</code>.</li>
+<li>With a mistake in the XML nothing comes out, and <code>reshell.log</code> tells it.</li>
+<li>Everything else Windows can do: on the site of Microsoft, look for <em>toast content schema</em>.</li>
+</ul>
+<p><strong>Try it</strong></p>
+<pre class="nss"><code><i class="v">$picture_xml</i> = <i class="s">`&lt;toast activationType='protocol' launch='@sel.path' duration='long'&gt;
+    &lt;visual&gt;
+        &lt;binding template='ToastGeneric'&gt;
+            &lt;text&gt;@sel.name&lt;/text&gt;
+            &lt;text&gt;Click to open the picture&lt;/text&gt;
+            &lt;image placement='hero' src='@sel.path'/&gt;
+        &lt;/binding&gt;
+    &lt;/visual&gt;
+    &lt;actions&gt;
+        &lt;action content='Open the folder' activationType='protocol' arguments='@sel.parent'/&gt;
+        &lt;action content='Close' activationType='system' arguments='dismiss'/&gt;
+    &lt;/actions&gt;
+&lt;/toast&gt;`</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Picture with buttons'</i> <i class="p">type</i>=<i class="s">'file'</i> <i class="p">find</i>=<i class="s">'.jpg|.png'</i> <i class="p">cmd</i>=toast.xml(picture_xml))
+
+<i class="v">$reminder_xml</i> = <i class="s">`&lt;toast scenario='reminder'&gt;
+    &lt;visual&gt;
+        &lt;binding template='ToastGeneric'&gt;
+            &lt;text&gt;Do not forget&lt;/text&gt;
+            &lt;text&gt;I stay here until you close me&lt;/text&gt;
+        &lt;/binding&gt;
+    &lt;/visual&gt;
+    &lt;actions&gt;
+        &lt;action content='OK' activationType='system' arguments='dismiss'/&gt;
+    &lt;/actions&gt;
+&lt;/toast&gt;`</i>
+<i class="k">item</i>(<i class="p">title</i>=<i class="s">'Reminder'</i> <i class="p">type</i>=<i class="s">'desktop'</i> <i class="p">cmd</i>=toast.xml(reminder_xml))</code></pre>
+<p><strong>You should see:</strong> the picture with two buttons under it, for about 25 seconds; the reminder stays until you press <em>OK</em>.</p>
+<hr>
+<h2 id="reshell-vs-shell">ReShell vs Shell <a class="here" href="#reshell-vs-shell" aria-label="Link to this part">#</a></h2>
+<p>Compared from the source code of both programs (Nilesoft Shell: github.com/moudey/Shell). The last official version of
+Shell is 1.9.18; what only its unofficial build 1.9.19 has is marked <em>(unofficial 1.9.19)</em>.
+A row without a version is true from ReShell 2.0; a later change says from which version, e.g. <em>(from 2.0.1)</em>.</p>
+<div class="wide"><table><thead><tr><th>ReShell</th><th class="mid"></th><th>Nilesoft Shell</th></tr></thead><tbody>
+<tr><td><code>toast</code>, <code>toast.xml</code></td><td class="mid"><strong>🆕</strong></td><td>—</td></tr>
+</tbody></table></div>
+<p><strong>Legend:</strong> <code>=</code> the same · <code>&gt;</code> ReShell is better · <code>&lt;</code> Shell is better (idea to adopt) ·
+<code>≠</code> different, neither is better · <code>🆕</code> only in ReShell</p>
+<footer><a class="previous" href="../functions/this.html"><small>Previous</small>this</a><a class="next" href="../functions/user.html"><small>Next</small>user</a></footer>
+</main>
+<script src="../site/site.js"></script>
+</body>
+</html>
